@@ -30,7 +30,9 @@ function shape(s) {
   const P = s.p, n = P.length - 1, th = new Float64Array(n), e = new Float64Array((n + 1)*4), L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), len = L.reduce((a, b) => a + b);
   for (let i = 0; i < n; i++) { let a = Math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0]); if (i) { while (a - th[i - 1] > Math.PI) a -= 2*Math.PI; while (a - th[i - 1] < -Math.PI) a += 2*Math.PI; } th[i] = a; }
   P.forEach((p, i) => { const q = s.k === 'free' ? p.slice(2) : s.k === 'edges' ? [0, p[2], 0, p[3]] : [0, -p[2]/2, 0, p[2]/2]; for (let j = 0; j < 4; j++) e[i*4 + j] = q[j]; });
-  return { n, th, e, len, c: s.c, m: [0, 1].map(k => P.reduce((a, p) => a + p[k], 0)/(n + 1)) };
+  // the same edges, evened out: what a strip wears on its way, so a corner in one shape never frays while it opens
+  const soft = new Float64Array(e.length), R = Math.max(3, Math.round(n*.07)); for (let j = 0; j < 4; j++) for (let i = 0; i <= n; i++) { const r = Math.min(R, i, n - i); let q = 0, w = 0; for (let d = -r; d <= r; d++) { const m = i + d, g = 1 + Math.cos(Math.PI*d/(r + 1)); q += g*e[m*4 + j]; w += g; } soft[i*4 + j] = q/w; }
+  return { n, th, e, soft, len, c: s.c, m: [0, 1].map(k => P.reduce((a, p) => a + p[k], 0)/(n + 1)) };
 }
 /* two shapes of one strip, turned so that getting from one to the other takes the least bending */
 function pair(a, b) { const A = shape(a), B = shape(b); if (A.len < .5 && B.len >= .5) A.th = B.th; else if (B.len < .5) B.th = A.th; else { const d = A.th.reduce((s, t, i) => s + t - B.th[i], 0)/A.n, k = Math.round(d/(2*Math.PI)); if (k) B.th = B.th.map(t => t + k*2*Math.PI); } return [A, B]; }
@@ -46,7 +48,7 @@ export function piece(sign, set = {}) {
 function bend(strip, k, sway) {
   const [a, b] = strip.when, u = gentle(lim((k - a)/(b - a)))*strip.steps.length, j = Math.min(strip.steps.length - 1, Math.floor(u)), t = strip.steps.length > 1 ? gentle(u - j) : u - j, [A, B] = strip.steps[j], n = A.n, len = mix(A.len, B.len, t), X = new Float64Array(n + 1), Y = new Float64Array(n + 1), E = new Float64Array((n + 1)*4), sw = sway*Math.sin(Math.PI*t);
   let mx = 0, my = 0; for (let i = 0; i < n; i++) { const d = mix(A.th[i], B.th[i], t) + sw*Math.sin(i/n*7); X[i + 1] = X[i] + Math.cos(d)*len/n; Y[i + 1] = Y[i] + Math.sin(d)*len/n; mx += X[i + 1]; my += Y[i + 1]; }
-  mx = mix(A.m[0], B.m[0], t) - mx/(n + 1); my = mix(A.m[1], B.m[1], t) - my/(n + 1); for (let i = 0; i <= n; i++) { X[i] += mx; Y[i] += my; } for (let i = 0; i < E.length; i++) E[i] = mix(A.e[i], B.e[i], t);
+  mx = mix(A.m[0], B.m[0], t) - mx/(n + 1); my = mix(A.m[1], B.m[1], t) - my/(n + 1); for (let i = 0; i <= n; i++) { X[i] += mx; Y[i] += my; } const ease = v => { v = lim(v/.16); return v*v*(3 - 2*v); }, qa = ease(t), qb = ease(1 - t); for (let i = 0; i < E.length; i++) E[i] = mix(mix(A.e[i], A.soft[i], qa), mix(B.e[i], B.soft[i], qb), t);
   return { n, X, Y, E, c: [mix(A.c[0], B.c[0], t), mix(A.c[1], B.c[1], t)], len, t: (u >= strip.steps.length ? 1 : t) };
 }
 
