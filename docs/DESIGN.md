@@ -1,6 +1,6 @@
 # Underlight: the design
 
-Written December 29, 2026. Lines marked **(proposed)** still need a yes. Everything else is decided, here or in the brand book.
+Written December 29, 2026. All of it is decided, here or in the brand book. A line marked **(proposed)** would still need a yes, and there are none right now.
 
 ## 1. What it is
 
@@ -85,7 +85,7 @@ Adding a product is adding a folder. No code changes.
 | letters | A heading as its outline and points, then filled | `draft/look.js` |
 | marks | Any mark as clean flat shapes, for SVG | the animated marks in metabox |
 
-One way to call them all **(proposed)**:
+One way to call them all:
 
 ```ts
 const piece = film(product("leritos"));
@@ -116,7 +116,7 @@ One clock runs the page. It wakes when something changes, draws what is on the s
 
 ### kit
 
-One command makes a product's whole set **(proposed)**:
+One command makes a product's whole set:
 
 ```
 underlight make leritos --to ../metabox/leritos
@@ -154,11 +154,11 @@ It reports a missing file, a colour that isn't in the product's duet, a retired 
 | The site | What Leraniode says | gives it its look |
 | Alolyte, when it exists | Composing motion | gives it the brand, and shows what it makes |
 
-Marks are the one move here **(proposed)**. Today their true files are in metabox. They would be true here, and metabox would get copies made by `kit`. Paths in metabox stay the same, so no README breaks.
+Marks are the one move here. Until now their true files were in metabox. Now they are true here, and metabox gets copies made by `kit`. Paths in metabox stay the same, so no README breaks.
 
 ## 6. How it's built
 
-- **TypeScript**, one package, no framework **(proposed)**
+- **TypeScript**, one package, no framework
 - **Node 22.18 or newer.** It runs TypeScript as it is, so tools and tests need no build. Only the code sent to a browser is bundled, with esbuild
 - **Python only in `tools/shape`,** where a new mark is worked out. Its results are saved in `brand/`, so nobody needs Python to use Underlight
 - **Go only in `tools/colour`,** because that is what Glitter is written in
@@ -168,7 +168,7 @@ Marks are the one move here **(proposed)**. Today their true files are in metabo
 
 | | Good | Bad |
 |---|---|---|
-| **One package, folders with a direction** (proposed) | One version, one place to look. A test stops an import that goes the wrong way | A page has to import only what it uses |
+| **One package, folders with a direction** | One version, one place to look. A test stops an import that goes the wrong way | A page has to import only what it uses |
 | Several packages | Each part can be used alone | Versions to keep in step, and only we use them |
 | Plain JavaScript, no build | What runs is what you read | No types, and the pieces have grown past the size where that is comfortable |
 
@@ -216,8 +216,11 @@ Gone: plate, under, cut, exhibit, corner flow and the halftone field. The swash 
 - Underlight has no mark. Its sign is `_`
 - Which instruments play Leraniode's sounds is still being chosen, so `brand/sound.json` has the notes and no recordings
 
-## 12. To decide
+## 12. Decided on December 29, 2026
 
-1. Do marks become true here, with metabox getting copies?
-2. Page first, then kit? The [plan](PLAN.md) says why.
-3. The code is MIT, and the marks, word and names are not free to change. Is that right?
+1. Marks are true here, and metabox gets copies. Its paths stay the same.
+2. The page comes first, then the kit. The [plan](PLAN.md) says why.
+3. The code is TypeScript, in one package. Python only shapes new marks.
+4. The code is MIT. Marks and pictures keep metabox's licence. [LICENSES.md](../LICENSES.md) has the whole list.
+
+How a site is made from all this is in [SITES.md](SITES.md).

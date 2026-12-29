@@ -1,3 +1,9 @@
+<p align="left">
+    <a href="https://github.com/leraniode/underlight">
+        <img src="https://raw.githubusercontent.com/leraniode/metabox/main/readme/underlight-header-3200x1280.png" width="1024" alt="Underlight, by Leraniode. How Leraniode looks, moves, sounds and appears." />
+    </a>
+</p>
+
 # Underlight
 
 Leraniode's brand: how it looks, moves, sounds and appears.
@@ -11,6 +17,7 @@ A brand book says what is right. Underlight is where it runs. The colour in a pa
 |---|---|
 | [`brand/`](brand) | The facts, as plain files. Start here |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | What Underlight is and how it's put together |
+| [`docs/SITES.md`](docs/SITES.md) | How a site is built on it |
 | [`docs/PLAN.md`](docs/PLAN.md) | The steps to a first release |
 | [`draft/`](draft) | The prototype's code, to be moved and tidied step by step |
 | [`tools/`](tools) | Run by hand, when a colour or a mark changes |
@@ -21,6 +28,15 @@ It makes Leraniode's things, so it isn't a kit for other websites. The code is o
 
 ## License
 
-The code is [MIT](LICENSE). The fonts keep [their own](brand/fonts/licences), the SIL Open Font License.
+The code is [MIT](LICENSE). Marks, pictures and fonts have their own licences, and [LICENSES.md](LICENSES.md) says which.
 
-The marks, the word leraniode and the product names, in [`brand/`](brand), are under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), as they are in metabox: share them as they are, with credit, not changed and not sold.
+---
+
+[![part of leraniode](https://raw.githubusercontent.com/leraniode/metabox/main/badges/part-of-leraniode.svg)](https://github.com/leraniode)
+
+<p align="center">
+    <br/>
+    <a href="https://github.com/leraniode">
+        <img src="https://raw.githubusercontent.com/leraniode/metabox/main/readme/leraniode-footer-3200x560.png" width="1024" alt="Leraniode, deliberate edge of software" />
+    </a>
+</p>
