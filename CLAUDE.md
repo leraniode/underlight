@@ -10,7 +10,7 @@ Underlight is Leraniode's brand: how it looks, moves, sounds and appears. Read `
 - Write the test first. When a drawing changes, look at the picture yourself before saying it's right
 - Tick the step's boxes in `docs/PLAN.md` in the same pull request
 - If the design turns out wrong, change `docs/DESIGN.md` in the same pull request and say so in the first line of its description
-- Lines marked **(proposed)** in the design may still change. Ask before building something large on one
+- A line marked **(proposed)** in the design may still change. Ask before building something large on one
 - He reads on a phone. Keep pull request descriptions short: what it does, what to look at, one picture
 
 ## This repo is public
