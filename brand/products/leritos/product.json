@@ -1,0 +1,11 @@
+{
+  "name": "Leritos",
+  "duet": "ember",
+  "line": "An augmented terminal desktop.",
+  "sign": ">_",
+  "becomes": "A prompt waits. Its line gets up and runs beside it.",
+  "film": {
+    "phase": 0.3,
+    "when": [[0, 0.86], [0.12, 1]]
+  }
+}

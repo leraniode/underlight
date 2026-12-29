@@ -1,0 +1,12 @@
+{
+  "name": "Imnetia",
+  "duet": "nocturne",
+  "line": "Deterministic, traceable intelligence for small hardware.",
+  "sign": "?",
+  "becomes": "It winds into the curl, and its point is taken in.",
+  "film": {
+    "phase": 0.5,
+    "when": [[0, 1], [0, 0.26]],
+    "into": [null, [0, 1]]
+  }
+}

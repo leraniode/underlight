@@ -1,0 +1,12 @@
+{
+  "name": "Lysip",
+  "duet": "current",
+  "line": "For building your own protocols, in Go.",
+  "sign": "://",
+  "becomes": "The first stroke is the mast and fills as the sail, the second is the wake.",
+  "film": {
+    "phase": 0.57,
+    "when": [[0, 0.92], [0.08, 1], [0, 0.4], [0, 0.4]],
+    "into": [null, null, [0, 0.38], [0, 0.75]]
+  }
+}

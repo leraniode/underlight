@@ -1,0 +1,11 @@
+{
+  "name": "x",
+  "duet": "neutral",
+  "line": "Shared and experimental packages.",
+  "sign": "+",
+  "becomes": "One stroke settles, and the other comes in two pieces.",
+  "film": {
+    "phase": 0.42,
+    "when": [[0, 0.8], [0.1, 1], [0.1, 1]]
+  }
+}
