@@ -1,0 +1,21 @@
+{
+  "about": "A duet is two notes. They come down, first tone then second, as the colours run from top left to bottom right.",
+  "note": {
+    "green": "E5",
+    "cyan": "B4",
+    "blue": "F#4",
+    "indigo": "D4",
+    "violet": "A3",
+    "pink": "E3",
+    "red": "B3"
+  },
+  "waiting": "Amber, olive and moss get a note when a product takes one of their duets. Each is a fifth above the last, from red: F#, D, A.",
+  "phrase": ["F#4", "E4", "D4", "A3"],
+  "sign": "D2",
+  "rules": [
+    "Products are silent. Sound is for films, demos and animated logos.",
+    "A sound belongs to something you can see.",
+    "Never thumps, swooshes, risers, bells, twinkling, or a note that keeps climbing."
+  ],
+  "open": "Which instruments play it is still being chosen, so there are no recordings here yet."
+}
