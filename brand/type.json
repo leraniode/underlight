@@ -1,0 +1,161 @@
+{
+  "$description": "Type, space and shape. The brand book decides these.",
+  "family": {
+    "word": {
+      "$type": "fontFamily",
+      "$value": "Leraniode Word",
+      "$description": "Only the word leraniode, always lowercase. It holds only the letters that word and x need"
+    },
+    "heading": {
+      "$type": "fontFamily",
+      "$value": ["Sora", "IBM Plex Sans", "sans-serif"],
+      "$description": "Names and headings, at 600"
+    },
+    "reading": {
+      "$type": "fontFamily",
+      "$value": ["IBM Plex Sans", "system-ui", "sans-serif"],
+      "$description": "Reading, 400 and 500"
+    },
+    "code": {
+      "$type": "fontFamily",
+      "$value": ["Martian Mono", "ui-monospace", "monospace"],
+      "$description": "Code and values"
+    }
+  },
+  "size": {
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    }
+  },
+  "line": {
+    "reading": {
+      "$type": "number",
+      "$value": 1.6
+    },
+    "heading": {
+      "$type": "number",
+      "$value": 1.15
+    }
+  },
+  "space": {
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "corner": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "holding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Only for things that hold other things: cards, panels, windows"
+    }
+  }
+}

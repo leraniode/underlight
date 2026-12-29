@@ -1,0 +1,33 @@
+# Brand
+
+The facts. Every colour, curve, name and shape is written here once, and everything else reads it.
+
+| File | What it holds | Change it by |
+|---|---|---|
+| `colour.json` | Ten tones, nine duets, the neutrals | running [`tools/colour`](../tools/colour). Never by hand |
+| `type.json` | The fonts, what each is for, the sizes | hand |
+| `motion.json` | Two curves and the times | hand |
+| `moves.json` | The six moves, and what each one says | hand |
+| `sound.json` | The notes of each duet, and the rules. No recordings yet | hand |
+| `words.json` | The lines Leraniode says about itself | hand |
+| `leraniode/` | The mark and the word, and the mark as an outline and as two sheets | drawing |
+| `products/` | One folder for each product | hand and drawing |
+| `fonts/` | `whole` for making pictures, `web` for pages, `licences` | replacing the file |
+
+Colours, sizes, curves and times follow the [Design Tokens format](https://www.designtokens.org/TR/2025.10/).
+
+## A product
+
+| File | |
+|---|---|
+| `product.json` | Name, duet, line, the sign it starts as, how it becomes its mark |
+| `mark.svg` | The shape. This is the truth |
+| `mark-small.svg` | Only when the mark needs a simpler one at small sizes |
+| `strips.json` | The same shape as strips of film. Made from the mark, never by hand |
+
+Some of these products aren't built yet. Being here means a product has a mark, not that you can use it. A `line` of `null` means it has none.
+
+## Fonts
+
+- **Leraniode Word** is only for the word leraniode. It's Syne's letters with a leaf on the last `e`
+- **IBM Plex Sans** in `web/` is IBM's own Latin file. A home-made subset may not be called Plex, so don't make one

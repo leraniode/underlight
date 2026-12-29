@@ -1,0 +1,41 @@
+{
+  "about": "Six moves. Each one says something. If a move can't be explained in a line, we don't use it.",
+  "moves": [
+    {
+      "name": "Dance",
+      "happens": "Two ribbons circle and close into a ring",
+      "says": "Two tones, one thing",
+      "for": "Leraniode only"
+    },
+    {
+      "name": "Look inside",
+      "happens": "Outline and points first, then it fills",
+      "says": "This is how it's made",
+      "for": "Names, first lines"
+    },
+    {
+      "name": "Say",
+      "happens": "The same grains settle as the next line",
+      "says": "One thing, said another way",
+      "for": "Lines that follow each other"
+    },
+    {
+      "name": "Unfold",
+      "happens": "The mark opens into the corners and leaves the word",
+      "says": "The mark is where everything comes from",
+      "for": "Openings and endings"
+    },
+    {
+      "name": "Arrive",
+      "happens": "Each product mark draws itself in its own way",
+      "says": "What the product does",
+      "for": "Animated logos"
+    },
+    {
+      "name": "Become",
+      "happens": "One line or one surface is the next thing",
+      "says": "It was the same thing all along",
+      "for": "A sign turning into a mark"
+    }
+  ]
+}

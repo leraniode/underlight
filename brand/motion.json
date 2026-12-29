@@ -1,0 +1,49 @@
+{
+  "$description": "How Leraniode moves. No bounce, no glow.",
+  "curve": {
+    "quick": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.8, 0.2, 1],
+      "$description": "Small things arriving"
+    },
+    "gentle": {
+      "$type": "cubicBezier",
+      "$value": [0.5, 0, 0.2, 1],
+      "$description": "Anything big, or going far"
+    }
+  },
+  "time": {
+    "short": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "In a product, only when something really changes"
+    },
+    "middle": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "The same"
+    },
+    "long": {
+      "$type": "duration",
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$description": "The same"
+    },
+    "beat": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "In films and on the site, things land on this"
+    }
+  }
+}

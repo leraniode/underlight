@@ -1,0 +1,11 @@
+{
+  "name": "Lythin",
+  "duet": "glade",
+  "line": "A language for definitions.",
+  "sign": "{ }",
+  "becomes": "Two braces close round what they hold.",
+  "film": {
+    "phase": 0.14,
+    "when": [[0, 0.88], [0, 0.88], [0.6, 1]]
+  }
+}

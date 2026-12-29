@@ -1,0 +1,486 @@
+{
+  "$description": "Made by tools/colour from github.com/leraniode/glitter v1.0.1-0.20261229005342-f307da8848e8. Don't edit by hand. A duet runs from top left to bottom right.",
+  "tone": {
+    "cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6392,
+          0.1055,
+          190
+        ],
+        "hex": "#1ba09a"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 190,
+          "energy": 1
+        }
+      }
+    },
+    "blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6394,
+          0.12,
+          225.7
+        ],
+        "hex": "#0c9ac3"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 228,
+          "energy": 1
+        }
+      }
+    },
+    "indigo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6406,
+          0.1884,
+          263.3
+        ],
+        "hex": "#4d85fd"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 266,
+          "energy": 1
+        }
+      }
+    },
+    "violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6391,
+          0.2113,
+          303.5
+        ],
+        "hex": "#a861f2"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 304,
+          "energy": 1
+        }
+      }
+    },
+    "pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6411,
+          0.2333,
+          342
+        ],
+        "hex": "#e33bb3"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 342,
+          "energy": 1
+        }
+      }
+    },
+    "red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6391,
+          0.2092,
+          20
+        ],
+        "hex": "#f04254"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 20,
+          "energy": 1
+        }
+      }
+    },
+    "amber": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7212,
+          0.1469,
+          53.1
+        ],
+        "hex": "#eb8842"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 72,
+          "vibrancy": 92,
+          "hue": 53,
+          "energy": 1
+        }
+      }
+    },
+    "olive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.8412,
+          0.1496,
+          86.1
+        ],
+        "hex": "#f6c344"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 84,
+          "vibrancy": 92,
+          "hue": 86,
+          "energy": 1
+        }
+      }
+    },
+    "moss": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7993,
+          0.1705,
+          119.1
+        ],
+        "hex": "#b2cc35"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 80,
+          "vibrancy": 92,
+          "hue": 119,
+          "energy": 1
+        }
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6398,
+          0.1562,
+          152
+        ],
+        "hex": "#24a65a"
+      },
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 64,
+          "vibrancy": 92,
+          "hue": 152,
+          "energy": 1
+        }
+      }
+    }
+  },
+  "duet": {
+    "paragon": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.violet}",
+          "position": 0
+        },
+        {
+          "color": "{tone.pink}",
+          "position": 1
+        }
+      ]
+    },
+    "ember": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.red}",
+          "position": 0
+        },
+        {
+          "color": "{tone.pink}",
+          "position": 1
+        }
+      ]
+    },
+    "kiln": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.amber}",
+          "position": 0
+        },
+        {
+          "color": "{tone.red}",
+          "position": 1
+        }
+      ]
+    },
+    "grove": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.olive}",
+          "position": 0
+        },
+        {
+          "color": "{tone.amber}",
+          "position": 1
+        }
+      ]
+    },
+    "moor": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.moss}",
+          "position": 0
+        },
+        {
+          "color": "{tone.olive}",
+          "position": 1
+        }
+      ]
+    },
+    "glade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.green}",
+          "position": 0
+        },
+        {
+          "color": "{tone.cyan}",
+          "position": 1
+        }
+      ]
+    },
+    "tide": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.cyan}",
+          "position": 0
+        },
+        {
+          "color": "{tone.blue}",
+          "position": 1
+        }
+      ]
+    },
+    "current": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.blue}",
+          "position": 0
+        },
+        {
+          "color": "{tone.indigo}",
+          "position": 1
+        }
+      ]
+    },
+    "nocturne": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{tone.indigo}",
+          "position": 0
+        },
+        {
+          "color": "{tone.violet}",
+          "position": 1
+        }
+      ]
+    },
+    "neutral": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{neutral.primary}",
+          "position": 0
+        },
+        {
+          "color": "{neutral.secondary}",
+          "position": 1
+        }
+      ]
+    }
+  },
+  "neutral": {
+    "page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.0847,
+          0,
+          0
+        ],
+        "hex": "#020202"
+      },
+      "$description": "The ground, everywhere",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 8,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "panel": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1189,
+          0.0091,
+          301.7
+        ],
+        "hex": "#060508"
+      },
+      "$description": "One step up",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 12,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1691,
+          0.0127,
+          300.3
+        ],
+        "hex": "#100e14"
+      },
+      "$description": "Raised areas",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 17,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5193,
+          0.0347,
+          295.6
+        ],
+        "hex": "#6a657b"
+      },
+      "$description": "Lines, not text",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 52,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5506,
+          0.0342,
+          295.7
+        ],
+        "hex": "#736e84"
+      },
+      "$description": "Large labels only",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 55,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7001,
+          0.0219,
+          295
+        ],
+        "hex": "#9f9cab"
+      },
+      "$description": "Captions, descriptions",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 70,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.8794,
+          0.0084,
+          301.3
+        ],
+        "hex": "#d8d6dc"
+      },
+      "$description": "Text",
+      "$extensions": {
+        "org.leraniode.wondertone": {
+          "light": 88,
+          "vibrancy": 10,
+          "hue": 296,
+          "energy": 1
+        }
+      }
+    }
+  }
+}

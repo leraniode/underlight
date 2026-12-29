@@ -1,0 +1,11 @@
+{
+  "name": "Anemode",
+  "duet": "glade",
+  "line": "One build system, many targets.",
+  "sign": "|",
+  "becomes": "One line bends and lets something go.",
+  "film": {
+    "phase": 0.71,
+    "when": [[0, 0.82], [0.62, 1]]
+  }
+}

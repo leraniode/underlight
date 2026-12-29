@@ -1,0 +1,223 @@
+# Underlight: the design
+
+Written December 29, 2026. Lines marked **(proposed)** still need a yes. Everything else is decided, here or in the brand book.
+
+## 1. What it is
+
+Underlight is Leraniode's brand: how Leraniode looks, moves, sounds and appears.
+
+A brand book says what is right. Underlight is where it runs. The colour in a page, the fold in a film and the picture on top of a README all come from here, so they can't disagree.
+
+It isn't a product, and it isn't a kit for making any website. It makes Leraniode's things. The code is open because we make tools you can see inside, and this is one of them.
+
+## 2. Five rules
+
+1. **One fact, one place.** A colour, a curve or a name is written once, in `brand/`. Everything else reads it.
+2. **Drawn once, used everywhere.** A page, a picture and a film use the same drawing. Nothing is drawn again by hand for another size.
+3. **You can look inside.** Everything drawn can show the lines it's made of, and everything made can say what it was made from.
+4. **When nothing changes, nothing runs.** No loop behind a still page. An old laptop gets the same page.
+5. **It repeats, it doesn't decide.** Underlight can make a set again perfectly. It can't choose a mark, a colour or a layout.
+
+## 3. The idea the code stands on
+
+**Everything drawn is a function of one number.**
+
+A sign turns into its mark as that number goes from 0 to 1. The swash opens the same way, and so does a heading showing its outline. The drawing never asks what time it is. Whoever uses it says how far along it is:
+
+| Who | Gives it |
+|---|---|
+| A page | how far you have scrolled, or a move that is playing |
+| A picture | one number, once |
+| A film | the frame |
+| A test | the same number every time, so the picture is always the same |
+
+That's what makes rule 2 possible. It was already the thesis of Underlight 0.5, where a page was a function of its position. Now it holds for every piece.
+
+## 4. The parts
+
+```mermaid
+flowchart TD
+  G[Glitter: tones and duets] --> B
+  B["<b>brand</b><br/>facts: colour, type, motion, sound, words,<br/>fonts, marks, every product"]
+  B --> D["<b>draw</b><br/>film, swash, letters, marks<br/>a function of one number"]
+  D --> P["<b>page</b><br/>scenes, crown, rail, moves, See inside"]
+  D --> K["<b>kit</b><br/>makes a product's files"]
+  B --> C["<b>check</b><br/>says what's wrong with a file"]
+  P --> S[the site]
+  K --> M[metabox]
+  C --> M
+```
+
+An arrow means "is read by", and arrows only go down. `draw` doesn't know a page exists. `page` and `kit` don't know about each other.
+
+```
+underlight/
+  brand/        the facts, as plain files. No code
+  src/
+    brand/      reads brand/ and gives it types
+    draw/       film, swash, canvas, letters, marks
+    page/       styles, scenes, crown, rail, moves, See inside
+    kit/        recipes and templates
+    check/      the rules, as code
+  tools/        run by hand, now and then
+    colour/     Go. Takes the colours out of Glitter
+    shape/      Python. Turns a new mark into strips of film
+  pages/        Underlight's own page, which is also its test
+  tests/
+  docs/
+```
+
+### brand
+
+Plain files, readable without any code. Colours, sizes and times follow the [Design Tokens format](https://www.designtokens.org/TR/2025.10/), so other tools can read them too.
+
+A product is one folder: `product.json` (name, duet, line, the sign it starts as, how it becomes its mark), `mark.svg` (the shape, which is the truth) and `strips.json` (the same shape as strips of film, made from the mark).
+
+Adding a product is adding a folder. No code changes.
+
+### draw
+
+| Piece | What it draws | Now in |
+|---|---|---|
+| film | A sign becoming its mark, in folds of film | `draft/film.js` |
+| swash | The background, and Leraniode's mark opening into it | `draft/swash.js` |
+| canvas | The same film as a whole surface | metabox `canvas/` |
+| letters | A heading as its outline and points, then filled | `draft/look.js` |
+| marks | Any mark as clean flat shapes, for SVG | the animated marks in metabox |
+
+One way to call them all **(proposed)**:
+
+```ts
+const piece = film(product("leritos"));
+piece.draw(surface, { at: 0.5, x, y, size, inside: 0 });
+```
+
+`at` is the one number. `inside` goes from 0, the film, to 1, the lines it's made of.
+
+### page
+
+HTML first. A page is written as ordinary HTML and reads fine with no script at all. The script adds the film.
+
+```html
+<section class="scene" data-title="Leritos" data-duet="ember">
+  <canvas data-film="leritos" data-move="become"></canvas>
+  <h1 data-letters>Leritos</h1>
+  <p>An augmented terminal desktop.</p>
+</section>
+```
+
+- **Scene:** one thing at a time. The first is the **prelude**, the last is the **endcap**
+- **Crown:** the top of the page. It says where you are
+- **Rail:** the lines on the right, one for each scene
+- **Moves:** the six in `brand/moves.json`. A move not on that list isn't used
+- **See inside:** a switch on every page. Headings show their points, film shows its lines, and notes say where things come from. It grew out of the old layers mode, which was only for developers
+
+One clock runs the page. It wakes when something changes, draws what is on the screen, and stops.
+
+### kit
+
+One command makes a product's whole set **(proposed)**:
+
+```
+underlight make leritos --to ../metabox/leritos
+```
+
+A **recipe** is a list of files with their sizes. A **template** is a page made with `page` and `draw`, opened at exactly the size of the picture and photographed. So a template can use anything a page can, and it is changed like a page.
+
+| Recipe | Makes |
+|---|---|
+| product | mark in colour, white and black, logo tile, animated mark, two lockups, README header, link preview |
+| release | cover and the square one |
+| post | a statement, a number, a piece of code, news **(later)** |
+| clip | a few seconds of one move, as video **(later)** |
+
+Every file it makes says what made it: the version of Underlight and the recipe.
+
+### check
+
+The same facts, used to say what's wrong.
+
+```
+underlight check ../metabox
+```
+
+It reports a missing file, a colour that isn't in the product's duet, a retired font, text in an SVG that isn't outlined, a mark that ends on a different shape than its file, words too faint to read, and a mark that falls apart at 16 px. Each report names the file, what was found and what was expected. It never fixes anything by itself.
+
+## 5. What belongs where
+
+| Place | Owns | Underlight |
+|---|---|---|
+| Glitter | How each tone is made | reads it, through `tools/colour` |
+| Underlight | The facts, and the code that draws them | |
+| metabox | The finished files READMEs and pages link to | fills it with `kit`, tests it with `check` |
+| The brand book | What is decided, and why | follows it |
+| The site | What Leraniode says | gives it its look |
+| Alolyte, when it exists | Composing motion | gives it the brand, and shows what it makes |
+
+Marks are the one move here **(proposed)**. Today their true files are in metabox. They would be true here, and metabox would get copies made by `kit`. Paths in metabox stay the same, so no README breaks.
+
+## 6. How it's built
+
+- **TypeScript**, one package, no framework **(proposed)**
+- **Node 22.18 or newer.** It runs TypeScript as it is, so tools and tests need no build. Only the code sent to a browser is bundled, with esbuild
+- **Python only in `tools/shape`,** where a new mark is worked out. Its results are saved in `brand/`, so nobody needs Python to use Underlight
+- **Go only in `tools/colour`,** because that is what Glitter is written in
+- Commands are npm scripts. No Makefile, no shell scripts
+
+**Why one package.** Three ways were weighed:
+
+| | Good | Bad |
+|---|---|---|
+| **One package, folders with a direction** (proposed) | One version, one place to look. A test stops an import that goes the wrong way | A page has to import only what it uses |
+| Several packages | Each part can be used alone | Versions to keep in step, and only we use them |
+| Plain JavaScript, no build | What runs is what you read | No types, and the pieces have grown past the size where that is comfortable |
+
+## 7. What it holds itself to
+
+| | |
+|---|---|
+| Weight | Under 100 KB, compressed, for a page with the swash and one product. Fonts are extra |
+| Rest | No frames drawn when nothing moves |
+| Slow machines | The film is drawn smaller, never slower |
+| Less motion | Everything is there, finished and still |
+| No WebGL | A picture instead, and every word stays |
+| Keyboard | Every control, in an order that makes sense |
+| Reading | Text at 4.5 to 1 or better. Words never sit on a moving fold |
+| Browsers | Current Firefox, Chrome and Safari, on a phone and a desktop |
+
+## 8. How we know it works
+
+- **Pictures.** Each piece is drawn at fixed numbers and compared with a saved picture. A change that moves something shows as a picture you can look at
+- **Truth.** A finished mark drawn from strips must match `mark.svg` to within 1%. The draft is within 0.7%
+- **The set.** The kit remakes a set that is already in metabox, and the two must match
+- **Rest.** A test counts the frames drawn on a still page. The answer has to be 0
+- **Care.** Less motion, no WebGL, keyboard only, and contrast, on every page
+
+## 9. Words
+
+New words: **sign** (what people already type, where a product starts), **strip** (a line of film with two edges), **film**, **fold**, **recipe**.
+
+Kept from 0.5: scene, prelude, endcap, crown, rail, duet.
+
+Gone: plate, under, cut, exhibit, corner flow and the halftone field. The swash and film took their place. Layers mode became See inside.
+
+## 10. Not in it
+
+- Full films. A clip of one move is as far as the kit goes
+- A gallery of buttons and forms. A piece is added when a real page needs it
+- Light mode
+- Accounts, analytics, content
+
+## 11. Known gaps
+
+- Glitter's newest release doesn't have the nine duets yet, so `tools/colour` is pinned to a commit. Glitter also still calls Paragon pink first
+- Glitter's OKLCH text isn't quite the colour of its hex for some tones. We go by the hex
+- None of the three fonts has a `♯`. A page that names notes has to draw it or write "sharp"
+- Underlight has no mark. Its sign is `_`
+- Which instruments play Leraniode's sounds is still being chosen, so `brand/sound.json` has the notes and no recordings
+
+## 12. To decide
+
+1. Do marks become true here, with metabox getting copies?
+2. Page first, then kit? The [plan](PLAN.md) says why.
+3. The code is MIT, and the marks, word and names are not free to change. Is that right?

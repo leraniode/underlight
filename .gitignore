@@ -1,0 +1,7 @@
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+/draft/make/signs.json
+/draft/make/*.png
+tests/**/actual/
