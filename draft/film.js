@@ -49,7 +49,7 @@ function bend(strip, k, sway) {
   const [a, b] = strip.when, u = gentle(lim((k - a)/(b - a)))*strip.steps.length, j = Math.min(strip.steps.length - 1, Math.floor(u)), t = strip.steps.length > 1 ? gentle(u - j) : u - j, [A, B] = strip.steps[j], n = A.n, len = mix(A.len, B.len, t), X = new Float64Array(n + 1), Y = new Float64Array(n + 1), E = new Float64Array((n + 1)*4), sw = sway*Math.sin(Math.PI*t);
   let mx = 0, my = 0; for (let i = 0; i < n; i++) { const d = mix(A.th[i], B.th[i], t) + sw*Math.sin(i/n*7); X[i + 1] = X[i] + Math.cos(d)*len/n; Y[i + 1] = Y[i] + Math.sin(d)*len/n; mx += X[i + 1]; my += Y[i + 1]; }
   mx = mix(A.m[0], B.m[0], t) - mx/(n + 1); my = mix(A.m[1], B.m[1], t) - my/(n + 1); for (let i = 0; i <= n; i++) { X[i] += mx; Y[i] += my; } const ease = v => { v = lim(v/.16); return v*v*(3 - 2*v); }, qa = ease(t), qb = ease(1 - t); for (let i = 0; i < E.length; i++) E[i] = mix(mix(A.e[i], A.soft[i], qa), mix(B.e[i], B.soft[i], qb), t);
-  return { n, X, Y, E, c: [mix(A.c[0], B.c[0], t), mix(A.c[1], B.c[1], t)], len, t: (u >= strip.steps.length ? 1 : t) };
+  return { n, X, Y, E, c: [0, 1].map(j => mix(mix(A.c[j], B.c[j], t), 1, ease(t)*ease(1 - t))), len, t: (u >= strip.steps.length ? 1 : t) };
 }
 
 const VERT = `#version 300 es
@@ -87,11 +87,12 @@ export class Film {
   }
   clear(width, height) { const { gl, canvas: c } = this; if (c.width < width || c.height < height) { c.width = Math.max(c.width, width); c.height = Math.max(c.height, height); } this.w = width; this.h = height; gl.viewport(0, c.height - height, width, height); gl.uniform2f(this.u.uRes, width, height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
   /* x, y: where the middle of the 96 grid lands, in pixels. size: how large that grid is. tones: one pair of colours for each strip, instead of the duet.
-     inside: 1 shows the lines the strip is drawn with. all: how much of it is there */
-  draw(pc, k, { x, y, size, a, b, tones, drift = 0, inside = 0, all = 1, tune = TUNE }) {
+     inside: 1 shows the lines the strip is drawn with. all: how much of it is there.
+   act(strip, which): a motion of its own on top of the bend, made with the ones in ways.js. now: any number that changes when the act does */
+  draw(pc, k, { x, y, size, a, b, tones, drift = 0, inside = 0, all = 1, tune = TUNE, act = null, now: when = 0 }) {
     const { gl, u } = this; gl.uniform1f(u.uLean, tune.lean); gl.uniform1f(u.uWave, tune.wave); gl.uniform1f(u.uShade, tune.shade); gl.uniform1f(u.uLight, tune.light); gl.uniform1f(u.uIn, inside); gl.uniform1f(u.uAll, all); gl.uniform1f(u.uWire, tune.fold/3);
     // a shape is only worked out again when it has changed. Scrolling moves the folds, not the shape
-    const key = [k, x, y, size, tune.bend, tune.fold].join(); let made = this.made.get(pc); if (!made || made.key !== key) { const now = pc.strips.map(st => bend(st, k, tune.bend)); pc.strips.forEach((st, i) => { if (!st.into) return; const S = now[i], [q, w] = st.into, T = now[pc.strips.findIndex(o => o.i === q)], e = Math.round(w*T.n), m = st.steps[0][0].m, dx = mix(m[0], T.X[e], S.t) - S.X[S.n >> 1], dy = mix(m[1], T.Y[e], S.t) - S.Y[S.n >> 1]; for (let j = 0; j <= S.n; j++) { S.X[j] += dx; S.Y[j] += dy; } }); made = { key, strips: pc.strips.map((st, i) => this.shape(st, now[i], x, y, size, tune, made?.strips[i]?.buffer)) }; this.made.set(pc, made); }
+    const key = [k, x, y, size, tune.bend, tune.fold, when].join(); let made = this.made.get(pc); if (!made || made.key !== key) { const now = pc.strips.map(st => bend(st, k, tune.bend)); pc.strips.forEach((st, i) => { if (!st.into) return; const S = now[i], [q, w] = st.into, T = now[pc.strips.findIndex(o => o.i === q)], e = Math.round(w*T.n), m = st.steps[0][0].m, dx = mix(m[0], T.X[e], S.t) - S.X[S.n >> 1], dy = mix(m[1], T.Y[e], S.t) - S.Y[S.n >> 1]; for (let j = 0; j <= S.n; j++) { S.X[j] += dx; S.Y[j] += dy; } }); if (act) now.forEach((S, i) => act(S, pc.strips[i].i, i)); made = { key, strips: pc.strips.map((st, i) => this.shape(st, now[i], x, y, size, tune, made?.strips[i]?.buffer)) }; this.made.set(pc, made); }
     made.strips.forEach((m, i) => { if (!m.rows) return; const q = pc.strips[i].i, [ca, cb] = tones?.[q] || [a, b]; gl.uniform3f(u.uA, ...ca); gl.uniform3f(u.uB, ...cb); gl.uniform1f(u.uT, drift + pc.phase + q*.37); gl.uniform2f(u.uOver, m.run/tune.fold, m.over/tune.fold); gl.bindBuffer(gl.ARRAY_BUFFER, m.buffer); this.point(); gl.drawElements(gl.TRIANGLES, (m.rows - 1)*ACROSS*6, gl.UNSIGNED_SHORT, 0); });
   }
   point() { const { gl } = this; for (const [n, q, o] of this.where) gl.vertexAttribPointer(n, q, gl.FLOAT, false, 20, o); }
@@ -101,14 +102,14 @@ export class Film {
     const { gl } = this, z = size/96, { n, X, Y, E } = S; let big = 0; for (let i = 0; i <= n; i++) big = Math.max(big, Math.hypot(E[i*4 + 2] - E[i*4], E[i*4 + 3] - E[i*4 + 1])); if (big*z < .4) return { rows: 0, buffer };
     const R = [], fr = i => { const p = Math.max(0, i - 1), r = Math.min(n, i + 1), dx = X[r] - X[p], dy = Y[r] - Y[p], d = Math.hypot(dx, dy); return d < 1e-6 ? null : [dx/d, dy/d]; }; let T = fr(Math.min(2, n)) || [1, 0];
     for (let i = 0; i <= n; i++) { T = fr(i) || T; const [tx, ty] = T, o = i*4; R.push([X[i], Y[i], X[i] + tx*E[o] - ty*E[o + 1], Y[i] + ty*E[o] + tx*E[o + 1], X[i] + tx*E[o + 2] - ty*E[o + 3], Y[i] + ty*E[o + 2] + tx*E[o + 3], tx, ty]); }
-    const V = []; let run = 0; const row = (lx, ly, rx, ry, s) => { for (let j = 0; j <= ACROSS; j++) { const h = j/ACROSS, px = mix(lx, rx, h), py = mix(ly, ry, h); V.push(x + (px - 48)*z, y + (py - 48)*z, s/tune.fold, h*2 - 1, (px + py - 28)/136); } };
+    const V = []; let run = S.from || 0; const row = (lx, ly, rx, ry, s) => { for (let j = 0; j <= ACROSS; j++) { const h = j/ACROSS, px = mix(lx, rx, h), py = mix(ly, ry, h); V.push(x + (px - 48)*z, y + (py - 48)*z, s/tune.fold, h*2 - 1, (px + py - 28)/136); } };
     const cap = (r, sg, amt, s0) => { const [cx, cy, lx, ly, rx, ry, tx, ty] = r, w = Math.hypot(rx - lx, ry - ly)/2; if (amt < .01 || w < .01) return; for (let i = 1; i <= CAP; i++) { const g = (sg < 0 ? CAP + 1 - i : i)/CAP*Math.PI/2, f = Math.sin(g)*w*amt*sg, c = Math.max(Math.cos(g), .0001); row(cx + (lx - cx)*c + tx*f, cy + (ly - cy)*c + ty*f, cx + (rx - cx)*c + tx*f, cy + (ry - cy)*c + ty*f, s0 + f); } };
-    cap(R[0], -1, S.c[0], 0);
+    cap(R[0], -1, S.c[0], run);
     const cr = (a0, b0, c0, d0, t) => .5*(2*b0 + (c0 - a0)*t + (2*a0 - 5*b0 + 4*c0 - d0)*t*t + (3*b0 - a0 - 3*c0 + d0)*t*t*t), step = size > 300 ? 2 : 1;
     for (let i = 0; i <= n; i++) { const r = R[i]; if (i) run += Math.hypot(r[0] - R[i - 1][0], r[1] - R[i - 1][1]); row(r[2], r[3], r[4], r[5], run); if (i < n) for (let h = 1; h < step; h++) { const p = R[Math.max(0, i - 1)], r1 = R[i + 1], r2 = R[Math.min(n, i + 2)], t = h/step, g = j => cr(p[j], r[j], r1[j], r2[j], t); row(g(2), g(3), g(4), g(5), run + t*Math.hypot(r1[0] - r[0], r1[1] - r[1])); } }
     cap(R[n], 1, S.c[1], run);
     const rows = V.length/5/(ACROSS + 1); if (rows > this.rows) { this.rows = rows; const I = []; for (let i = 0; i < rows - 1; i++) for (let j = 0; j < ACROSS; j++) { const q0 = i*(ACROSS + 1) + j, q1 = q0 + ACROSS + 1; I.push(q0, q1, q0 + 1, q0 + 1, q1, q1 + 1); } gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW); }
-    buffer ||= gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); return { rows, run, buffer, over: st.over ? lim((S.t - .9)*10)*st.over*.92 : 0 };
+    buffer ||= gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); return { rows, run, buffer, over: st.over ? lim((S.t - .9)*10)*st.over*.92 : st.left ? lim((.1 - S.t)*10)*st.left*.92 : 0 };
   }
 }
 /* the duets, as the numbers a drawing needs. From leraniode/glitter */
