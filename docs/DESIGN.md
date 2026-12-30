@@ -154,10 +154,21 @@ metabox's files were made by hand before the kit. Leritos's are the same again. 
 The same facts, used to say what's wrong.
 
 ```
-underlight check ../metabox
+npm run check -- ../metabox
 ```
 
-It reports a missing file, a colour that isn't in the product's duet, a retired font, text in an SVG that isn't outlined, a mark that ends on a different shape than its file, words too faint to read, and a mark that falls apart at 16 px. Each report names the file, what was found and what was expected. It never fixes anything by itself.
+It reports a missing file, a colour that isn't in the product's duet, a retired font, text in an SVG that isn't outlined, a mark that was redrawn or ends on a different shape than its file, words too faint to read, and a mark that falls apart at 16 px. Each report names the file, what was found and what was expected. It never fixes anything by itself.
+
+What it goes by:
+
+- **Files** are listed in `brand/set.json`, which the kit reads too. A link to a file that's gone counts as missing
+- **Colours** may be a tone, the mix of a duet's two tones, or a tone mixed with light or with the ground, the way film is. Leraniode's own duet may be beside a product's when the file names Leraniode. In a picture without text, such as a PNG, it goes by the hue
+- **Fonts** are the ones in `brand/type.json`. Any other is out, so nobody has to keep a list of retired ones
+- **Marks** are drawn, and set beside the one in `brand/`. Edges a hair to the side are let go
+- **Words** are measured on a web page as it looks, against what is behind them. Words drawn as outlines or inside a PNG can't be found, so nobody checks those
+- **Limits** are in `brand/limits.json`
+
+It runs on every metabox pull request, from `.github/workflows/check.yml` here.
 
 ## 5. What belongs where
 

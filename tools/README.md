@@ -38,6 +38,28 @@ npm run make -- wondertone --recipe release --version v0.7 --line "What changed.
 
 It runs from GitHub too: Actions, **Make a set**, choose a product, and it opens a pull request on metabox. That needs a secret called `METABOX_TOKEN` in this repo: a fine-grained token for `leraniode/metabox` only, that may write contents and pull requests.
 
+## check.ts
+
+Says what's wrong with a folder of files, and changes nothing. [DESIGN.md](../docs/DESIGN.md#check) says what it goes by.
+
+```sh
+npm run check -- ../metabox
+```
+
+metabox runs it on every pull request with a workflow of its own:
+
+```yaml
+name: Check pictures
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: leraniode/underlight/.github/workflows/check.yml@main
+```
+
+By hand: Actions, **Check pictures**, checks metabox as it is now.
+
 ## page.ts
 
 Dresses a folder of plain HTML pages, and puts the styles, the script and the fonts beside them. [SITES.md](../docs/SITES.md) says how a page is written. `npm run pages` does it for `pages/scenes` and `pages/underlight`. A site that has installed Underlight runs the same thing as `npx underlight page`.

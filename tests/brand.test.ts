@@ -33,6 +33,12 @@ test('type, motion, moves, sound and words are read', () => {
   assert.equal(brand.words.name, 'leraniode');
 });
 
+test('the files a product has, and the limits, are facts', () => {
+  assert.deepEqual(brand.set.product.find(({ is }) => is === 'header'), { file: 'png/{id}-readme-header-3200x1280.png', is: 'header', size: [3200, 1280] });
+  assert.equal(brand.limits.contrast, 4.5);
+  assert.equal(brand.limits.smallest, 16);
+});
+
 test("the film's look, and how each sign is made, are facts", () => {
   assert.equal(brand.look.fold, 54);
   assert.equal(product(brand, 'lythin').film.way, 'book');

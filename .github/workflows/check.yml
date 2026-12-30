@@ -1,0 +1,35 @@
+name: Check pictures
+
+# metabox calls this one on every pull request. Run by hand from the Actions tab, it checks metabox as it is now.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event_name == 'workflow_dispatch' && 'leraniode/metabox' || github.repository }}
+          path: pictures
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: leraniode/underlight
+          path: underlight
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.18"
+          cache: npm
+          cache-dependency-path: underlight/package-lock.json
+      - run: npm ci
+        working-directory: underlight
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: underlight
+      - run: node tools/check.ts ../pictures
+        working-directory: underlight

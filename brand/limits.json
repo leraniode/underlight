@@ -1,0 +1,10 @@
+{
+  "$description": "Where something stops being good enough. check reads these.",
+  "contrast": { "$type": "number", "$value": 4.5, "$description": "Words against what is behind them" },
+  "largeContrast": { "$type": "number", "$value": 3, "$description": "The same, for large words" },
+  "large": { "$type": "dimension", "$value": { "value": 24, "unit": "px" }, "$description": "From here on, words are large" },
+  "smallest": { "$type": "dimension", "$value": { "value": 16, "unit": "px" }, "$description": "The smallest a mark is ever shown" },
+  "lost": { "$type": "number", "$value": 0.5, "$description": "How much of its shape a mark may lose at the smallest size. A mark that loses more needs a small version" },
+  "redrawn": { "$type": "number", "$value": 0.002, "$description": "How much of a mark may be off the shape in brand/, once edges a hair to the side are let go" },
+  "stray": { "$type": "number", "$value": 0.01, "$description": "How much of a picture's colour may be outside its duets" }
+}
