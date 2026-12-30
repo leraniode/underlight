@@ -8,5 +8,10 @@
     "way": "prompt",
     "phase": 0.3,
     "when": [[0, 0.86], [0.12, 1]]
+  },
+  "pictures": {
+    "canvas": { "drift": 21, "turn": 0.9, "scale": 1.15, "reach": 1 },
+    "header": [706, -150, 960],
+    "lockup": { "size": 321.6, "top": 382.3, "gap": 101.2 }
   }
 }

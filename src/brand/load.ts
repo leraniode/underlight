@@ -2,25 +2,25 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fact } from './fact.ts';
 import { hexOf } from './oklch.ts';
-import type { Brand, Colour, Duet, Leraniode, Motion, Move, Outlines, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
+import type { Brand, Colour, Duet, Leraniode, Motion, Move, Outlines, Pictures, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
 
 const here = join(import.meta.dirname, '../../brand');
 
 /** Reads all of brand/. Anything wrong or missing throws, with the file and the name. */
 export function load(dir = here): Brand {
   const files = new Files(dir);
-  const { tones, neutrals, duets } = readColour(files.json('colour.json'));
+  const { tones, neutrals, duets } = readColour(files.json('colour.json')), film = readFilm(files.json('film.json'));
   return {
     tones, neutrals, duets,
     type: readType(files.json('type.json')),
     motion: readMotion(files.json('motion.json')),
-    ...readFilm(files.json('film.json')),
+    ...film,
     outlines: readOutlines(files.json('fonts/outlines/Sora-600.json')),
     moves: readMoves(files.json('moves.json')),
     sound: readSound(files.json('sound.json'), tones),
     words: readWords(files.json('words.json')),
     leraniode: readLeraniode(files, duets),
-    products: Object.fromEntries(files.folders('products').map(id => [id, readProduct(files, id, duets)])),
+    products: Object.fromEntries(files.folders('products').map(id => [id, readProduct(files, id, duets, film.canvas)])),
   };
 }
 
@@ -134,9 +134,9 @@ function readMotion(file: Fact): Motion {
   };
 }
 
-function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon' | 'pace'> {
-  const film = file.fields(['look', 'ribbon', 'pace'], ['$description']), ribbon = film.ribbon.fields(['fold', 'lean']), pace = film.pace.fields(['travel', 'arrive', 'become', 'dance']);
-  const look = film.look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
+function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon' | 'pace' | 'canvas'> {
+  const film = file.fields(['look', 'ribbon', 'pace', 'canvas'], ['$description']), ribbon = film.ribbon.fields(['fold', 'lean']), pace = film.pace.fields(['travel', 'arrive', 'become', 'dance']);
+  const canvas = film.canvas.fields(['turn', 'scale', 'reach']), look = film.look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
   const number = (fact: Fact) => token(fact, 'number').number(0);
   return {
     look: {
@@ -145,6 +145,7 @@ function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon' | 'pace'> {
     },
     ribbon: { fold: token(ribbon.fold, 'number').number(1), lean: number(ribbon.lean) },
     pace: { travel: number(pace.travel), arrive: number(pace.arrive), become: number(pace.become), dance: number(pace.dance) },
+    canvas: { turn: number(canvas.turn), scale: number(canvas.scale), reach: number(canvas.reach) },
   };
 }
 
@@ -226,11 +227,25 @@ function readLeraniode(files: Files, duets: Brand['duets']): Leraniode {
   };
 }
 
-function readProduct(files: Files, id: string, duets: Brand['duets']): Product {
+/** What is right for most marks, until somebody has looked at a new one. */
+function readPictures(fact: Fact | undefined, canvas: Brand['canvas']): Pictures {
+  const { canvas: cut, header, lockup } = fact?.fields([], ['canvas', 'header', 'lockup']) ?? {};
+  const own = cut?.fields(['drift'], ['turn', 'scale', 'reach']), at = lockup?.fields(['size', 'top', 'gap']);
+  return {
+    canvas: {
+      drift: own?.drift.number() ?? 0, turn: own?.turn?.number() ?? canvas.turn,
+      scale: own?.scale?.number(0.1) ?? canvas.scale, reach: own?.reach?.number(0) ?? canvas.reach,
+    },
+    header: header ? header.list(3).map(n => n.number()) as Pictures['header'] : [700, -180, 1000],
+    lockup: at ? { size: at.size.number(1), top: at.top.number(), gap: at.gap.number(0) } : { size: 320, top: 392, gap: 100 },
+  };
+}
+
+function readProduct(files: Files, id: string, duets: Brand['duets'], canvas: Brand['canvas']): Product {
   const folder = `products/${id}`, small = `${folder}/mark-small.svg`;
   const strips = readStrips(files.json(`${folder}/strips.json`));
   const count = strips.states[0]?.length ?? 0, each = ', one for each strip';
-  const about = files.json(`${folder}/product.json`).fields(['name', 'duet', 'line', 'sign', 'becomes', 'film']);
+  const about = files.json(`${folder}/product.json`).fields(['name', 'duet', 'line', 'sign', 'becomes', 'film'], ['pictures']);
   const { phase, when, into, way } = about.film.fields(['phase', 'when'], ['into', 'way']);
   return {
     id,
@@ -257,6 +272,7 @@ function readProduct(files: Files, id: string, duets: Brand['duets']): Product {
       }),
     },
     mark: files.svg(`${folder}/mark.svg`),
+    pictures: readPictures(about.pictures, canvas),
     ...(files.has(small) && { markSmall: files.svg(small) }),
     strips,
   };

@@ -21,7 +21,7 @@ Colours, sizes, curves and times follow the [Design Tokens format](https://www.d
 
 | File | |
 |---|---|
-| `product.json` | Name, duet, line, the sign it starts as and how that is made, how it becomes its mark |
+| `product.json` | Name, duet, line, the sign it starts as and how that is made, how it becomes its mark, and where the mark goes in its pictures |
 | `mark.svg` | The shape. This is the truth |
 | `mark-small.svg` | Only when the mark needs a simpler one at small sizes |
 | `strips.json` | The same shape as strips of film. Made from the mark, never by hand |

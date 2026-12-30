@@ -11,7 +11,7 @@ Leraniode's brand: how it looks, moves, sounds and appears.
 A brand book says what is right. Underlight is where it runs. The colour in a page, the fold in a film and the picture on top of a README all come from here, so they can't disagree.
 
 > [!NOTE]
-> The facts are here: colours, type, motion, notes, fonts, marks and every product. The code that reads them is in `src/brand`, and the code that draws is in `src/draw`, and `src/page` turns plain HTML into a finished page. The kit isn't built yet.
+> The facts are here: colours, type, motion, notes, fonts, marks and every product. The code that reads them is in `src/brand`, the code that draws is in `src/draw`, `src/page` turns plain HTML into a finished page, and `src/kit` makes a product's pictures. Nothing checks metabox yet.
 
 | | |
 |---|---|
@@ -20,7 +20,7 @@ A brand book says what is right. Underlight is where it runs. The colour in a pa
 | [`docs/SITES.md`](docs/SITES.md) | How a site is built on it |
 | [`docs/PLAN.md`](docs/PLAN.md) | The steps to a first release |
 | [`pages/`](pages) | Underlight's own page, and the ones the tests look at |
-| [`src/`](src) | The code. It reads the facts, writes them as CSS, draws, and dresses pages |
+| [`src/`](src) | The code. It reads the facts, writes them as CSS, draws, dresses pages, and makes pictures |
 | [`draft/`](draft) | What is left of the prototype: the scripts that shape a new mark |
 | [`tools/`](tools) | Run by hand, when a colour or a mark changes |
 
@@ -32,9 +32,10 @@ npm test
 npm run css
 npm run draw
 npm run pages
+npm run make -- leritos --to dist/leritos
 ```
 
-`npm run draw` makes `dist/draw.html`, a page with every drawing on it and one number to drag. `npm run pages` makes `dist/underlight/index.html`, which is Underlight's own page, and two smaller ones in `dist/scenes`. The tests compare each drawing with a picture in `tests/pictures`. When a drawing should change, run `npm run pictures` and look at each picture before you commit it.
+`npm run draw` makes `dist/draw.html`, a page with every drawing on it and one number to drag. `npm run pages` makes `dist/underlight/index.html`, which is Underlight's own page, and two smaller ones in `dist/scenes`. `npm run make` makes a product's logos, lockups, README header and link preview. The tests compare each drawing with a picture in `tests/pictures`. When a drawing should change, run `npm run pictures` and look at each picture before you commit it.
 
 Finished pictures and logos are in [metabox](https://github.com/leraniode/metabox).
 

@@ -158,8 +158,8 @@ export type Row = [number, number, number, number, number];
 
 const CAP = 10;
 
-/** A strip as rows from edge to edge, with its round ends. `finer` puts more rows between two points. */
-export function rows(strip: Moving, finer: number): { rows: Row[]; length: number } {
+/** A strip as rows from edge to edge, with its round ends. `finer` puts more rows between two points. `always` gives a flat end its rows too, so there are as many at every moment. */
+export function rows(strip: Moving, finer: number, always = false): { rows: Row[]; length: number } {
   const { n, x, y, edges, ends } = strip, out: Row[] = [];
   const direction = (i: number): [number, number] | null => {
     const a = Math.max(0, i - 1), b = Math.min(n, i + 1), dx = x[b]! - x[a]!, dy = y[b]! - y[a]!, d = Math.hypot(dx, dy);
@@ -176,7 +176,7 @@ export function rows(strip: Moving, finer: number): { rows: Row[]; length: numbe
   let run = strip.from;
   const cap = (i: number, sign: 1 | -1, round: number) => {
     const { at: [cx, cy], toward: [tx, ty], edge: [lx, ly, rx, ry] } = frames[i]!, half = Math.hypot(rx - lx, ry - ly) / 2;
-    if (round < 0.01 || half < 0.01) return;
+    if (!always && (round < 0.01 || half < 0.01)) return;
     for (let step = 1; step <= CAP; step++) {
       const g = (sign < 0 ? CAP + 1 - step : step) / CAP * Math.PI / 2;
       const out_ = Math.sin(g) * half * round * sign, c = Math.max(Math.cos(g), 0.0001);

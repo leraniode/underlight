@@ -8,5 +8,10 @@
     "way": "unwind",
     "phase": 0.75,
     "when": [[0, 0.9], [0.12, 1]]
+  },
+  "pictures": {
+    "canvas": { "drift": 3 },
+    "header": [634, -238, 1136],
+    "lockup": { "size": 312.5, "top": 392.6, "gap": 105 }
   }
 }

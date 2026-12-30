@@ -8,5 +8,10 @@
     "way": "stand",
     "phase": 0.71,
     "when": [[0, 0.82], [0.62, 1]]
+  },
+  "pictures": {
+    "canvas": { "drift": 5.4 },
+    "header": [805, -189, 1018],
+    "lockup": { "size": 294.7, "top": 404.4, "gap": 96.2 }
   }
 }

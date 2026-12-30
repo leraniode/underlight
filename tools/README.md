@@ -27,6 +27,17 @@ Makes the page in `pages/draw`, with every drawing on it, as one file: `dist/dra
 npm run draw
 ```
 
+## make.ts
+
+Makes a product's pictures and SVG files, in the places metabox keeps them. It writes only what is different.
+
+```sh
+npm run make -- leritos --to ../metabox/leritos
+npm run make -- wondertone --recipe release --version v0.7 --line "What changed." --to ../metabox/wondertone
+```
+
+It runs from GitHub too: Actions, **Make a set**, choose a product, and it opens a pull request on metabox. That needs a secret called `METABOX_TOKEN` in this repo: a fine-grained token for `leraniode/metabox` only, that may write contents and pull requests.
+
 ## page.ts
 
 Dresses a folder of plain HTML pages, and puts the styles, the script and the fonts beside them. [SITES.md](../docs/SITES.md) says how a page is written. `npm run pages` does it for `pages/scenes` and `pages/underlight`. A site that has installed Underlight runs the same thing as `npx underlight page`.

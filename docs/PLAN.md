@@ -57,10 +57,10 @@ The drawing pieces, each a function of one number.
 
 ## 5. Kit
 
-- [ ] Recipes and templates, opened and photographed at exact size
-- [ ] Remake Leritos's set, and compare it with the one in metabox
-- [ ] Then the other nine
-- [ ] Run it from GitHub, so it needs no strong laptop: choose a product, get a pull request on metabox
+- [x] Recipes and templates, opened and photographed at exact size
+- [x] Remake Leritos's set, and compare it with the one in metabox
+- [x] Then the other nine
+- [ ] Run it from GitHub, so it needs no strong laptop: choose a product, get a pull request on metabox. Written, and ticked once it has run: it needs the `METABOX_TOKEN` secret
 
 **Done when** changing Leritos's line in `product.json` and running one command gives a correct new README header. **Release v0.7.0.**
 
@@ -74,4 +74,4 @@ The drawing pieces, each a function of one number.
 
 ## 7. More to make
 
-Only once something real needs it: posts, release covers, clips of a move, sound, `tools/shape` tidied for the next new mark.
+Only once something real needs it: posts, clips of a move, sound, `tools/shape` tidied for the next new mark.
