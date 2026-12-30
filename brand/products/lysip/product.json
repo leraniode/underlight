@@ -1,7 +1,7 @@
 {
   "name": "Lysip",
   "duet": "current",
-  "line": "For building your own protocols, in Go.",
+  "line": "For building your own protocols.",
   "sign": "://",
   "becomes": "The first stroke is the mast and fills as the sail, the second is the wake.",
   "film": {
