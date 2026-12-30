@@ -79,7 +79,8 @@ Adding a product is adding a folder. No code changes.
 
 | Piece | What it draws | Now in |
 |---|---|---|
-| film | A sign becoming its mark, in folds of film | `draft/film.js` |
+| film | A sign being made in its own way, then becoming its mark, in folds of film | `draft/film.js`, `draft/ways.js` |
+| grains | Words coming apart and settling as other words | `draft/grain.js` |
 | swash | The background, and Leraniode's mark opening into it | `draft/swash.js` |
 | canvas | The same film as a whole surface | metabox `canvas/` |
 | letters | A heading as its outline and points, then filled | `draft/look.js` |

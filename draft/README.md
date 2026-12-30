@@ -5,6 +5,8 @@ The code from the prototype. It works, and it isn't tidy. Each step of the [plan
 | File | What it does | Goes to |
 |---|---|---|
 | `film.js` | A sign becoming its mark, in folds of film (WebGL2) | `src/draw` |
+| `ways.js` | How each sign is made where it stands: a slash is struck, a pipe stands up, a prompt blinks | `src/draw` |
+| `grain.js` | Words that come apart into grains and settle as other words | `src/draw` |
 | `swash.js` | The background, and the mark opening into it (WebGL2) | `src/draw` |
 | `mark.js`, `whole.js` | Hand the mark's data to `swash.js` | gone, once `src/brand` reads it |
 | `look.js`, `sora.json` | A heading as its outline and points | `src/draw` |
