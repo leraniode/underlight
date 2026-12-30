@@ -1,5 +1,5 @@
-import type { Product } from '../brand/types.ts';
-import { becoming, type Moving, rows, widest } from './strips.ts';
+import type { Product, Shaped } from '../brand/types.ts';
+import { becoming, making, type Moving, rows, widest } from './strips.ts';
 import type { Surface } from './surface.ts';
 
 export interface Flat {
@@ -32,6 +32,27 @@ export function flat(product: Product): Flat {
     },
   };
 }
+
+/**
+ * Each strip as a path, with the same steps at every moment, so an SVG can move from one to the next by itself. From 0 to 1
+ * the sign is made, and from 1 to 2 it becomes the mark. A strip that can't be seen is ''. Fewer points than the film has: it's for something that moves.
+ */
+export function parts(product: Shaped): (at: number) => string[] {
+  const first = making(product), then = becoming(product);
+  return at => (at < 1 ? first(at) : then(at - 1)).map(strip => {
+    if (widest(strip) < 0.05) return '';
+    const all = rows(strip, 1, true).rows, step = (all.length - 1) / FEW, cut = Array.from({ length: FEW + 1 }, (_, i) => all[Math.round(i * step)]!);
+    const around: Point[] = [...cut.map((r): Point => [r[0], r[1]]), ...cut.slice(1, -1).toReversed().map((r): Point => [r[2], r[3]])];
+    // both edges meet at an end, so its point is there once
+    // a curve from the middle of each side to the middle of the next one, through the point between them, so no corner shows
+    const middle = (i: number): Point => { const a = around[i]!, b = around[(i + 1) % around.length]!; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+    const through = ([x, y]: Point, i: number): Point => { const a = around.at(i - 1)!, b = around[(i + 1) % around.length]!; return [1.5 * x - (a[0] + b[0]) / 4, 1.5 * y - (a[1] + b[1]) / 4]; };
+    const point = ([x, y]: Point) => `${+x.toFixed(1)} ${+y.toFixed(1)}`;
+    return `M${point(middle(around.length - 1))}Q${around.map((p, i) => `${point(through(p, i))} ${point(middle(i))}`).join(' ')}Z`;
+  });
+}
+
+const FEW = 36;
 
 type Point = [number, number];
 
