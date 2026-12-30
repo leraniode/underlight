@@ -5,6 +5,6 @@
   "large": { "$type": "dimension", "$value": { "value": 24, "unit": "px" }, "$description": "From here on, words are large" },
   "smallest": { "$type": "dimension", "$value": { "value": 16, "unit": "px" }, "$description": "The smallest a mark is ever shown" },
   "lost": { "$type": "number", "$value": 0.5, "$description": "How much of its shape a mark may lose at the smallest size. A mark that loses more needs a small version" },
-  "redrawn": { "$type": "number", "$value": 0.02, "$description": "How far a mark's shape may be from the one in brand/" },
+  "redrawn": { "$type": "number", "$value": 0.002, "$description": "How much of a mark may be off the shape in brand/, once edges a hair to the side are let go" },
   "stray": { "$type": "number", "$value": 0.01, "$description": "How much of a picture's colour may be outside its duets" }
 }
