@@ -5,6 +5,8 @@ export interface Brand {
   duets: Record<string, Duet>;
   type: Type;
   motion: Motion;
+  look: Look;
+  outlines: Outlines;
   moves: Move[];
   sound: Sound;
   words: Words;
@@ -44,6 +46,35 @@ export interface Motion {
   curve: Record<string, [number, number, number, number]>;
   /** In ms. */
   time: Record<string, number>;
+}
+
+/** How all film looks. Lengths are on the marks' own 96 grid. */
+export interface Look {
+  /** How far apart the folds are. */
+  fold: number;
+  /** How much a fold leans across the strip. */
+  lean: number;
+  /** How unevenly they are spaced. */
+  wave: number;
+  /** How dark the film is just before the next fold. */
+  shade: number;
+  /** How bright the edge of a fold is. */
+  light: number;
+  /** How much a line sways while it is on its way. */
+  bend: number;
+}
+
+/** The letters of the heading font, the way a type designer draws them. */
+export interface Outlines {
+  /** The size all the numbers are for. */
+  em: number;
+  /** How far the letters may reach above and below the line they stand on. */
+  up: number;
+  down: number;
+  /** How far each letter moves the next one along. */
+  wide: Record<string, number>;
+  /** For each letter, its contours. The first point is where one starts, then a line is [x, y] and a curve is [arm, arm, end]. */
+  glyphs: Record<string, number[][][]>;
 }
 
 export interface Move { name: string; happens: string; says: string; for: string }
@@ -95,6 +126,8 @@ export interface Product {
   sign: string;
   becomes: string;
   film: {
+    /** How its sign is made, by the names in src/draw/ways.ts. Without one, each strip is drawn from its start to its end. */
+    way?: string;
     /** Where the folds sit. */
     phase: number;
     /** The part of the way each strip travels in. */

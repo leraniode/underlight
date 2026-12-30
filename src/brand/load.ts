@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fact } from './fact.ts';
 import { hexOf } from './oklch.ts';
-import type { Brand, Colour, Duet, Leraniode, Motion, Move, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
+import type { Brand, Colour, Duet, Leraniode, Look, Motion, Move, Outlines, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
 
 const here = join(import.meta.dirname, '../../brand');
 
@@ -14,6 +14,8 @@ export function load(dir = here): Brand {
     tones, neutrals, duets,
     type: readType(files.json('type.json')),
     motion: readMotion(files.json('motion.json')),
+    look: readLook(files.json('film.json')),
+    outlines: readOutlines(files.json('fonts/outlines/Sora-600.json')),
     moves: readMoves(files.json('moves.json')),
     sound: readSound(files.json('sound.json'), tones),
     words: readWords(files.json('words.json')),
@@ -132,6 +134,31 @@ function readMotion(file: Fact): Motion {
   };
 }
 
+function readLook(file: Fact): Look {
+  const look = file.fields(['look'], ['$description']).look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
+  const number = (fact: Fact) => token(fact, 'number').number(0);
+  return {
+    fold: token(look.fold, 'number').number(1), lean: number(look.lean), wave: number(look.wave),
+    shade: number(look.shade), light: number(look.light), bend: number(look.bend),
+  };
+}
+
+function readOutlines(file: Fact): Outlines {
+  const { em, up, down, wide, glyphs } = file.fields(['em', 'up', 'down', 'wide', 'glyphs']);
+  const widths = wide.group(f => f.number(0));
+  return {
+    em: em.number(1), up: up.number(0), down: down.number(0), wide: widths,
+    glyphs: glyphs.group((letter, name) => {
+      if (!Object.hasOwn(widths, name)) throw new Fact(wide.file, `wide.${name}`, undefined).wrong('is missing');
+      return letter.list().map(contour => contour.list().map((step, i) => {
+        const numbers = step.list();
+        if (numbers.length !== 2 && (i === 0 || numbers.length !== 6)) throw step.wrong(`has ${numbers.length}, and should have ${i ? '2 or 6' : '2'}`);
+        return numbers.map(f => f.number());
+      }));
+    }),
+  };
+}
+
 function readMoves(file: Fact): Move[] {
   return file.fields(['about', 'moves']).moves.list().map(fact => {
     const move = fact.fields(['name', 'happens', 'says', 'for']);
@@ -195,7 +222,7 @@ function readProduct(files: Files, id: string, duets: Brand['duets']): Product {
   const strips = readStrips(files.json(`${folder}/strips.json`));
   const count = strips.states[0]?.length ?? 0, each = ', one for each strip';
   const about = files.json(`${folder}/product.json`).fields(['name', 'duet', 'line', 'sign', 'becomes', 'film']);
-  const { phase, when, into } = about.film.fields(['phase', 'when'], ['into']);
+  const { phase, when, into, way } = about.film.fields(['phase', 'when'], ['into', 'way']);
   return {
     id,
     name: about.name.text(),
@@ -204,6 +231,7 @@ function readProduct(files: Files, id: string, duets: Brand['duets']): Product {
     sign: about.sign.text(),
     becomes: about.becomes.text(),
     film: {
+      ...(way && { way: way.text() }),
       phase: phase.number(0, 1),
       when: when.list(count, each).map(fact => {
         const [from, to] = pair(fact, 0, 1);

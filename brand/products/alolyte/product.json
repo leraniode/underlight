@@ -5,6 +5,7 @@
   "sign": ".",
   "becomes": "A point makes a line, and the line makes a shape.",
   "film": {
+    "way": "well",
     "phase": 0.28,
     "when": [[0, 1], [0, 1]]
   }
