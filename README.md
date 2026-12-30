@@ -11,7 +11,7 @@ Leraniode's brand: how it looks, moves, sounds and appears.
 A brand book says what is right. Underlight is where it runs. The colour in a page, the fold in a film and the picture on top of a README all come from here, so they can't disagree.
 
 > [!NOTE]
-> The facts are here: colours, type, motion, notes, fonts, marks and every product. The code is still a draft from the prototype, and nothing is released.
+> The facts are here: colours, type, motion, notes, fonts, marks and every product. The code that reads them is in `src/brand`. The code that draws is still a draft from the prototype, and nothing is released.
 
 | | |
 |---|---|
@@ -19,8 +19,17 @@ A brand book says what is right. Underlight is where it runs. The colour in a pa
 | [`docs/DESIGN.md`](docs/DESIGN.md) | What Underlight is and how it's put together |
 | [`docs/SITES.md`](docs/SITES.md) | How a site is built on it |
 | [`docs/PLAN.md`](docs/PLAN.md) | The steps to a first release |
+| [`src/`](src) | The code. So far it reads the facts and writes them as CSS |
 | [`draft/`](draft) | The prototype's code, to be moved and tidied step by step |
 | [`tools/`](tools) | Run by hand, when a colour or a mark changes |
+
+To work on it, you need Node 22.18 or newer, and Go for one of the tests.
+
+```sh
+npm install
+npm test
+npm run css
+```
 
 Finished pictures and logos are in [metabox](https://github.com/leraniode/metabox).
 
