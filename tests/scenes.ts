@@ -26,6 +26,11 @@ export async function open(t: { after: (f: () => unknown) => void }, html: strin
     // steady: every frame is 33 ms after the last, so film isn't drawn smaller halfway through a test that compares pictures
     let real = 0, time = 1000;
     window.requestAnimationFrame = then => { w.frames++; w.waiting++; return ask(now => { w.waiting--; if (now !== real) { real = now; time += 33; } then(steady ? time : now); }); };
+    // a timer may ask for a frame, so a page that waits for one isn't at rest
+    const later = window.setTimeout.bind(window), stop = window.clearTimeout.bind(window), timers = new Set<number>();
+    const over = (id: number) => { if (timers.delete(id)) w.waiting--; };
+    window.setTimeout = ((then: () => void, ms?: number) => { const id = later(() => { over(id); then(); }, ms); timers.add(id); w.waiting++; return id; }) as typeof setTimeout;
+    window.clearTimeout = id => { over(id as number); stop(id); };
     CanvasRenderingContext2D.prototype.clearRect = function (...a) { w.drawings++; clear.apply(this, a); };
     if (bare) HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
       return kind === 'webgl2' ? null : own.call(this, kind as '2d', ...rest as []);
@@ -38,7 +43,7 @@ export async function open(t: { after: (f: () => unknown) => void }, html: strin
 }
 
 export const counted = (page: Page) => page.evaluate(() => { const { frames, drawings } = window as unknown as { frames: number; drawings: number }; return { frames, drawings }; });
-/** Waits until no frame is on its way, and none has been asked for since the last look. */
+/** Waits until no frame and no timer is on its way, and no frame has been asked for since the last look. */
 export async function rest(page: Page): Promise<void> {
   for (let last = -1, tries = 0; ; tries++) {
     const { frames } = await counted(page);

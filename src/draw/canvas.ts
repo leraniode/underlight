@@ -53,7 +53,8 @@ export function canvas({ colours: [a, b] }: Duet): Canvas {
   };
 }
 
-const shared = sharing(gl => {
+// a page that has no canvas leaves all of this out
+const shared = /* @__PURE__ */ sharing(gl => {
   const program = link(gl, VERTEX, FRAGMENT), corner = gl.getAttribLocation(program, 'a');
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
