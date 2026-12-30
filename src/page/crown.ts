@@ -11,7 +11,9 @@ export function crown(): void {
   let here: HTMLElement | undefined;
 
   const place = () => {
-    const line = innerHeight * 0.42, now = scenes.findLast(scene => scene.getBoundingClientRect().top <= line);
+    const line = innerHeight * 0.42, on = scenes.findLast(scene => scene.getBoundingClientRect().top <= line);
+    // a scene without a title is part of the one before it. The first and the last scene are nobody's part
+    const now = on?.matches('.prelude, .endcap') ? on : named.findLast(scene => scene.getBoundingClientRect().top <= line);
     const top = prelude?.offsetHeight ?? 0, end = ending ? ending.getBoundingClientRect().top / innerHeight : 1;
     // on the film the name goes white. The dark behind the crown comes once the film has left, and goes again at the ending
     bar.classList.toggle('film', film && scrollY < top * 0.5 || end < 0.06);

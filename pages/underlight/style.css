@@ -1,0 +1,87 @@
+/* Only what this page has and others don't. Everything else is Underlight's own. */
+.chapter { padding-bottom: 0; }
+.chapter h2 { font-size: var(--size-40); }
+.part { padding-block: var(--space-48) 0; }
+.part:has(+ :not(.part)) { padding-bottom: calc(var(--space-24)*3); }
+.part h3 { font-size: var(--size-28); }
+.pair { display: grid; gap: var(--space-32); }
+.big { display: grid; place-items: center; }
+.big svg { width: min(100%, 280px); height: auto; }
+.big .word { font-size: clamp(var(--size-56), 17vw, var(--size-80)); padding-bottom: .12em; }
+
+.swatches { display: grid; gap: var(--space-8); margin-top: var(--space-24); }
+.swatches button { display: grid; grid-template-columns: var(--space-48) 1fr auto; align-items: center; column-gap: var(--space-16); width: 100%; min-height: var(--space-48); text-align: left; }
+.swatches i { grid-row: span 2; align-self: stretch; min-height: var(--space-48); }
+.swatches b, .duets b, .notes b { font-weight: 500; }
+.swatches small { grid-column: 2/-1; color: var(--secondary); font-size: var(--size-14); }
+.duets, .notes { display: grid; gap: var(--space-24); margin-top: var(--space-24); }
+.duets canvas, .notes canvas { margin-bottom: var(--space-4); margin-inline: -4%; width: 108%; }
+.notes button { width: 100%; text-align: left; }
+
+.fonts { display: grid; gap: var(--space-24); margin-top: var(--space-24); }
+.fonts b { display: block; font-weight: 400; font-size: var(--size-40); line-height: var(--line-heading); }
+.fonts .sora { font-family: var(--family-heading); font-weight: 600; }
+.fonts .martian { font-family: var(--family-code); font-size: var(--size-28); }
+
+.marks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24) var(--space-16); margin-top: var(--space-24); text-align: center; }
+.part .marks h3 { font-size: var(--size-16); }
+.moves { display: grid; gap: var(--space-32); }
+.moves .shown { display: grid; grid-template-columns: 1fr 128px; gap: var(--space-16); align-items: center; }
+.part .moves h3 { font-size: var(--size-20); }
+.play { min-height: 44px; text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--border); }
+.play:hover { text-decoration-color: currentColor; }
+
+/* on a phone the film stays in view while your thumb is on a slider */
+.tool .stand { position: sticky; top: var(--crown); z-index: 1; background: var(--page); display: grid; place-items: center; }
+.tool .stand::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-32); background: linear-gradient(var(--page), transparent); pointer-events: none; }
+.tool canvas { width: min(100%, 34svh); }
+.picks { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-block: var(--space-24); }
+.picks button { min-width: var(--space-48); min-height: var(--space-48); color: var(--secondary); border-bottom: 2px solid transparent; }
+.picks button[aria-pressed=true] { color: var(--primary); border-color: var(--b); }
+.picks code { font-size: var(--size-16); }
+.dials { margin-top: var(--space-32); }
+.dial { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-16); align-items: baseline; margin-top: var(--space-12); }
+.dial small { color: var(--secondary); font-size: var(--size-14); margin-left: var(--space-4); }
+.dial output { font-family: var(--family-code); font-size: var(--size-14); }
+.dial input { grid-column: 1/-1; }
+input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--border), var(--border)) center/100% 2px no-repeat; cursor: pointer; touch-action: pan-y; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--primary); }
+#t-save { margin-top: var(--space-32); }
+#t-save pre { margin-block: var(--space-12); font-size: var(--size-14); }
+textarea { display: block; width: 100%; margin-top: var(--space-16); padding: 0; border: 0; background: none; color: var(--secondary); font: 400 var(--size-12)/1.6 var(--family-code); }
+
+.rules { display: grid; gap: var(--space-12); margin-top: var(--space-16); max-width: 44em; }
+.places { display: grid; gap: var(--space-32); }
+.places img { display: block; width: 100%; height: auto; }
+.places figcaption { margin-top: var(--space-8); font-size: var(--size-14); }
+
+@media (min-width: 900px) {
+  .chapter h2 { font-size: var(--size-56); }
+  .part { padding-block: calc(var(--space-24)*4) 0; }
+  .part:has(+ :not(.part)) { padding-bottom: calc(var(--space-48)*2); }
+  .pair { grid-template-columns: 5fr 7fr; gap: var(--space-48); align-items: center; }
+  .swatches { grid-template-columns: repeat(5, 1fr); gap: var(--space-24) var(--space-16); }
+  .swatches button { grid-template-columns: 1fr auto; align-content: start; row-gap: var(--space-4); }
+  .swatches i { grid-column: 1/-1; grid-row: auto; height: 120px; margin-bottom: var(--space-8); }
+  .swatches small { grid-column: 1/-1; }
+  .duets, .notes { grid-template-columns: repeat(3, 1fr); gap: var(--space-32) var(--space-48); }
+  .fonts { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .fonts b { font-size: var(--size-56); }
+  .fonts .martian { font-size: var(--size-40); }
+  .marks { grid-template-columns: repeat(5, 1fr); gap: var(--space-48) var(--space-32); }
+  .moves { grid-template-columns: 1fr 1fr; gap: var(--space-48); }
+  .moves li { align-content: center; }
+  .moves .shown { grid-template-columns: 1fr 220px; }
+  .tool .pair { grid-template-columns: 7fr 5fr; align-items: start; }
+  .tool .stand { top: calc(var(--crown) + var(--space-24)); }
+  .tool canvas { width: min(100%, 72svh); }
+  .big svg { width: min(100%, 360px); }
+  .tool .stand::after { display: none; }
+  .picks { gap: 0; }
+  .picks button { min-width: 44px; }
+  .dial small { display: block; margin: 0; }
+  .dials { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-32); }
+  .places { grid-template-columns: 1fr 1fr; align-items: end; }
+  .places figure:first-child { grid-column: 1/-1; }
+}

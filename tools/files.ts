@@ -25,6 +25,6 @@ export const inlined = (file: string) => `data:font/woff2;base64,${font(file).to
 const TO: BuildOptions = { bundle: true, minify: true, format: 'iife', target: ['chrome120', 'firefox121', 'safari17.4'], external: ['fonts/*'], write: false };
 const text = async (made: Promise<BuildResult>) => (await made).outputFiles![0]!.text;
 
-export const script = (file: string) => text(build({ ...TO, entryPoints: [join(root, file)] }));
+export const script = (file: string) => text(build({ ...TO, entryPoints: [file] }));
 /** The styles every page wears, with the facts from brand/ in front. */
 export const styles = (brand: Brand, at: (file: string) => string) => text(build({ ...TO, stdin: { loader: 'css', contents: [faces(at), css(brand), readFileSync(join(root, 'src/page/page.css'), 'utf8')].join('\n') } }));

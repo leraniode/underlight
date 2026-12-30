@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
+import { join } from 'node:path';
 import { dress } from '../src/page/dress.ts';
-import { script, styles } from '../tools/files.ts';
+import { root, script, styles } from '../tools/files.ts';
 import { brand, source, pages, DESKTOP, KINDS, open, rest, to, tall, picture, into } from './scenes.ts';
 
 test('the outline lies exactly on the letters', async t => {
@@ -104,7 +105,7 @@ test('all words can be read against the dark', async t => {
 });
 
 test('a page with the swash and one product is under 100 KB, without its fonts', async () => {
-  const parts = await Promise.all([dress(source('leritos.html'), brand), script('src/page/main.ts'), styles(brand, file => `fonts/${file}`)]);
+  const parts = await Promise.all([dress(source('leritos.html'), brand), script(join(root, 'src/page/main.ts')), styles(brand, file => `fonts/${file}`)]);
   const size = parts.reduce((all, part) => all + gzipSync(part).length, 0);
   assert.ok(size < 100_000, `${size} bytes`);
 });

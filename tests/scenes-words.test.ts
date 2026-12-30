@@ -1,33 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { Page } from 'playwright';
-import { KINDS, pages, open, rest, to, tall } from './scenes.ts';
-
-/** The brightest film behind any words, from what is really on the screen: the page without its words. */
-async function behind(page: Page): Promise<{ words: string; light: number }[]> {
-  const boxes = await page.evaluate(() => {
-    const all: { words: string; x: number; y: number; width: number; height: number }[] = [];
-    for (const element of document.querySelectorAll<HTMLElement>('main :is(h1, h2, h3, p, .act), footer :is(h2, p)')) {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      for (const box of range.getClientRects()) if (box.width > 2 && box.top > 80 && box.bottom < innerHeight) all.push({ words: element.textContent!.trim().slice(0, 30), x: box.x, y: box.y, width: box.width, height: box.height });
-    }
-    return all;
-  });
-  const hide = await page.addStyleTag({ content: 'main *, footer *, .crown, .rail { visibility: hidden !important }' });
-  const shot = (await page.screenshot()).toString('base64');
-  await hide.evaluate(e => (e as Element).remove());
-  return page.evaluate(async ({ shot, boxes }) => {
-    const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), canvas = new OffscreenCanvas(image.width, image.height), surface = canvas.getContext('2d')!;
-    surface.drawImage(image, 0, 0);
-    return boxes.map(({ words, x, y, width, height }) => {
-      const { data } = surface.getImageData(Math.max(0, Math.round(x)), Math.round(y), Math.max(1, Math.round(width)), Math.max(1, Math.round(height)));
-      let light = 0;
-      for (let i = 0; i < data.length; i += 4) light = Math.max(light, data[i]!, data[i + 1]!, data[i + 2]!);
-      return { words, light };
-    });
-  }, { shot, boxes });
-}
+import { KINDS, pages, open, rest, to, tall, behind } from './scenes.ts';
 
 describe('words and film', { concurrency: 2 }, () => {
   for (const [kind, viewport] of [...KINDS, ['small phone', { width: 360, height: 640 }], ['phone on its side', { width: 844, height: 390 }]] as const) test(`words never sit on the film, on a ${kind}`, async t => {
