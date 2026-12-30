@@ -49,17 +49,19 @@ test('two facts that want the same variable are refused', t => {
   assert.throws(() => css(load(dir)), { message: 'Two facts in brand/ want to be --violet' });
 });
 
-test('the draft uses only variables that exist', () => {
-  const draft = readFileSync(join(root, 'draft/underlight.css'), 'utf8');
-  const written = new Set([...`${css(load())}\n${draft}`.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
+const page = readFileSync(join(root, 'src/page/page.css'), 'utf8');
+
+test('the page uses only variables that exist', () => {
+  const written = new Set([...`${css(load())}\n${page}`.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
   // One with a fallback, like var(--shade, 0), is set by a script.
-  for (const [, name] of draft.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(written.has(name), name);
+  for (const [, name] of page.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(written.has(name!), name);
 });
 
-test('the draft types none of the variables brand/ has', () => {
-  const draft = readFileSync(join(root, 'draft/underlight.css'), 'utf8');
-  const ours = new Set([...css(load()).matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
-  assert.deepEqual([...draft.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]).filter(name => ours.has(name)), []);
+test('the page types nothing that brand/ has', () => {
+  const ours = new Set([...css(load()).matchAll(/^\s*(--[\w-]+)\s*:/gm)].map(m => m[1]));
+  assert.deepEqual([...page.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]).filter(name => ours.has(name) && name !== '--page'), []);
+  const plain = page.replace(/\/\*[^]*?\*\//g, '');
+  assert.doesNotMatch(plain, /#[0-9a-f]{3,8}\b|\b(rgba?|hsl|oklch)\(|cubic-bezier|\bease/i, 'a colour or a curve');
 });
 
 test('npm run css writes the file', t => {
