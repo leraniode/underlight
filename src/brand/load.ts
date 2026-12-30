@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fact } from './fact.ts';
+import { hexOf } from './oklch.ts';
 import type { Brand, Colour, Duet, Leraniode, Motion, Move, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
 
 const here = join(import.meta.dirname, '../../brand');
@@ -93,10 +94,15 @@ function readTone(fact: Fact, name: string): Colour {
   colorSpace.oneOf('oklch');
   const [light, chroma, hue] = components.list(3) as [Fact, Fact, Fact];
   const recipe = $extensions.fields(['org.leraniode.wondertone'])['org.leraniode.wondertone'].fields(['light', 'vibrancy', 'hue', 'energy']);
+  const oklch: Colour['oklch'] = [light.number(0, 1), chroma.number(0), hue.number(0, 360)];
+  const shown = hex.matching(/^#[0-9a-f]{6}$/, 'a hex like #020202'), worked = hexOf(oklch);
+  // The components are rounded, so they may land one step away.
+  if ([1, 3, 5].some(i => Math.abs(parseInt(shown.slice(i, i + 2), 16) - parseInt(worked.slice(i, i + 2), 16)) > 1))
+    throw hex.shouldBe(`the colour of its components, ${worked}`);
   return {
     name,
-    hex: hex.matching(/^#[0-9a-f]{6}$/, 'a hex like #020202'),
-    oklch: [light.number(0, 1), chroma.number(0), hue.number(0, 360)],
+    hex: shown,
+    oklch,
     recipe: { light: recipe.light.number(), vibrancy: recipe.vibrancy.number(), hue: recipe.hue.number(), energy: recipe.energy.number() },
     ...($description && { about: $description.text() }),
   };

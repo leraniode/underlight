@@ -8,11 +8,10 @@ The code from the prototype. It works, and it isn't tidy. Each step of the [plan
 | `ways.js` | How each sign is made where it stands: a slash is struck, a pipe stands up, a prompt blinks | `src/draw` |
 | `grain.js` | Words that come apart into grains and settle as other words | `src/draw` |
 | `swash.js` | The background, and the mark opening into it (WebGL2) | `src/draw` |
-| `mark.js`, `whole.js` | Hand the mark's data to `swash.js` | gone, once `src/brand` reads it |
 | `look.js`, `sora.json` | A heading as its outline and points | `src/draw` |
 | `stage.js` | One clock. Draws what is on the screen, and stops when nothing changes | `src/page` |
 | `backdrop.js` | The swash behind a page | `src/page` |
-| `underlight.css` | Colours, type, crown, rail, scenes | `src/page` |
+| `underlight.css` | Type, crown, rail, scenes. Its colours, sizes, curves and times come from `dist/brand.css`: run `npm run css` first | `src/page` |
 | `make/build.py` | Turns each product's lines into strips of film, and checks them against `mark.svg` | `tools/shape` |
 | `make/geo.json` | The lines each mark is drawn with, for `build.py` | `tools/shape` |
 | `make/whole.py` | Turns Leraniode's mark into two whole sheets | `tools/shape` |

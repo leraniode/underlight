@@ -1,5 +1,6 @@
-/* Underlight 0.6, draft: tokens, type and the pieces every page uses.
+/* Underlight 0.6, draft: type and the pieces every page uses.
    Dark only. Nothing sits in a box: text, code and film are straight on the page. */
+@import "../dist/brand.css";   /* colours, duets, sizes, curves and times, from brand/. Made by npm run css */
 @font-face { font-family: "Leraniode Word"; src: url(../fonts/LeraniodeWord.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: Sora; src: url(../fonts/Sora-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url(../fonts/IBMPlexSans.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
@@ -7,29 +8,9 @@
 
 :root {
   color-scheme: dark;
-  --page: oklch(8.47% 0 0);              /* #020202 */
-  --panel: oklch(11.89% .0091 301.7);    /* #060508 */
-  --surface: oklch(16.91% .0127 300.3);  /* #100e14 */
-  --border: oklch(51.93% .0347 295.6);   /* #6a657b */
-  --muted: oklch(55.06% .0342 295.7);    /* #736e84, large labels only */
-  --secondary: oklch(70.01% .0219 295);  /* #9f9cab */
-  --primary: oklch(87.94% .0084 301.3);  /* #d8d6dc */
-  --line: oklch(51.93% .0347 295.6 / .34);
-  --cyan: oklch(63.92% .1055 190);  --blue: oklch(63.94% .12 225.7);   --indigo: oklch(64.06% .1884 263.3);
-  --violet: oklch(63.91% .2113 303.5); --pink: oklch(64.11% .2333 342); --red: oklch(63.91% .2092 20);
-  --amber: oklch(72.12% .1469 53.1); --olive: oklch(84.12% .1496 86.1); --moss: oklch(79.93% .1705 119.1); --green: oklch(63.98% .1562 152);
-  --a: var(--violet); --b: var(--pink);
-  --quick: cubic-bezier(.2, .8, .2, 1);  /* small things arriving */
-  --gentle: cubic-bezier(.5, 0, .2, 1);  /* anything big, or going far */
+  --line: color-mix(in oklch, var(--border) 34%, transparent);
   --gutter: 20px; --crown: 56px;
 }
-[data-duet=paragon]  { --a: var(--violet); --b: var(--pink); }
-[data-duet=nocturne] { --a: var(--indigo); --b: var(--violet); }
-[data-duet=current]  { --a: var(--blue);   --b: var(--indigo); }
-[data-duet=tide]     { --a: var(--cyan);   --b: var(--blue); }
-[data-duet=glade]    { --a: var(--green);  --b: var(--cyan); }
-[data-duet=ember]    { --a: var(--red);    --b: var(--pink); }
-[data-duet=neutral]  { --a: var(--primary); --b: var(--secondary); }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { background: var(--page); scroll-padding-top: calc(var(--crown) + 16px); -webkit-text-size-adjust: 100%; }

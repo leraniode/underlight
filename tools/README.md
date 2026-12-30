@@ -1,6 +1,6 @@
 # Tools
 
-Run by hand, when something in `brand/` has to be made again.
+Run by hand, when something is made from `brand/`, or something in it has to be made again.
 
 ## colour
 
@@ -9,6 +9,14 @@ Takes the tones and duets out of [Glitter](https://github.com/leraniode/glitter)
 ```sh
 cd tools/colour
 GOPRIVATE='github.com/leraniode/*' go run . > ../../brand/colour.json
+```
+
+## css.ts
+
+Writes the facts in `brand/` as CSS variables, to `dist/brand.css`. That file isn't kept in git, so it can't fall behind.
+
+```sh
+npm run css
 ```
 
 ## shape

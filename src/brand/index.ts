@@ -1,5 +1,6 @@
 import type { Brand, Duet, Product } from './types.ts';
 
+export { css } from './css.ts';
 export { load } from './load.ts';
 export type * from './types.ts';
 

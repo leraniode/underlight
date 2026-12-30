@@ -87,6 +87,7 @@ const wrong: [what: string, file: string, change: (json: any) => void, says: str
   ['an unknown kind of strip', strips, j => { j.states[0][0].k = 'edge'; }, 'states[0][0].k is "edge", and should be one of: edges, free'],
   ['an order that draws a strip twice', strips, j => { j.order = [0, 0]; }, 'order is [0,0], and should name each strip once'],
   ['a wrong hex', 'colour.json', j => { j.tone.red.$value.hex = '#f0425'; }, 'tone.red.$value.hex is "#f0425", and should be a hex like #020202'],
+  ['a hex and numbers that are two colours', 'colour.json', j => { j.tone.red.$value.hex = '#ff0000'; }, 'tone.red.$value.hex is "#ff0000", and should be the colour of its components, #f04254'],
   ['a duet of a tone that is not there', 'colour.json', j => { j.duet.ember.$value[0].color = '{tone.rde}'; }, 'duet.ember.$value[0].color is "{tone.rde}", and there is no colour called that'],
   ['a duet of three', 'colour.json', j => { j.duet.ember.$value.push(j.duet.ember.$value[0]); }, 'duet.ember.$value has 3, and should have 2'],
   ['a curve that bounces', 'motion.json', j => { j.curve.quick.$value[1] = 1.4; }, 'curve.quick.$value[1] is 1.4, and should be a number from 0 to 1'],
