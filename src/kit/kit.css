@@ -1,0 +1,10 @@
+/* Over the variables from brand/. Every picture is a page of its own size. */
+body { margin: 0; position: relative; overflow: hidden; background: var(--page); color: var(--primary); font: 400 34px/1.4 var(--family-reading); }
+.clear body { background: none; }
+body > * { position: absolute; }
+body > canvas, body > svg { inset: 0; width: 100%; height: 100%; }
+h1 { margin: 0; width: max-content; padding-bottom: 28px; font: 600 1em/1 var(--family-heading); background: linear-gradient(100deg, var(--a), var(--b)); background-clip: text; color: transparent; }
+h1.middle { left: 50%; translate: -50%; }
+p { margin: 0; }
+.foot code { display: block; margin-bottom: 14px; }
+code { font: 400 28px/1.4 var(--family-code); color: var(--secondary); }

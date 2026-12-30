@@ -1,0 +1,61 @@
+name: Make a set
+
+# Run by hand from the Actions tab. It opens a pull request on metabox, and somebody looks at the pictures there.
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Which product
+        type: choice
+        options: [alolyte, anemode, imnetia, leritos, loafini, lysip, lythin, onix, wondertone, x]
+      recipe:
+        description: Everything it shows itself with, or a release
+        type: choice
+        options: [product, release]
+      version:
+        description: Only for a release, like v0.6
+        type: string
+      line:
+        description: Only for a release. What it says. Empty is the product's own line
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    env:
+      PRODUCT: ${{ inputs.product }}
+      RECIPE: ${{ inputs.recipe }}
+      VERSION: ${{ inputs.version }}
+      LINE: ${{ inputs.line }}
+      BRANCH: underlight/${{ inputs.product }}-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.18"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      # METABOX_TOKEN may write contents and pull requests on metabox, and nothing else
+      - uses: actions/checkout@v7
+        with:
+          repository: leraniode/metabox
+          token: ${{ secrets.METABOX_TOKEN }}
+          path: metabox
+      - run: npm run make -- "$PRODUCT" --recipe "$RECIPE" --version "$VERSION" --line "$LINE" --to "metabox/$PRODUCT"
+      - name: Open the pull request
+        working-directory: metabox
+        env:
+          GH_TOKEN: ${{ secrets.METABOX_TOKEN }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed, so there is no pull request." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git switch -c "$BRANCH"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "feat: make $PRODUCT's $RECIPE files again"
+          git push origin "$BRANCH"
+          gh pr create --head "$BRANCH" --title "$PRODUCT: $RECIPE files from Underlight" --body "Made by Underlight's kit at leraniode/underlight@$GITHUB_SHA. Look at every picture before you merge." >> "$GITHUB_STEP_SUMMARY"
