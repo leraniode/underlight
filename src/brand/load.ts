@@ -204,8 +204,12 @@ const pair = (fact: Fact, from?: number, to?: number) => fact.list(2).map(n => n
 function readLeraniode(files: Files, duets: Brand['duets']): Leraniode {
   const { n, p, s, t } = files.json('leraniode/sheet.json').fields(['n', 'p', 's', 't']);
   const points = p.list().map(f => f.number()), count = points.length / 2;
+  const { duet, home, pictures } = files.json('leraniode/leraniode.json').fields(['duet', 'home', 'pictures']);
+  const address = (fact: Fact) => fact.matching(/^https:\/\/\S+\/$/, 'an https address that ends in /');
   return {
-    duet: readDuet(files.json('leraniode/leraniode.json').fields(['duet']).duet, duets),
+    duet: readDuet(duet, duets),
+    home: address(home),
+    pictures: address(pictures),
     mark: files.svg('leraniode/mark.svg'),
     markWhite: files.svg('leraniode/mark-white.svg'),
     markBlack: files.svg('leraniode/mark-black.svg'),

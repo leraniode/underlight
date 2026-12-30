@@ -1,4 +1,4 @@
-import type { Duet, Leraniode, Sheet } from '../brand/types.ts';
+import type { Duet, Sheet, Sheets } from '../brand/types.ts';
 import { limit, mix, smooth } from './numbers.ts';
 import { blit, link, placed, rgb, sharing, type Surface, uniforms } from './surface.ts';
 import { OPENING, OPENING_VERTEX, PLAIN, PLAIN_VERTEX } from './swash-shader.ts';
@@ -32,7 +32,7 @@ export interface SwashAt {
 export interface Swash { draw(surface: Surface, to: SwashAt): void }
 
 /** Leraniode's background, and its mark opening into it. It wears Leraniode's duet, or a product's. */
-export function swash(leraniode: Leraniode, duet: Duet = leraniode.duet): Swash {
+export function swash(leraniode: Sheets, duet: Duet = leraniode.duet): Swash {
   return {
     draw(surface, { at, x = 0, y = 0, width, height, scale = 1, ...rest }) {
       const start = placed(surface, x, y, 1), left = Math.round(start.x), top = Math.round(start.y);
@@ -47,10 +47,10 @@ export function swash(leraniode: Leraniode, duet: Duet = leraniode.duet): Swash 
   };
 }
 
-const shared = sharing((gl, leraniode: Leraniode) => new Renderer(gl, leraniode));
+const shared = sharing((gl, leraniode: Sheets) => new Renderer(gl, leraniode));
 
 /** Without WebGL: the mark, or the corners as flat sheets. */
-function plain(surface: Surface, { outline }: Leraniode, duet: Duet, at: number, { x, y, width, height, mark = { x: 0, y: 0, size: 0.4 }, form = 1, band = 0, reach = 1, drift = 0 }: How & { x: number; y: number; width: number; height: number }): void {
+function plain(surface: Surface, { outline }: Sheets, duet: Duet, at: number, { x, y, width, height, mark = { x: 0, y: 0, size: 0.4 }, form = 1, band = 0, reach = 1, drift = 0 }: How & { x: number; y: number; width: number; height: number }): void {
   const short = Math.min(width, height), [hx, hy] = [width / 2 / short, height / 2 / short], [a, b] = duet.colours, path = new Path2D();
   surface.save();
   surface.beginPath();
@@ -107,7 +107,7 @@ class Renderer {
   private readonly opening; private readonly openingAt; private readonly film;
   private readonly points: Float32Array;
 
-  constructor(gl: WebGL2RenderingContext, { outline, sheet }: Leraniode) {
+  constructor(gl: WebGL2RenderingContext, { outline, sheet }: Sheets) {
     this.gl = gl;
     this.sheet = sheet;
     this.points = new Float32Array(sheet.p.length / 2 * NUMBERS);

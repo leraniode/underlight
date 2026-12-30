@@ -1,5 +1,5 @@
 import { LOOK } from '../brand/plain.ts';
-import type { Colour, Look, Product } from '../brand/types.ts';
+import type { Colour, Look, Shaped } from '../brand/types.ts';
 import { FRAGMENT, VERTEX } from './film-shader.ts';
 import { outline } from './flat.ts';
 import { mix } from './numbers.ts';
@@ -23,15 +23,15 @@ export interface FilmAt {
 export interface Film { draw(surface: Surface, to: FilmAt): void }
 
 /** A product's sign turning into its mark. 0 is the sign, 1 is the mark. */
-export const film = (product: Product): Film => piece(product, bend => becoming(product, bend));
+export const film = (product: Shaped): Film => piece(product, bend => becoming(product, bend));
 
 /** A product's sign being made where it stands, in its own way. 0 is nothing, 1 is the sign. */
-export function made(product: Product): Film {
+export function made(product: Shaped): Film {
   const strips = making(product);
   return piece(product, () => strips);
 }
 
-function piece(product: Product, shapes: (bend: number) => Strips): Film {
+function piece(product: Shaped, shapes: (bend: number) => Strips): Film {
   let strips: Strips, bend: number | undefined;
   const ribbon = folds();
   return {
@@ -192,3 +192,5 @@ class Renderer {
 }
 
 const renderer = sharing(gl => new Renderer(gl));
+/** Says if this browser can draw folds. If it can't, everything is drawn as flat shapes. */
+export const canFold = () => renderer() !== undefined;

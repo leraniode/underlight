@@ -96,6 +96,10 @@ export interface Words { name: string; line: string; says: string; tagline: stri
 
 export interface Leraniode {
   duet: Duet;
+  /** Where its site is. */
+  home: string;
+  /** Where metabox keeps the finished pictures. */
+  pictures: string;
   /** SVG, as text. */
   mark: string;
   markWhite: string;
@@ -142,6 +146,11 @@ export interface Product {
   markSmall?: string;
   strips: Strips;
 }
+
+/** What it takes to draw a product: everything but its files. */
+export type Shaped = Omit<Product, 'mark' | 'markSmall'>;
+/** What it takes to draw the swash. */
+export type Sheets = Pick<Leraniode, 'duet' | 'outline' | 'sheet'>;
 
 export interface Strips {
   /** The sign first, the mark last. Every state has the same strips. */

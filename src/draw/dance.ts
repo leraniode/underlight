@@ -10,7 +10,7 @@ const N = 72;
 const RING = 38, OVAL = [46, 25] as const, WIDE = 19;
 
 /** Two ribbons circle each other and close into a ring: two tones, one thing. For Leraniode only. 0 is nothing, 1 is the ring. */
-export function dance({ duet: { colours } }: Leraniode): Film {
+export function dance({ duet: { colours } }: Pick<Leraniode, 'duet'>): Film {
   const both = colours.map(() => folds()), look = { ...LOOK, ...RIBBON };
   return {
     draw(surface, { at, drift = 0, look: own, ...to }) {

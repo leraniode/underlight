@@ -1,5 +1,5 @@
 export { dance } from './dance.ts';
-export { film, made, type Film, type FilmAt } from './film.ts';
+export { canFold, film, made, type Film, type FilmAt } from './film.ts';
 export { flat, type Flat } from './flat.ts';
 export { grains, type Grains, type GrainsAt, type Words } from './grains.ts';
 export { letters, type Drawn, type Letters, type LettersAt } from './letters.ts';
