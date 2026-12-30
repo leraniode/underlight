@@ -1,3 +1,4 @@
+export { strip } from './strip.ts';
 export { dance } from './dance.ts';
 export { canFold, film, made, type Film, type FilmAt } from './film.ts';
 export { flat, type Flat } from './flat.ts';

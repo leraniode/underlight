@@ -4,7 +4,7 @@
  */
 import film from '../../brand/film.json' with { type: 'json' };
 import motion from '../../brand/motion.json' with { type: 'json' };
-import type { Look, Motion } from './types.ts';
+import type { Look, Motion, Pace } from './types.ts';
 
 type Curve = Motion['curve'][string];
 
@@ -33,5 +33,17 @@ export const LOOK: Look = {
   fold: fold.$value, lean: lean.$value, wave: wave.$value, shade: shade.$value, light: light.$value, bend: bend.$value,
 };
 export const RIBBON: Pick<Look, 'fold' | 'lean'> = { fold: film.ribbon.fold.$value, lean: film.ribbon.lean.$value };
+export const PACE: Pace = { travel: film.pace.travel.$value, arrive: film.pace.arrive.$value, become: film.pace.become.$value, dance: film.pace.dance.$value };
 /** What everything on a page lands on, in ms. */
 export const BEAT = motion.time.beat.$value.value, LONG = motion.time.long.$value.value;
+
+/** The text of film.json with other numbers in it. A number it doesn't have is refused. */
+export function tuned(numbers: Record<string, number>): string {
+  const file = structuredClone(film), groups: Record<string, { $value: number }>[] = [file.look, file.pace];
+  for (const [name, value] of Object.entries(numbers)) {
+    const group = groups.find(group => Object.hasOwn(group, name));
+    if (!group) throw new Error(`film.json has no number called "${name}"`);
+    group[name]!.$value = value;
+  }
+  return `${JSON.stringify(file, null, 2)}\n`;
+}

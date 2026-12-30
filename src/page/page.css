@@ -59,6 +59,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 /* film. Before the script runs, or without one, its picture is there */
 canvas[data-film], canvas[data-move=dance] { display: block; width: 100%; aspect-ratio: 1; }
 :root:not([data-live]) canvas[data-film] { background: var(--still, none) center/92% no-repeat; }
+canvas[data-film=strip] { aspect-ratio: 8; }
 button:has(> canvas) { display: block; width: 100%; }
 
 /* see inside: what only shows once the switch is on */

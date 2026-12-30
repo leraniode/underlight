@@ -9,6 +9,8 @@ import type { Facts } from './facts.ts';
 export interface Where {
   /** Where underlight.css and underlight.js are. */
   files?: string;
+  /** What to write in the page where it says <!-- facts: name -->. */
+  facts?: Record<string, (brand: Brand) => string>;
 }
 
 /** What can do each move. A move that isn't in brand/moves.json isn't used. */
@@ -17,11 +19,15 @@ const CAN: Record<string, RegExp> = {
   look: /^h[1-3]$/, say: /^(div|section)$/, unfold: /^(section|header|footer)$/,
 };
 
-export function dress(html: string, brand: Brand, { files = 'underlight/' }: Where = {}): string {
+export function dress(html: string, brand: Brand, { files = 'underlight/', facts: written = {} }: Where = {}): string {
+  html = html.replace(/<!-- facts: ([\w-]+) -->/g, (_, name: string) => {
+    if (!Object.hasOwn(written, name)) throw new Error(`There are no facts called "${name}". There are: ${Object.keys(written).join(', ')}`);
+    return written[name]!(brand);
+  });
   const { leraniode } = brand, moves = brand.moves.map(move => move.name.split(' ')[0]!.toLowerCase());
   const root = read(find(html, 'html', 'The page has no <html>'));
   const own = root['data-product'] === undefined ? undefined : product(brand, root['data-product']);
-  const drawn = new Map<string, Product>(), used = new Set<string>();
+  const drawn = new Map<string, Product>(), duets: Facts['duets'] = {}, used = new Set<string>();
 
   const still = (svg: string) => `url(${picture(svg)})`;
   html = each(html, '[a-z][a-z0-9]*', (name, attributes) => {
@@ -33,6 +39,11 @@ export function dress(html: string, brand: Brand, { files = 'underlight/' }: Whe
       if (one === 'dance' && own) throw new Error(`Dance is for Leraniode only, and this is ${own.name}'s page`);
       if ((one === 'arrive' || one === 'become') && film === undefined) throw new Error('A canvas that moves needs data-film, with the name of a product');
       used.add(one);
+    }
+    if (name === 'canvas' && film === 'strip') {
+      if (worn === undefined) throw new Error('A strip of film needs data-duet');
+      duets[worn] = duet(brand, worn);
+      return { role: 'img', 'aria-label': `A strip of film in ${worn}`, ...attributes };
     }
     if (name !== 'canvas' || film === undefined && !does.length) return;
     const shown = film === undefined ? undefined : product(brand, film);
@@ -77,6 +88,7 @@ ${links ? '<button class="more" type="button" aria-expanded="false" aria-control
   const facts: Facts = {
     ink: brand.neutrals.primary!, duet: duet(brand, worn), outlines: brand.outlines,
     leraniode: { duet: leraniode.duet, ...used.has('unfold') && { outline, sheet } },
+    duets,
     products: Object.fromEntries([...drawn].map(([id, { mark: _, markSmall: __, ...shape }]) => [id, shape])),
   };
   return html.replace(/<\/body>/i, () => `<script type="application/json" id="underlight">${JSON.stringify(facts).replaceAll('<', '\\u003c')}</script>\n</body>`);

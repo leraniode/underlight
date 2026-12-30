@@ -8,6 +8,7 @@ export interface Brand {
   look: Look;
   /** What is different in the look of Leraniode's two ribbons. */
   ribbon: Pick<Look, 'fold' | 'lean'>;
+  pace: Pace;
   outlines: Outlines;
   moves: Move[];
   sound: Sound;
@@ -64,6 +65,16 @@ export interface Look {
   light: number;
   /** How much a line sways while it is on its way. */
   bend: number;
+}
+
+/** How film moves on a page. */
+export interface Pace {
+  /** How far the folds travel while a piece crosses the screen. */
+  travel: number;
+  /** In beats. */
+  arrive: number;
+  become: number;
+  dance: number;
 }
 
 /** The letters of the heading font, the way a type designer draws them. */

@@ -49,6 +49,20 @@ test('a page only carries the products it draws', () => {
   assert.deepEqual(Object.keys(facts(dress(page('<main><canvas data-film="onix"></canvas></main>'), brand)).products), ['onix']);
 });
 
+test('a strip of film in a duet carries that duet', () => {
+  const html = dress(page('<main><canvas data-film="strip" data-duet="tide"></canvas></main>'), brand);
+  const facts = JSON.parse(/<script type="application\/json" id="underlight">([^<]*)</.exec(html)![1]!);
+  assert.deepEqual(Object.keys(facts.duets), ['tide']);
+  assert.deepEqual(facts.products, {});
+  has(html, 'aria-label="A strip of film in tide"');
+});
+
+test('facts are written into a page by name', () => {
+  const html = dress(page('<main><p><!-- facts: line --></p></main>'), brand, { facts: { line: b => b.words.line } });
+  has(html, `<p>${brand.words.line}</p>`);
+  assert.throws(() => dress(page('<main><!-- facts: nope --></main>'), brand, { facts: { line: () => '' } }), /^Error: There are no facts called "nope"\. There are: line$/);
+});
+
 test('code in a page is left alone', () => {
   const code = '<script>const a = "<canvas data-film=nothing>";</script><!-- <canvas data-film="nothing"> -->';
   has(dress(page(plain + code), brand), code);
@@ -63,5 +77,6 @@ for (const [what, html, message] of [
   ['film that moves like words', page('<main><canvas data-film="onix" data-move="say"></canvas></main>'), /^Error: <canvas> can't do the move "say"/],
   ['words that move like film', page('<main><h1 data-move="become">Hi</h1></main>'), /^Error: <h1> can't do the move "become"/],
   ['arriving without a product', page('<main><canvas data-move="arrive"></canvas></main>'), /^Error: A canvas that moves needs data-film/],
+  ['a strip without a duet', page('<main><canvas data-film="strip"></canvas></main>'), /^Error: A strip of film needs data-duet/],
   ['a page without <main>', page('<h1>Hi</h1>'), /^Error: The page has no <main>/],
 ] as const) test(`refused: ${what}`, () => { assert.throws(() => dress(html, brand), message); });

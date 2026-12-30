@@ -40,6 +40,8 @@ export class Backdrop {
   private inside = 0;
   private want = 0;
   private room = Infinity;
+  /** Whether this page has an opening at all. */
+  private opens = false;
   private drawn = '';
 
   constructor({ duet, leraniode }: Facts, clock: Clock) {
@@ -54,7 +56,8 @@ export class Backdrop {
     this.canvas.className = 'under';
     this.canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(this.canvas);
-    this.opening(root.classList.contains('opening') && !!this.head && own && canFold() && scrollY < 40);
+    this.opens = !!this.head && own && canFold();
+    this.opening(root.classList.contains('opening') && this.opens && scrollY < 40);
     clock.add((now, passed) => this.tick(now, passed));
     addEventListener('scroll', () => { this.opening(false); clock.wake(); }, { passive: true });
     const desktop = matchMedia('(min-width: 900px)'), measure = () => {
@@ -71,6 +74,19 @@ export class Backdrop {
   }
 
   look(on: boolean): void { this.want = on ? 1 : 0; this.clock.wake(); }
+
+  /** Opens again, from the top of the page. */
+  again(): void {
+    const { classList } = document.documentElement;
+    if (still.matches || !this.opens) { scrollTo({ top: 0 }); return; }
+    scrollTo({ top: 0, behavior: 'smooth' });
+    const begin = () => {
+      if (scrollY > 1) { setTimeout(begin, 50); return; }
+      // the last scroll event has to be over, or it would end the opening
+      requestAnimationFrame(() => requestAnimationFrame(() => { classList.add('opening'); this.started = 0; this.opening(true); this.clock.wake(); }));
+    };
+    begin();
+  }
 
   private opening(on: boolean): void {
     this.open = on ? 0 : 1;
