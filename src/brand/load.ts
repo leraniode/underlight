@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fact } from './fact.ts';
 import { hexOf } from './oklch.ts';
-import type { Brand, Colour, Duet, Leraniode, Look, Motion, Move, Outlines, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
+import type { Brand, Colour, Duet, Leraniode, Motion, Move, Outlines, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
 
 const here = join(import.meta.dirname, '../../brand');
 
@@ -14,7 +14,7 @@ export function load(dir = here): Brand {
     tones, neutrals, duets,
     type: readType(files.json('type.json')),
     motion: readMotion(files.json('motion.json')),
-    look: readLook(files.json('film.json')),
+    ...readFilm(files.json('film.json')),
     outlines: readOutlines(files.json('fonts/outlines/Sora-600.json')),
     moves: readMoves(files.json('moves.json')),
     sound: readSound(files.json('sound.json'), tones),
@@ -134,12 +134,16 @@ function readMotion(file: Fact): Motion {
   };
 }
 
-function readLook(file: Fact): Look {
-  const look = file.fields(['look'], ['$description']).look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
+function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon'> {
+  const film = file.fields(['look', 'ribbon'], ['$description']), ribbon = film.ribbon.fields(['fold', 'lean']);
+  const look = film.look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
   const number = (fact: Fact) => token(fact, 'number').number(0);
   return {
-    fold: token(look.fold, 'number').number(1), lean: number(look.lean), wave: number(look.wave),
-    shade: number(look.shade), light: number(look.light), bend: number(look.bend),
+    look: {
+      fold: token(look.fold, 'number').number(1), lean: number(look.lean), wave: number(look.wave),
+      shade: number(look.shade), light: number(look.light), bend: number(look.bend),
+    },
+    ribbon: { fold: token(ribbon.fold, 'number').number(1), lean: number(ribbon.lean) },
   };
 }
 

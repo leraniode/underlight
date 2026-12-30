@@ -6,6 +6,8 @@ export interface Brand {
   type: Type;
   motion: Motion;
   look: Look;
+  /** What is different in the look of Leraniode's two ribbons. */
+  ribbon: Pick<Look, 'fold' | 'lean'>;
   outlines: Outlines;
   moves: Move[];
   sound: Sound;

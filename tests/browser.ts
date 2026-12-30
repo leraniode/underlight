@@ -30,11 +30,17 @@ function sheet(brand: Brand, name: string, backwards = false): CanvasRenderingCo
   const ground = brand.neutrals.page!.hex, ink = brand.neutrals.primary!.hex, order = NUMBERS.map((at, i) => [at, i] as const);
   if (backwards) order.reverse();
   if (name === 'swash') {
-    const s = surface(5 * 240, 2 * 240, ground), piece = draw.swash(brand.leraniode), glade = draw.swash(brand.leraniode, duet(brand, 'glade'));
+    const s = surface(5 * 240, 3 * 240, ground), piece = draw.swash(brand.leraniode), glade = draw.swash(brand.leraniode, duet(brand, 'glade'));
     for (const [at, i] of order) {
       piece.draw(s, { at, x: i * 240, y: 0, width: 236, height: 236 });
+      piece.draw(s, { at, x: i * 240, y: 480, width: 236, height: 236, inside: 1 });
       glade.draw(s, { at, x: i * 240, y: 240, width: 236, height: 160, reach: 0.8 });
     }
+    return s;
+  }
+  if (name === 'dance') {
+    const s = surface(5 * 240, 2 * 240, ground), piece = draw.dance(brand.leraniode);
+    for (const [at, i] of order) for (const inside of [0, 1]) piece.draw(s, { at, x: i * 240 + 120, y: 120 + inside * 240, size: 230, inside });
     return s;
   }
   if (name === 'letters') {
@@ -116,6 +122,17 @@ const tests = {
     }
     return worst;
   },
+
+  /** What is drawn by the pieces that use WebGL, as pictures and as how much of the surface they cover. */
+  covered: (brand: Brand) => [draw.film(product(brand, 'leritos')), draw.made(product(brand, 'onix')), draw.dance(brand.leraniode)].map(piece => {
+    const s = surface(200, 200);
+    piece.draw(s, { at: 1, x: 100, y: 100, size: 190 });
+    return pixels(s).filter((v, i) => i % 4 === 3 && v > 127).length / 40000;
+  }).concat([0, 1].map(at => {
+    const s = surface(300, 200);
+    draw.swash(brand.leraniode).draw(s, { at, width: 300, height: 200 });
+    return pixels(s).filter((v, i) => i % 4 === 3 && v > 60).length / 60000;
+  })),
 
   /** A piece on a surface that was moved and scaled is the piece drawn there. */
   moved: (brand: Brand, name: string) => {

@@ -32,3 +32,6 @@ const { fold, lean, wave, shade, light, bend } = film.look;
 export const LOOK: Look = {
   fold: fold.$value, lean: lean.$value, wave: wave.$value, shade: shade.$value, light: light.$value, bend: bend.$value,
 };
+export const RIBBON: Pick<Look, 'fold' | 'lean'> = { fold: film.ribbon.fold.$value, lean: film.ribbon.lean.$value };
+/** What everything on a page lands on, in ms. */
+export const BEAT = motion.time.beat.$value.value, LONG = motion.time.long.$value.value;

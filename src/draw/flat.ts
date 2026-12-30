@@ -44,7 +44,7 @@ const closed = (points: Point[]) => `M${points.map(([x, y]) => `${+x.toFixed(2)}
  * Down one edge of a strip and back up the other, always the same way round, or two strips would make a hole where they
  * cross. In a tight bend a piece can fold over and go the other way: it's added twice, once to undo it and once to fill it.
  */
-function outline(strip: Moving): string {
+export function outline(strip: Moving): string {
   const cut = rows(strip, 1).rows, pieces: Point[][] = [];
   for (let i = 1; i < cut.length; i++) {
     const [ax, ay, bx, by] = cut[i - 1]!, [cx, cy, dx, dy] = cut[i]!;

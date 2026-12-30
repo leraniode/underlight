@@ -7,7 +7,7 @@ The facts. Every colour, curve, name and shape is written here once, and everyth
 | `colour.json` | Ten tones, nine duets, the neutrals | running [`tools/colour`](../tools/colour). Never by hand |
 | `type.json` | The fonts, what each is for, the sizes | hand |
 | `motion.json` | Two curves and the times | hand |
-| `film.json` | How all film looks: its folds, their light, their lean | hand |
+| `film.json` | How all film looks: its folds, their light, their lean. Leraniode's two ribbons have folds of their own | hand |
 | `moves.json` | The six moves, and what each one says | hand |
 | `sound.json` | The notes of each duet, and the rules. No recordings yet | hand |
 | `words.json` | The lines Leraniode says about itself | hand |

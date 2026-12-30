@@ -1,9 +1,10 @@
 import { LOOK } from '../brand/plain.ts';
 import type { Colour, Look, Product } from '../brand/types.ts';
 import { FRAGMENT, VERTEX } from './film-shader.ts';
+import { outline } from './flat.ts';
 import { mix } from './numbers.ts';
-import { blit, link, placed, rgb, uniforms, type Surface } from './surface.ts';
-import { becoming, making, rows, type Strips, widest } from './strips.ts';
+import { blit, link, placed, rgb, sharing, uniforms, type Surface } from './surface.ts';
+import { becoming, making, type Moving, rows, type Strips, widest } from './strips.ts';
 
 export interface FilmAt {
   /** The one number, from 0 to 1. */
@@ -31,17 +32,46 @@ export function made(product: Product): Film {
 }
 
 function piece(product: Product, shapes: (bend: number) => Strips): Film {
-  let strips: Strips, bend: number | undefined, key = '', ready: Mesh[] = [];
+  let strips: Strips, bend: number | undefined;
+  const ribbon = folds();
   return {
-    draw(surface, { at, x, y, size, inside = 0, drift = 0, look }) {
-      const all = { ...LOOK, ...look }, place = placed(surface, x, y, size);
+    draw(surface, { drift = 0, look, ...to }) {
+      const all = { ...LOOK, ...look };
       if (bend !== all.bend) { strips = shapes(all.bend); bend = all.bend; }
-      // a shape is only worked out again when it has changed. Drifting moves the folds, not the shape
-      const now = [at, place.size, all.bend, all.fold].join();
-      if (key !== now) { ready = strips!(at).flatMap(strip => mesh(strip, place.size, all.fold)); key = now; }
-      renderer().draw(surface, ready, { ...place, inside, drift: drift + product.film.phase, look: all, colours: product.duet.colours });
+      ribbon(surface, () => strips(to.at), [all.bend, to.at].join(), { ...to, drift: drift + product.film.phase, look: all, colours: product.duet.colours });
     },
   };
+}
+
+export interface Folded { x: number; y: number; size: number; inside?: number; drift: number; look: Look; colours: [Colour, Colour] }
+
+/**
+ * Draws strips as film. `key` says which shape it is, and a shape is only worked out again when that or its size changes.
+ * Drifting moves the folds, not the shape.
+ */
+export function folds(): (surface: Surface, strips: () => Moving[], key: string, to: Folded) => void {
+  let last = '', ready: Mesh[] = [];
+  return (surface, strips, key, { x, y, size, inside = 0, ...to }) => {
+    const place = placed(surface, x, y, size), film = renderer();
+    if (!film) return plain(surface, strips(), { x, y, size, inside }, to.colours);
+    const now = [key, place.size, to.look.fold].join();
+    if (last !== now) { ready = strips().flatMap(strip => mesh(strip, place.size, to.look.fold)); last = now; }
+    film.draw(surface, ready, { ...place, ...to, inside });
+  };
+}
+
+/** Without WebGL there are no folds, but every shape is there and moves the same. */
+function plain(surface: Surface, strips: Moving[], { x, y, size, inside }: { x: number; y: number; size: number; inside: number }, [a, b]: [Colour, Colour]): void {
+  const path = new Path2D(strips.filter(strip => widest(strip) > 0.05).map(outline).join('')), ink = surface.createLinearGradient(14, 14, 82, 82);
+  ink.addColorStop(0, a.hex);
+  ink.addColorStop(1, b.hex);
+  surface.save();
+  surface.translate(x - size / 2, y - size / 2);
+  surface.scale(size / 96, size / 96);
+  surface.fillStyle = surface.strokeStyle = ink;
+  surface.lineWidth = 96 / size;
+  if (inside > 0.5) surface.stroke(path); else surface.fill(path);
+  surface.restore();
 }
 
 /** One strip as triangles. Its places are pixels from the middle of the drawing. */
@@ -59,7 +89,7 @@ const ACROSS = 10, NUMBERS = 5;
 /** How many pixels of soft edge lie outside a strip. */
 const SOFT = 0.75;
 
-function mesh(strip: ReturnType<Strips>[number], size: number, fold: number): Mesh[] {
+function mesh(strip: Moving, size: number, fold: number): Mesh[] {
   const z = size / 96;
   if (widest(strip) * z < 0.4) return [];
   const { rows: cut, length } = rows(strip, size > 300 ? 2 : 1), points = new Float32Array(cut.length * (ACROSS + 1) * NUMBERS);
@@ -89,9 +119,7 @@ class Renderer {
   private readonly at: Record<typeof NAMES[number], WebGLUniformLocation | null>;
   private rows = 0;
 
-  constructor() {
-    const gl = document.createElement('canvas').getContext('webgl2', { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
-    if (!gl) throw new Error('This browser has no WebGL2');
+  constructor(gl: WebGL2RenderingContext) {
     this.gl = gl;
     const program = link(gl, VERTEX, FRAGMENT);
     gl.useProgram(program);
@@ -163,6 +191,4 @@ class Renderer {
   }
 }
 
-let shared: Renderer | undefined;
-/** The shared renderer, or a new one when the browser has taken the last one away. */
-const renderer = () => shared && !shared.gl.isContextLost() ? shared : shared = new Renderer();
+const renderer = sharing(gl => new Renderer(gl));

@@ -1,6 +1,6 @@
 import type { Duet, Leraniode, Sheet } from '../brand/types.ts';
 import { limit, mix, smooth } from './numbers.ts';
-import { blit, link, placed, rgb, type Surface, uniforms } from './surface.ts';
+import { blit, link, placed, rgb, sharing, type Surface, uniforms } from './surface.ts';
 import { OPENING, OPENING_VERTEX, PLAIN, PLAIN_VERTEX } from './swash-shader.ts';
 
 export interface SwashAt {
@@ -23,6 +23,8 @@ export interface SwashAt {
   side?: number;
   /** How far the sheets have drifted. A page moves them a little at a time. */
   drift?: number;
+  /** 0 is the film, 1 is the lines it's made of. */
+  inside?: number;
   /** Draws it smaller and stretches it, for slow machines and very large screens. */
   scale?: number;
 }
@@ -31,13 +33,13 @@ export interface Swash { draw(surface: Surface, to: SwashAt): void }
 
 /** Leraniode's background, and its mark opening into it. It wears Leraniode's duet, or a product's. */
 export function swash(leraniode: Leraniode, duet: Duet = leraniode.duet): Swash {
-  let renderer: Renderer | undefined;
   return {
     draw(surface, { at, x = 0, y = 0, width, height, scale = 1, ...rest }) {
-      if (!renderer || renderer.gl.isContextLost()) renderer = new Renderer(leraniode);
       const start = placed(surface, x, y, 1), left = Math.round(start.x), top = Math.round(start.y);
       const wide = Math.round(width * start.size), high = Math.round(height * start.size);
       if (wide < 1 || high < 1) return;
+      const renderer = shared(leraniode);
+      if (!renderer) return plain(surface, leraniode, duet, limit(at), { x, y, width, height, ...rest });
       const w = Math.max(1, Math.round(wide * scale)), h = Math.max(1, Math.round(high * scale));
       renderer.draw(w, h, limit(at), duet, rest);
       blit(surface, renderer.gl.canvas, w, h, left, top, wide, high);
@@ -45,11 +47,54 @@ export function swash(leraniode: Leraniode, duet: Duet = leraniode.duet): Swash 
   };
 }
 
+const shared = sharing((gl, leraniode: Leraniode) => new Renderer(gl, leraniode));
+
+/** Without WebGL: the mark, or the corners as flat sheets. */
+function plain(surface: Surface, { outline }: Leraniode, duet: Duet, at: number, { x, y, width, height, mark = { x: 0, y: 0, size: 0.4 }, form = 1, band = 0, reach = 1, drift = 0 }: How & { x: number; y: number; width: number; height: number }): void {
+  const short = Math.min(width, height), [hx, hy] = [width / 2 / short, height / 2 / short], [a, b] = duet.colours, path = new Path2D();
+  surface.save();
+  surface.beginPath();
+  surface.rect(x, y, width, height);
+  surface.clip();
+  surface.translate(x + width / 2, y + height / 2);
+  surface.scale(short, short);
+  if (at < 0.5) {
+    surface.translate(mark.x, -mark.y);
+    surface.scale(mark.size, mark.size);
+    const ink = surface.createLinearGradient(-0.3, -0.3, 0.34, 0.22);
+    ink.addColorStop(0, a.hex);
+    ink.addColorStop(1, b.hex);
+    outline.forEach(([px, py], i) => i ? path.lineTo(px, py) : path.moveTo(px, py));
+    surface.fillStyle = ink;
+    surface.globalAlpha = form;
+    surface.fill(path);
+  } else SEEDS.forEach((seed, corner) => {
+    surface.save();
+    if (corner) surface.rotate(Math.PI);
+    surface.translate(-hx, -hy);
+    surface.rotate(-tilt(hx, hy, smooth(band)));
+    surface.fillStyle = duet.colours[corner]!.hex;
+    surface.globalAlpha = 0.42;
+    for (let sheet = 0; sheet < 3; sheet++) {
+      const edge = new Path2D();
+      edge.moveTo(-2, -3);
+      for (let u = -2; u <= 2 * hx + 2; u += 0.03) edge.lineTo(u, outer(u, hx, hy, seed, drift, smooth(band), reach) - sheet * 0.09);
+      edge.lineTo(2 * hx + 2, -3);
+      surface.fill(edge);
+    }
+    surface.restore();
+  });
+  surface.restore();
+}
+
+/** How far the edge in a corner leans. */
+const tilt = (hx: number, hy: number, band: number) => mix(mix(0.78, 0.56, limit(hx / hy - 0.6)), 0, band);
+
 type How = Omit<SwashAt, 'at' | 'x' | 'y' | 'width' | 'height' | 'scale'>;
 
 /** What each corner's sheets start from, so the two are never the same. */
 const SEEDS = [2.4, 3.3] as const;
-const SHARED = ['uRes', 'uHalf', 'uT', 'uBand', 'uSide', 'uReach', 'uA', 'uB'] as const;
+const SHARED = ['uRes', 'uHalf', 'uT', 'uBand', 'uSide', 'uReach', 'uA', 'uB', 'uIn'] as const;
 /** How many numbers a point of the sheet has: its place, its place in the corner, its place in the mark, and how far along it is. */
 const NUMBERS = 8;
 
@@ -62,9 +107,7 @@ class Renderer {
   private readonly opening; private readonly openingAt; private readonly film;
   private readonly points: Float32Array;
 
-  constructor({ outline, sheet }: Leraniode) {
-    const gl = document.createElement('canvas').getContext('webgl2', { antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
-    if (!gl) throw new Error('This browser has no WebGL2');
+  constructor(gl: WebGL2RenderingContext, { outline, sheet }: Leraniode) {
     this.gl = gl;
     this.sheet = sheet;
     this.points = new Float32Array(sheet.p.length / 2 * NUMBERS);
@@ -99,7 +142,7 @@ class Renderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
-  draw(w: number, h: number, at: number, duet: Duet, { mark = { x: 0, y: 0, size: 0.4 }, form = 1, band = 0, reach = 1, side = 0, drift = 0 }: How): void {
+  draw(w: number, h: number, at: number, duet: Duet, { mark = { x: 0, y: 0, size: 0.4 }, form = 1, band = 0, reach = 1, side = 0, drift = 0, inside = 0 }: How): void {
     const { gl } = this, { canvas } = gl, short = Math.min(w, h), half: [number, number] = [w / 2 / short, h / 2 / short], open = at < 1 && form >= 1 && !side;
     if (canvas.width < w || canvas.height < h) {
       canvas.width = Math.max(canvas.width, w);
@@ -117,6 +160,7 @@ class Renderer {
     gl.uniform1f(to.uBand, smooth(band));
     gl.uniform1f(to.uSide, side);
     gl.uniform1f(to.uReach, reach);
+    gl.uniform1f(to.uIn, inside);
     gl.uniform3f(to.uA, ...rgb(a.hex));
     gl.uniform3f(to.uB, ...rgb(b.hex));
     if (open) return this.open(at, half, mark, smooth(band), reach, drift);
@@ -130,7 +174,7 @@ class Renderer {
 
   private open(at: number, [hx, hy]: [number, number], mark: { x: number; y: number; size: number }, band: number, reach: number, drift: number): void {
     const { gl, sheet: { n: rim, p, s: places, t }, points: v } = this;
-    const wide = limit(hx / hy - 0.6), angle = mix(mix(0.78, 0.56, wide), 0, band), cos = Math.cos(angle), sin = Math.sin(angle);
+    const angle = tilt(hx, hy, band), cos = Math.cos(angle), sin = Math.sin(angle);
     const far = Math.hypot(hx, hy), dx = hx / far, dy = -hy / far;
     gl.bindVertexArray(this.film);
     gl.enable(gl.BLEND);
