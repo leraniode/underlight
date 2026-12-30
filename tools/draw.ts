@@ -8,7 +8,7 @@ const from = join(root, 'pages/draw');
 
 export async function page(): Promise<string> {
   const brand = load(), read = (file: string) => readFileSync(join(from, file), 'utf8');
-  const code = await script('pages/draw/main.ts');
+  const code = await script(join(from, 'main.ts'));
   const safe = (code: string) => code.replaceAll('</script', '<\\/script');
   const parts: Record<string, string> = {
     style: [faces(inlined), css(brand), read('style.css')].join('\n'),

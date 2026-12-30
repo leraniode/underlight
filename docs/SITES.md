@@ -1,6 +1,6 @@
 # Building a site on Underlight
 
-Every Leraniode site is Underlight, plus what that site has to say. This is how the two fit. Dressing a page works today. The sites themselves, and installing a version, come with the first release: the [plan](PLAN.md) gets there at step 4.
+Every Leraniode site is Underlight, plus what that site has to say. This is how the two fit. Dressing a page and installing Underlight work today. No site is built on it yet.
 
 ## Who brings what
 
@@ -43,9 +43,21 @@ A page is plain HTML with a `<main>`. These are the only extra words:
 | `<h2 data-move="look">` | The heading's outline first, then its ink |
 | `<div data-move="say">` with two lines or more | Lines that take each other's place as you scroll |
 | `class="note"` | A line that only shows in See inside |
+| `<canvas data-film="strip" data-duet="ember">` | One straight strip of film in a duet |
 | `data-duet="ember"` | Another duet for one part of a page |
 
-`pages/scenes` uses every one of them except the last.
+`pages/scenes` and `pages/underlight` use every one of them except the last.
+
+## When a page needs more than words
+
+Two files may lie beside the pages, and neither is copied to the site:
+
+| File | What it's for |
+|---|---|
+| `facts.ts` | Things the page says that are written in `brand/`. It exports `facts`, a list of functions that take the brand and answer with HTML. `<!-- facts: name -->` in a page is where one goes |
+| `main.ts` | A script of its own, for every page in the folder. It calls `start()` from `underlight/page` first, and gets the film, the headings and the opening back, to play them |
+
+[`pages/underlight`](../pages/underlight) has both. Everything else in the folder is copied as it is.
 
 ## Two kinds of site
 
@@ -81,6 +93,12 @@ One change to Underlight then reaches every site in one pull request, and they c
 ```sh
 npm install github:leraniode/underlight#v0.6.0
 ```
+
+```sh
+npx underlight page pages dist
+```
+
+That dresses every page in `pages` and writes the finished site to `dist`.
 
 A site picks a version and stays on it until it moves on purpose. Underlight follows its version numbers: before 1.0, a new middle number may change how a page is written, and the changelog says how.
 

@@ -42,9 +42,9 @@ export class Look {
       element.append(words);
       element.classList.add('look');
     }
-    addEventListener('resize', () => { if (innerWidth !== this.width) { this.width = innerWidth; this.again(); } });
+    addEventListener('resize', () => { if (innerWidth !== this.width) { this.width = innerWidth; this.retrace(); } });
     void document.fonts.ready.then(() => {
-      this.again();
+      this.retrace();
       if (still.matches) return;
       for (const element of this.all) if (element.dataset.move === 'look') this.arrive(element, opened);
     });
@@ -57,13 +57,20 @@ export class Look {
     once(element, () => void opened.then(() => setTimeout(() => { element.dataset.filled = ''; element.classList.toggle('open', this.on); }, BEAT * 2)));
   }
 
+  /** Its outline once more, and then the ink. */
+  again(element: HTMLElement): void {
+    if (still.matches || !this.all.includes(element)) return;
+    delete element.dataset.filled;
+    this.arrive(element, Promise.resolve());
+  }
+
   show(on: boolean): void {
     this.on = on;
     if (on) for (const element of this.all) this.trace(element);
     for (const element of this.all) element.classList.toggle('open', on || element.dataset.move === 'look' && !still.matches && element.dataset.filled === undefined);
   }
 
-  private again(): void { for (const element of this.all) if (element.classList.contains('open')) this.trace(element); }
+  private retrace(): void { for (const element of this.all) if (element.classList.contains('open')) this.trace(element); }
 
   private trace(element: HTMLElement): void {
     const words = element.querySelector('span')!, { em, up, down, glyphs } = this.font, size = parseFloat(getComputedStyle(words).fontSize), z = size / em;

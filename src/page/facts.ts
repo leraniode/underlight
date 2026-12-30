@@ -8,5 +8,7 @@ export interface Facts {
   duet: Duet;
   outlines: Outlines;
   leraniode: Pick<Sheets, 'duet'> & Partial<Sheets>;
+  /** The duets of its strips of film. */
+  duets: Record<string, Duet>;
   products: Record<string, Shaped>;
 }

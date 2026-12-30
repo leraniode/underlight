@@ -32,7 +32,7 @@ const see = async <N extends 'sheet' | 'twice' | 'truth' | 'holes' | 'moved'>(na
 };
 const url = (file: string) => `data:image/png;base64,${readFileSync(file, 'base64')}`;
 
-for (const name of [...Object.keys(brand.products), 'swash', 'dance', 'grains', 'letters']) {
+for (const name of [...Object.keys(brand.products), 'swash', 'dance', 'strip', 'grains', 'letters']) {
   test(`${name} looks as it did`, async () => {
     const drawn = await see('sheet', name), file = join(saved, `${name}.png`), png = Buffer.from(drawn.split(',')[1]!, 'base64');
     if (save) return writeFileSync(file, png);

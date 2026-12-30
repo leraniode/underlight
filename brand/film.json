@@ -43,5 +43,27 @@
       "$value": 1.3,
       "$description": "How much they lean: so far that they run along the ribbon"
     }
+  },
+  "pace": {
+    "travel": {
+      "$type": "number",
+      "$value": 0.55,
+      "$description": "How far the folds travel while a piece crosses the screen"
+    },
+    "arrive": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Beats it takes a sign to be made"
+    },
+    "become": {
+      "$type": "number",
+      "$value": 5,
+      "$description": "Beats from a sign to its mark"
+    },
+    "dance": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Beats until Leraniode's two ribbons are a ring"
+    }
   }
 }

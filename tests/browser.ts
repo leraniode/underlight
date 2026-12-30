@@ -43,6 +43,11 @@ function sheet(brand: Brand, name: string, backwards = false): CanvasRenderingCo
     for (const [at, i] of order) for (const inside of [0, 1]) piece.draw(s, { at, x: i * 240 + 120, y: 120 + inside * 240, size: 230, inside });
     return s;
   }
+  if (name === 'strip') {
+    const s = surface(5 * 240, 2 * 60, ground), piece = draw.strip(duet(brand, 'tide'));
+    for (const [at, i] of order) for (const inside of [0, 1]) piece.draw(s, { at, x: i * 240 + 120, y: 30 + inside * 60, size: 230, inside });
+    return s;
+  }
   if (name === 'letters') {
     const s = surface(5 * 240, 120, ground), piece = draw.letters(brand.outlines, 'Look');
     for (const [at, i] of order) piece.draw(s, { at, x: i * 240 + 10, y: 86, size: 88, ink, arms: brand.neutrals.secondary!.hex, ground });

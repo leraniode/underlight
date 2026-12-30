@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Underlight</title>
+<meta name="description" content="How Leraniode looks, moves, sounds and appears, with every part of it running.">
+<meta property="og:title" content="Underlight">
+<meta property="og:image" content="https://raw.githubusercontent.com/leraniode/metabox/main/readme/underlight-header-3200x1280.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="#looks">Looks</a>
+  <a href="#moving">Moves</a>
+  <a href="#sounds">Sounds</a>
+  <a href="#appears">Appears</a>
+</nav>
+<main>
+  <section class="scene prelude" data-move="unfold">
+    <div>
+      <h1 data-move="look">Underlight</h1>
+      <p>How Leraniode looks, moves, sounds and appears.</p>
+      <p class="acts"><a class="act" href="#looks">Look around</a><a class="act quiet" href="#tune">Change the film</a></p>
+      <p class="note">The film behind these words is the mark, opened. It is two whole sheets, and one goes to each corner.</p>
+    </div>
+  </section>
+
+  <section class="scene chapter" id="looks" data-title="Looks">
+    <div>
+      <h2 data-move="look">How it looks</h2>
+      <p class="soft">One mark, one word, ten tones and one material, always on black.</p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div class="pair">
+      <div>
+        <h3>The mark</h3>
+        <p>Violet and pink, mixed on the way from the top left to the bottom right. It is never redrawn, stretched or recoloured.</p>
+        <p class="note">Source: <code>brand/leraniode/mark.svg</code></p>
+      </div>
+      <div class="big"><!-- facts: mark --></div>
+    </div>
+  </section>
+  <section class="scene part">
+    <div class="pair">
+      <div>
+        <h3>The word</h3>
+        <p>Always lowercase, in letters of its own. That font is for this word and nothing else.</p>
+        <p class="note">Source: <code>brand/fonts/whole/LeraniodeWord.ttf</code></p>
+      </div>
+      <p class="big"><span class="word">leraniode</span></p>
+    </div>
+  </section>
+  <section class="scene part" data-title="Colour">
+    <div>
+      <h3>Ten tones</h3>
+      <p>Press one to copy it.</p>
+      <p class="note">Source: <code>brand/colour.json</code>, taken from <a href="https://github.com/leraniode/glitter">Glitter</a>.</p>
+      <!-- facts: tones -->
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>Nine duets</h3>
+      <p>Two neighbours, worn as one. Every product wears a duet, and x wears the quiet ones below.</p>
+      <!-- facts: duets -->
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>The quiet ones</h3>
+      <p>Dark only. These are for the ground, for lines and for words.</p>
+      <!-- facts: neutrals -->
+    </div>
+  </section>
+  <section class="scene part" data-title="Type">
+    <div>
+      <h3>Three fonts</h3>
+      <ul class="fonts">
+        <li><b class="sora">Sora</b> <span class="soft">Names and headings</span></li>
+        <li><b class="plex">IBM Plex Sans</b> <span class="soft">Reading</span></li>
+        <li><b class="martian">Martian Mono</b> <span class="soft">Code and values</span></li>
+      </ul>
+      <p class="note">Sizes: <code><!-- facts: sizes --></code>. Spaces: <code><!-- facts: spaces --></code>. Source: <code>brand/type.json</code></p>
+    </div>
+  </section>
+  <section class="scene part" data-title="Marks">
+    <div>
+      <h3>The products</h3>
+      <p>Each has one mark. Press it to see the sign it starts from. A mark doesn't mean a product is out: some of these aren't built yet.</p>
+      <!-- facts: products -->
+    </div>
+  </section>
+
+  <section class="scene chapter" id="moving" data-title="Moves">
+    <div>
+      <h2 data-move="look">How it moves</h2>
+      <p class="soft">Six moves. If one can't be explained in a line, we don't use it.</p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <!-- facts: moves -->
+      <p class="note">Source: <code>brand/moves.json</code></p>
+    </div>
+  </section>
+  <section class="scene" id="say">
+    <div data-move="say">
+      <!-- facts: says -->
+    </div>
+  </section>
+
+  <section class="scene tool" id="tune" data-title="Film">
+    <div class="pair">
+      <div class="stand"><canvas data-film="imnetia" data-move="become"></canvas></div>
+      <div>
+        <h2 data-move="look">One line of film</h2>
+        <p class="soft">Every product starts as a sign people already type, and the same line becomes its mark. Move these and all the film on this page changes.</p>
+        <div class="picks" role="group" aria-label="Product"><!-- facts: picks --></div>
+        <div class="dial"><label for="t-hand">From sign to mark</label><output for="t-hand"></output><input id="t-hand" type="range" min="0" max="1" step="0.001" value="0"></div>
+        <p class="acts"><button class="act quiet" id="t-play" type="button">Play it</button></p>
+        <div class="dials"><!-- facts: dials --></div>
+        <div id="t-save" hidden>
+          <h3>Keep it</h3>
+          <p class="soft">These numbers are only on your screen. To make them the brand's, put them in <code>brand/film.json</code>.</p>
+          <pre id="t-changes"></pre>
+          <p class="acts"><button class="act" id="t-copy" type="button">Copy the file</button><a class="act quiet" href="https://github.com/leraniode/underlight/edit/main/brand/film.json">Open it on GitHub</a><button class="act quiet" id="t-reset" type="button">Start again</button></p>
+          <textarea id="t-file" readonly hidden aria-label="The new brand/film.json" rows="8"></textarea>
+        </div>
+        <p class="soft small" id="t-said" role="status"></p>
+        <p class="note">Source: <code>brand/film.json</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene chapter" id="sounds" data-title="Sounds">
+    <div>
+      <h2 data-move="look">How it sounds</h2>
+      <p class="soft"><!-- facts: about --></p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>Two notes each</h3>
+      <p>Press one to hear it.</p>
+      <!-- facts: notes -->
+      <p class="soft small" id="heard" role="status"></p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>Our own phrase</h3>
+      <!-- facts: phrase -->
+      <p class="soft small">These are plain tones, so you hear the notes and not the sound. <!-- facts: open --></p>
+      <p class="note">Source: <code>brand/sound.json</code></p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>When there is sound</h3>
+      <ul class="rules"><!-- facts: sound --></ul>
+    </div>
+  </section>
+
+  <section class="scene chapter" id="appears" data-title="Appears">
+    <div>
+      <h2 data-move="look">How it appears</h2>
+      <p class="soft">The same parts, wherever you meet us.</p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div class="places">
+      <figure><img src="media/header.webp" width="1400" height="560" loading="lazy" alt="Wondertone's header: its name and line on the left, its mark in film on the right"><figcaption class="soft">At the top of a repository</figcaption></figure>
+      <figure><img src="media/preview.webp" width="1280" height="640" loading="lazy" alt="Leraniode's link preview: the mark and the word between two corners of film"><figcaption class="soft">When a link is shared</figcaption></figure>
+      <figure><img src="media/x.webp" width="1400" height="467" loading="lazy" alt="Leraniode's header on X: the word between two corners of film"><figcaption class="soft">On X</figcaption></figure>
+      <p class="note">Source: <a href="https://github.com/leraniode/metabox">metabox</a>, where every finished picture is.</p>
+    </div>
+  </section>
+  <section class="scene part">
+    <div>
+      <h3>What it holds to</h3>
+      <ul class="rules">
+        <li>Nothing sits in a box. Words, code and film are straight on the page.</li>
+        <li>The folds travel when you scroll. When you stop, the page stops.</li>
+        <li>You never read across a moving fold.</li>
+        <li>Everything can be looked into. That is what the switch at the top is for.</li>
+        <li>If drawing gets slow, the film is drawn smaller, not slower.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="scene endcap" data-move="unfold">
+  <div>
+    <h2>It's all open</h2>
+    <p class="soft">Underlight is our brand, so it isn't a kit for other sites. The code is there to look at.</p>
+    <p class="acts"><a class="act" href="https://github.com/leraniode/underlight">Read the code</a></p>
+  </div>
+</footer>
+</body>
+</html>

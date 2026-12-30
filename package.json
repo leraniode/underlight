@@ -1,6 +1,6 @@
 {
   "name": "underlight",
-  "version": "0.6.0-draft",
+  "version": "0.6.0",
   "description": "Leraniode's brand: how it looks, moves, sounds and appears.",
   "private": true,
   "type": "module",
@@ -9,17 +9,34 @@
   "engines": {
     "node": ">=22.18"
   },
+  "bin": {
+    "underlight": "bin/underlight.js"
+  },
+  "exports": {
+    "./brand": "./src/brand/index.ts",
+    "./page": "./src/page/start.ts"
+  },
+  "files": [
+    "bin",
+    "brand",
+    "src",
+    "tools/files.ts",
+    "tools/page.ts",
+    "LICENSES.md"
+  ],
   "scripts": {
     "css": "node tools/css.ts dist/brand.css",
     "types": "tsc",
     "test": "node --test \"tests/**/*.test.ts\"",
     "pictures": "SAVE_PICTURES=1 node --test tests/pictures.test.ts",
     "draw": "node tools/draw.ts dist/draw.html",
-    "pages": "node tools/page.ts pages/scenes dist/scenes"
+    "pages": "node tools/page.ts pages/scenes dist/scenes && node tools/page.ts pages/underlight dist/underlight"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "esbuild": "^0.28.2",
     "playwright": "1.63.0",
     "typescript": "^7.1.2"
   }

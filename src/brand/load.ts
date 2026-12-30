@@ -134,8 +134,8 @@ function readMotion(file: Fact): Motion {
   };
 }
 
-function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon'> {
-  const film = file.fields(['look', 'ribbon'], ['$description']), ribbon = film.ribbon.fields(['fold', 'lean']);
+function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon' | 'pace'> {
+  const film = file.fields(['look', 'ribbon', 'pace'], ['$description']), ribbon = film.ribbon.fields(['fold', 'lean']), pace = film.pace.fields(['travel', 'arrive', 'become', 'dance']);
   const look = film.look.fields(['fold', 'lean', 'wave', 'shade', 'light', 'bend']);
   const number = (fact: Fact) => token(fact, 'number').number(0);
   return {
@@ -144,6 +144,7 @@ function readFilm(file: Fact): Pick<Brand, 'look' | 'ribbon'> {
       shade: number(look.shade), light: number(look.light), bend: number(look.bend),
     },
     ribbon: { fold: token(ribbon.fold, 'number').number(1), lean: number(ribbon.lean) },
+    pace: { travel: number(pace.travel), arrive: number(pace.arrive), become: number(pace.become), dance: number(pace.dance) },
   };
 }
 
