@@ -47,6 +47,9 @@ export class Follow {
   private readonly time: number;
   constructor(time: number) { this.time = time; }
 
+  /** There at once. */
+  jump(value: number): void { this.value = value; }
+
   /** One step nearer. Answers whether there is still some way to go. Over `far` it doesn't travel, it's just there. */
   to(want: number, passed: number, far = Infinity): boolean {
     if (this.value === undefined || Math.abs(want - this.value) > far) { this.value = want; return false; }

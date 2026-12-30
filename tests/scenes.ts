@@ -46,7 +46,17 @@ export async function rest(page: Page): Promise<void> {
     await page.waitForTimeout(120);
   }
 }
-export const to = async (page: Page, y: number) => { await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(80); await rest(page); };
+/** Scrolls, waits until the page has been told, and then until it's at rest. */
+export async function to(page: Page, y: number): Promise<void> {
+  await page.evaluate(y => new Promise<void>(done => {
+    const before = scrollY;
+    addEventListener('scroll', () => done(), { once: true });
+    scrollTo({ top: y, behavior: 'instant' });
+    if (scrollY === before) done();
+  }), y);
+  await rest(page);
+}
 export const tall = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
 export const picture = (page: Page, canvas: string) => page.evaluate(q => document.querySelector<HTMLCanvasElement>(q)!.toDataURL(), canvas);
-export const into = async (page: Page, what: string) => { await page.evaluate(q => document.querySelector(q)!.scrollIntoView({ block: 'center', behavior: 'instant' }), what); await page.waitForTimeout(80); await rest(page); };
+/** Scrolls until something is in the middle of the screen. */
+export const into = async (page: Page, what: string) => to(page, await page.evaluate(q => { const { top, height } = document.querySelector(q)!.getBoundingClientRect(); return Math.max(0, scrollY + top + height / 2 - innerHeight / 2); }, what));

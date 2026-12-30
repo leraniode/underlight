@@ -112,7 +112,7 @@ HTML first. A page is written as ordinary HTML and reads fine with no script at 
 
 When a site is built, `dress` reads each page and adds what every page has: the crown, the switch, the tab icon, the link preview, the ending, and a picture in place of each drawing until the script runs. It refuses a product, a duet or a move that doesn't exist. [SITES.md](SITES.md) has the whole list of words a page can use.
 
-- **Scene:** one thing at a time. The first is the **prelude**, the last is the **endcap**. The film behind the prelude leaves at least as fast as its words rise, and reaches only as far as they leave room for, so words never sit on it
+- **Scene:** one thing at a time. The first is the **prelude**, the last is the **endcap**. The film behind the prelude gives way at once when its words rise, comes back softly, and reaches only as far as they leave room for, so words never sit on it
 - **Crown:** the top of the page. It says where you are
 - **Rail:** the lines on the right, one for each scene
 - **Moves:** the six in `brand/moves.json`, by their first word. A move not on that list isn't used. A move plays once, when it's in view, and ends finished. In Say, the scroll picks the line and the move plays to it, so it never stops halfway

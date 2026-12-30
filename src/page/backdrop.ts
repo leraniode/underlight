@@ -98,7 +98,10 @@ export class Backdrop {
     let to: Partial<SwashAt> & { at: number } | undefined, which = this.first;
     if (this.head) {
       const box = this.head.getBoundingClientRect();
-      if (this.down.to(limit(-box.top / (box.height * 0.82)), passed, rest || 0.001)) more = true;
+      const gone = limit(-box.top / (box.height * 0.82));
+      // words move at once, so the film gives way at once. It only comes back softly
+      if (gone > (this.down.value ?? 0)) this.down.jump(gone);
+      if (this.down.to(gone, passed, rest || 0.001)) more = true;
       const p = this.down.value!;
       if (p < 1) {
         if (this.open < 1) {
@@ -116,7 +119,9 @@ export class Backdrop {
     }
     if (!to && this.foot && canFold()) {
       const box = this.foot.getBoundingClientRect(), all = box.height / H;
-      if (this.up.to(limit((H - box.top) / H, 0, all), passed, rest || 0.001)) more = true;
+      const come = limit((H - box.top) / H, 0, all);
+      if (come < (this.up.value ?? 0)) this.up.jump(come);
+      if (this.up.to(come, passed, rest || 0.001)) more = true;
       const v = this.up.value!; // how many screens of the ending are in view
       let formed = 0;
       if (v > (still.matches ? 0.02 : 0.75)) {

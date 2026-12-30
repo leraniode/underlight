@@ -42,4 +42,26 @@ describe('words and film', { concurrency: 2 }, () => {
       }
     }));
   });
+
+  for (const [kind, viewport] of KINDS) test(`a quick scroll never puts words on the film, not even for one frame, on a ${kind}`, async t => {
+    const page = await open(t, pages.leraniode, { viewport });
+    await rest(page);
+    const end = await tall(page), top = viewport.height;
+    for (const [from, y] of [[0, top * 0.12], [0, top * 0.2], [0, top * 0.3], [end - top * 0.5, end - top * 1.3]] as const) {
+      await to(page, from);
+      // the clock gets one frame after the jump, and no more
+      await page.evaluate(y => {
+        const w = window as unknown as { held?: typeof requestAnimationFrame }, ask = w.held = requestAnimationFrame;
+        let left = 1;
+        window.requestAnimationFrame = then => left-- > 0 ? ask(then) : 0;
+        scrollTo({ top: y, behavior: 'instant' });
+      }, y);
+      await page.waitForTimeout(250);
+      const on = (await behind(page)).filter(({ light }) => light > 30);
+      assert.equal(on.length, 0, `from ${Math.round(from)} to ${Math.round(y)} of ${end}: ${JSON.stringify(on)}`);
+      await page.evaluate(() => { window.requestAnimationFrame = (window as unknown as { held: typeof requestAnimationFrame }).held; });
+      await page.reload();
+      await rest(page);
+    }
+  });
 });
