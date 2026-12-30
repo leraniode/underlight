@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>What a page can do</title>
+</head>
+<body>
+<nav>
+  <a href="index.html" aria-current="page">Moves</a>
+  <a href="leritos.html">Leritos</a>
+</nav>
+<main>
+  <section class="scene prelude" data-move="unfold">
+    <div>
+      <h1 data-move="look">Tools you can see&nbsp;inside.</h1>
+      <p>This page is only HTML. Underlight adds the film, the crown and the moves.</p>
+      <p class="acts"><a class="act" href="#moves">See the moves</a><a class="act quiet" href="leritos.html">A product's page</a></p>
+      <p class="note">The film behind these words is Leraniode's mark. It is two whole sheets, and one goes to each corner.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="moves" data-title="Become">
+    <div>
+      <h2 data-move="look">It was the same thing all along</h2>
+      <p class="soft">Each sign is made where it stands, then becomes its mark. Press one to turn it back.</p>
+      <p class="note">Each line is one strip. Only its direction, its length and its edges change.</p>
+      <ul class="four">
+        <li><button type="button" aria-label="Lythin: turn its sign and its mark"><canvas data-film="lythin" data-move="arrive become"></canvas></button><h3>Lythin</h3></li>
+        <li><button type="button" aria-label="Imnetia: turn its sign and its mark"><canvas data-film="imnetia" data-move="arrive become"></canvas></button><h3>Imnetia</h3></li>
+        <li><button type="button" aria-label="Onix: turn its sign and its mark"><canvas data-film="onix" data-move="arrive become"></canvas></button><h3>Onix</h3></li>
+        <li><button type="button" aria-label="Wondertone: turn its sign and its mark"><canvas data-film="wondertone" data-move="arrive become"></canvas></button><h3>Wondertone</h3></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" data-title="Say">
+    <div data-move="say">
+      <h2>What they do.</h2>
+      <h2>Why they did it.</h2>
+      <h2>Where they stop.</h2>
+    </div>
+  </section>
+
+  <section class="scene" data-title="Dance">
+    <div class="two">
+      <div>
+        <h2 data-move="look">Two tones, one thing</h2>
+        <p class="soft">Two ribbons circle each other and close into a ring. This one is for Leraniode only.</p>
+      </div>
+      <canvas data-move="dance"></canvas>
+    </div>
+  </section>
+</main>
+<footer class="scene endcap" data-move="unfold">
+  <div>
+    <h2>That is all of it</h2>
+    <p class="soft">Six moves. If a move can't be explained in a line, we don't use it.</p>
+  </div>
+</footer>
+<style>
+  .four { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-16); margin-top: var(--space-32); text-align: center; }
+  .two { display: grid; gap: var(--space-32); }
+  @media (min-width: 900px) {
+    .four { grid-template-columns: repeat(4, 1fr); gap: var(--space-48); margin-top: var(--space-48); }
+    .two { grid-template-columns: 5fr 7fr; gap: var(--space-48); align-items: center; }
+  }
+</style>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Building a site on Underlight
 
-Every Leraniode site is Underlight, plus what that site has to say. This is how the two fit. Nothing here is built yet: the [plan](PLAN.md) gets there at step 4.
+Every Leraniode site is Underlight, plus what that site has to say. This is how the two fit. Dressing a page works today. The sites themselves, and installing a version, come with the first release: the [plan](PLAN.md) gets there at step 4.
 
 ## Who brings what
 
@@ -24,6 +24,28 @@ A site never brings its own colour, font or move. If it needs one, it's added he
 That gives the page Wondertone's duet, name, mark, tab icon and link preview, all from `brand/products/wondertone`. The crown shows the product's name, with a way back to Leraniode. Without the word, the page is Leraniode's own, in Paragon.
 
 So a new product's site starts with a folder in `brand/products`, one word and an empty page. It already looks right.
+
+Until the kit makes link previews, a product's preview is its README header from metabox.
+
+## Words a page can use
+
+A page is plain HTML with a `<main>`. These are the only extra words:
+
+| Write | Get |
+|---|---|
+| `<nav>` first in `<body>` | The site's pages, in the crown. On a phone they open over the whole screen |
+| `class="scene"` with `data-title` | A scene, named in the crown and on the rail |
+| `class="scene prelude" data-move="unfold"` | The first scene, with the film behind it |
+| `<footer class="scene endcap" data-move="unfold">` | The ending: the film folds back into the mark |
+| `<canvas data-film="onix">` | A product's mark in film |
+| ...with `data-move="arrive"`, `"become"` or both | Its sign is made, or turns into its mark. Inside a `<button>`, pressing turns it back |
+| `<canvas data-move="dance">` | Leraniode's two ribbons. Not on a product's page |
+| `<h2 data-move="look">` | The heading's outline first, then its ink |
+| `<div data-move="say">` with two lines or more | Lines that take each other's place as you scroll |
+| `class="note"` | A line that only shows in See inside |
+| `data-duet="ember"` | Another duet for one part of a page |
+
+`pages/scenes` uses every one of them except the last.
 
 ## Two kinds of site
 

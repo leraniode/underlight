@@ -4,7 +4,7 @@
  * A product picks one by name, in `film.way` of its product.json.
  */
 import { gentle, quick } from '../brand/plain.ts';
-import type { Product, Strip } from '../brand/types.ts';
+import type { Shaped, Strip } from '../brand/types.ts';
 import { limit, within } from './numbers.ts';
 import type { Moving } from './strips.ts';
 
@@ -122,7 +122,7 @@ const WAYS: Record<string, Way> = {
   },
 };
 
-export function wayOf({ name, film: { way } }: Product): Way {
+export function wayOf({ name, film: { way } }: Shaped): Way {
   if (way === undefined) return drawn;
   const found = Object.hasOwn(WAYS, way) ? WAYS[way] : undefined;
   if (!found) throw new Error(`${name} is made by "${way}", and there is no way called that. There are: ${Object.keys(WAYS).join(', ')}`);

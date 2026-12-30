@@ -82,6 +82,7 @@ Adding a product is adding a folder. No code changes.
 | film | A sign being made in its own way, then becoming its mark, in folds of film | `src/draw/film.ts`, `ways.ts` |
 | grains | Words coming apart and settling as other words | `src/draw/grains.ts` |
 | swash | The background, and Leraniode's mark opening into it | `src/draw/swash.ts` |
+| dance | Leraniode's two ribbons closing into a ring | `src/draw/dance.ts` |
 | canvas | The same film as a whole surface | metabox `canvas/` |
 | letters | A heading as its outline and points, then filled | `src/draw/letters.ts` |
 | marks | Any mark as clean flat shapes, for SVG | `src/draw/flat.ts` |
@@ -103,19 +104,23 @@ HTML first. A page is written as ordinary HTML and reads fine with no script at 
 
 ```html
 <section class="scene" data-title="Leritos" data-duet="ember">
-  <canvas data-film="leritos" data-move="become"></canvas>
-  <h1 data-letters>Leritos</h1>
+  <canvas data-film="leritos" data-move="arrive become"></canvas>
+  <h2 data-move="look">Leritos</h2>
   <p>An augmented terminal desktop.</p>
 </section>
 ```
 
-- **Scene:** one thing at a time. The first is the **prelude**, the last is the **endcap**
+When a site is built, `dress` reads each page and adds what every page has: the crown, the switch, the tab icon, the link preview, the ending, and a picture in place of each drawing until the script runs. It refuses a product, a duet or a move that doesn't exist. [SITES.md](SITES.md) has the whole list of words a page can use.
+
+- **Scene:** one thing at a time. The first is the **prelude**, the last is the **endcap**. The film behind the prelude gives way at once when its words rise, comes back softly, and reaches only as far as they leave room for, so words never sit on it
 - **Crown:** the top of the page. It says where you are
 - **Rail:** the lines on the right, one for each scene
-- **Moves:** the six in `brand/moves.json`. A move not on that list isn't used
-- **See inside:** a switch on every page. Headings show their points, film shows its lines, and notes say where things come from. It grew out of the old layers mode, which was only for developers
+- **Moves:** the six in `brand/moves.json`, by their first word. A move not on that list isn't used. A move plays once, when it's in view, and ends finished. In Say, the scroll picks the line and the move plays to it, so it never stops halfway
+- **See inside:** a switch on every page. Headings show their points, film shows its lines, and notes say where things come from. What you were reading stays where it was. It grew out of the old layers mode, which was only for developers
 
-One clock runs the page. It wakes when something changes, draws what is on the screen, and stops.
+One clock runs the page. It wakes when something changes, draws what is on the screen, and stops. Folds drift with the scroll, never by themselves: a film that moves on a still page never lets a laptop rest.
+
+Leraniode's mark only opens in its own duet. A product's page starts with the corners already open in the product's colours, and ends by folding back into Leraniode's mark in Paragon.
 
 ### kit
 
@@ -183,7 +188,7 @@ Marks are the one move here. Until now their true files were in metabox. Now the
 | Rest | No frames drawn when nothing moves |
 | Slow machines | The film is drawn smaller, never slower |
 | Less motion | Everything is there, finished and still |
-| No WebGL | A picture instead, and every word stays |
+| No WebGL | Flat shapes instead of folds, and every word stays |
 | Keyboard | Every control, in an order that makes sense |
 | Reading | Text at 4.5 to 1 or better. Words never sit on a moving fold |
 | Browsers | Current Firefox, Chrome and Safari, on a phone and a desktop |

@@ -1,13 +1,9 @@
 # Draft
 
-The code from the prototype. It works, and it isn't tidy. Each step of the [plan](../docs/PLAN.md) moves a piece into `src/` with types and tests, then deletes it here.
+What is left of the prototype. It works, and it isn't tidy. The drawing and the page have moved to `src/`, and only the shaping of a new mark is still here. It goes to `tools/shape` when the next mark is made.
 
 | File | What it does | Goes to |
 |---|---|---|
-| `look.js` | Lays a heading's outline over the real words on a page | `src/page` |
-| `stage.js` | One clock. Draws what is on the screen, and stops when nothing changes | `src/page` |
-| `backdrop.js` | The swash behind a page | `src/page` |
-| `underlight.css` | Type, crown, rail, scenes. Its colours, sizes, curves and times come from `dist/brand.css`: run `npm run css` first | `src/page` |
 | `make/build.py` | Turns each product's lines into strips of film, and checks them against `mark.svg` | `tools/shape` |
 | `make/geo.json` | The lines each mark is drawn with, for `build.py` | `tools/shape` |
 | `make/whole.py` | Turns Leraniode's mark into two whole sheets | `tools/shape` |

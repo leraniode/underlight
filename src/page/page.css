@@ -1,0 +1,195 @@
+/* What every page wears. The colours, type sizes, spaces, curves and times are variables made from brand/.
+   Dark only. Nothing sits in a box: text, code and film are straight on the page. */
+:root {
+  color-scheme: dark;
+  --line: color-mix(in oklch, var(--border) 34%, transparent);
+  --ink: linear-gradient(100deg, var(--a), var(--b));
+  --gutter: var(--space-16); --crown: 56px; --tall: 100svh;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: var(--page); scroll-padding-top: calc(var(--crown) + var(--space-16)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--primary); font: 400 var(--size-16)/var(--line-reading) var(--family-reading); overflow-x: clip; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+main { outline: none; }
+h1, h2, h3, [data-move=say] > *, .hold > :not(canvas) { font-family: var(--family-heading); font-weight: 600; line-height: var(--line-heading); margin: 0; letter-spacing: -.012em; text-wrap: balance; font-synthesis: none; }
+h1 { font-size: var(--size-40); letter-spacing: -.02em; }
+h2, [data-move=say] > *, .hold > :not(canvas) { font-size: var(--size-28); }
+h3 { font-size: var(--size-20); letter-spacing: 0; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: text-decoration-color var(--time-middle) var(--quick); }
+a:hover { text-decoration-color: currentColor; }
+code, pre, kbd { font-family: var(--family-code); font-size: .8125em; font-feature-settings: "calt" 0; letter-spacing: -.01em; }
+pre { margin: 0; font-size: var(--size-12); line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
+img { max-width: 100%; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.soft { color: var(--secondary); }
+.small { font-size: var(--size-14); }
+.inked, .word { background: var(--ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.skip { position: fixed; left: var(--space-16); top: -80px; z-index: 60; background: var(--primary); color: var(--page); padding: var(--space-12) var(--space-16); }
+.skip:focus { top: var(--space-16); }
+
+/* a scene: one thing at a time */
+.scene { position: relative; padding: calc(var(--space-24)*3) var(--gutter); }
+.scene > * { max-width: 1240px; margin-inline: auto; }
+.scene :is(h1, h2, h3) + p, .scene p + p { margin-top: var(--space-12); }
+
+/* the first scene. The words wait for the mark to open, and never longer than four seconds */
+.under { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
+.prelude { min-height: var(--tall); display: grid; align-items: center; padding-block: calc(var(--crown) + var(--space-24)) var(--space-48); }
+.prelude > * { width: 100%; }
+.scene.prelude > * > * + * { margin-top: var(--space-24); }
+.prelude > * > * { transition: opacity calc(var(--time-long)*2) var(--quick); }
+.opening .prelude > * > * { opacity: 0; animation: late var(--time-long) 4s forwards; }
+@keyframes late { to { opacity: 1; } }
+/* what comes after an opening is a sheet of its own, so its words never sit on a moving fold */
+.prelude[data-move] + .scene { background: var(--page); }
+.prelude[data-move] + .scene::before { content: ""; position: absolute; inset: auto 0 100%; height: var(--lift, 0); max-width: none; background: linear-gradient(transparent, var(--page)); pointer-events: none; }
+
+/* actions. The first is solid, the rest are lines */
+.acts { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.act { display: inline-flex; align-items: center; justify-content: center; min-height: var(--space-48); padding: 0 var(--space-24); font-weight: 500; text-decoration: none; background: var(--primary); color: var(--page); transition: opacity var(--time-middle) var(--quick), box-shadow var(--time-middle) var(--quick); }
+.act:hover { opacity: .86; }
+.act.quiet { background: none; color: var(--primary); box-shadow: inset 0 0 0 1px var(--border); }
+.act.quiet:hover { opacity: 1; box-shadow: inset 0 0 0 1px var(--primary); }
+
+/* film. Before the script runs, or without one, its picture is there */
+canvas[data-film], canvas[data-move=dance] { display: block; width: 100%; aspect-ratio: 1; }
+:root:not([data-live]) canvas[data-film] { background: var(--still, none) center/92% no-repeat; }
+button:has(> canvas) { display: block; width: 100%; }
+
+/* see inside: what only shows once the switch is on */
+.note { display: none; font-size: var(--size-14); color: var(--secondary); }
+[data-inside] .note { display: block; }
+.note b, .note code { color: var(--primary); font-weight: 400; }
+
+/* letters as they are drawn */
+.look { position: relative; }
+.look > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity var(--time-long) var(--quick); }
+.look > span { transition: opacity var(--time-long) var(--quick); }
+.look.open > svg { opacity: 1; }
+.look.open > span { opacity: 0; }
+.look path { fill: none; stroke: var(--primary); stroke-width: 1.1; }
+.look .on { fill: var(--primary); stroke: none; }
+.look .off { fill: var(--page); stroke: var(--secondary); stroke-width: 1; }
+.look .arm { stroke: var(--border); stroke-width: .8; }
+
+/* lines that take each other's place. The scroll picks the line */
+[data-move=say] > * + * { margin-top: var(--space-12); }
+/* its first and last line already have a screen of room */
+.scene:has(> .says) { padding-block: 0; }
+.says { height: calc(var(--tall) + (var(--lines, 1) - 1)*60svh); max-width: none; }
+.scene > .says { margin-inline: calc(-1*var(--gutter)); }
+.hold { position: sticky; top: 0; height: var(--tall); display: grid; align-items: center; padding-inline: var(--gutter); }
+.hold > * { grid-area: 1/1; }
+.hold > :not(canvas) { width: 100%; max-width: 1240px; margin-inline: auto; opacity: 0; }
+.hold > .said { opacity: 1; }
+.hold > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* the crown */
+.crown { position: absolute; inset: 0 0 auto; z-index: 40; min-height: var(--crown); display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-16); padding-inline: var(--gutter); }
+[data-live] .crown { position: fixed; height: var(--crown); flex-wrap: nowrap; }
+.crown::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; background: linear-gradient(var(--page) 34%, color-mix(in srgb, var(--page) 86%, transparent) 50%, color-mix(in srgb, var(--page) 52%, transparent) 68%, color-mix(in srgb, var(--page) 18%, transparent) 85%, transparent); opacity: var(--shade, 0); pointer-events: none; }
+.crown > * { position: relative; z-index: 1; }
+.name { display: flex; align-items: center; height: 44px; text-decoration: none; overflow: hidden; }
+.mark { display: grid; flex: none; width: 28px; height: 28px; }
+.mark > * { grid-area: 1/1; width: 100%; height: 100%; }
+.name i { transition: translate var(--time-long) var(--quick); display: grid; font-style: normal; margin-left: var(--space-8); }
+.name i > * { grid-area: 1/1; align-self: center; white-space: nowrap; }
+.mark > *, .name i > * { transition: opacity var(--time-long) var(--quick), translate var(--time-long) var(--quick); }
+.word { --ink: linear-gradient(100deg, var(--violet), var(--pink)); font: 400 21px/1 var(--family-word), var(--family-heading); padding-bottom: 3px; }
+.own { font: 600 var(--size-16)/1.4 var(--family-heading); }
+.white { opacity: 0; }
+/* on the film the name goes white, as the brand asks where colour can't be used. A product's mark has no white one, so only its name stays */
+.film .word { background: none; color: var(--white, var(--primary)); }
+.film .white { opacity: 1; }
+.film .mark > :not(.white) { opacity: 0; }
+.film .mark:not(:has(.white)) + i { translate: -36px; }
+.where { font-size: var(--size-14); opacity: 0; translate: 0 10px; }
+.crown.in :is(.name .word, .own) { opacity: 0; translate: 0 -10px; }
+.crown.in .where { opacity: 1; translate: 0; }
+
+.see { margin-left: auto; flex: none; display: flex; align-items: center; gap: var(--space-8); min-height: 44px; font-size: var(--size-14); white-space: nowrap; }
+.see svg { flex: none; width: 34px; height: 18px; overflow: visible; }
+.see .bar { fill: none; stroke: var(--border); stroke-width: 1.2; transition: stroke var(--time-long) var(--quick); }
+.see .end { fill: var(--page); stroke: var(--border); stroke-width: 1.2; transition: stroke var(--time-long) var(--quick); }
+.see .dot { fill: var(--secondary); transition: transform var(--time-long) var(--gentle), fill var(--time-long) var(--quick); }
+.see[aria-pressed=true] .dot { transform: translateX(16px); fill: var(--b); }
+.see[aria-pressed=true] :is(.bar, .end) { stroke: var(--a); }
+:root:not([data-live]) :is(.see, .more) { display: none; }
+
+/* every page: the whole screen on a phone */
+.pages { display: flex; flex-wrap: wrap; column-gap: var(--space-24); width: 100%; }
+.pages a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+[data-live] .pages { position: fixed; inset: 0; z-index: 0; background: var(--page); padding: calc(var(--crown) + var(--space-24)) var(--gutter) var(--space-32); overflow-y: auto; flex-flow: column; opacity: 0; visibility: hidden; transition: opacity var(--time-middle) var(--quick), visibility 0s var(--time-middle); }
+.menu .pages { opacity: 1; visibility: visible; transition: opacity var(--time-middle) var(--quick); }
+[data-live] .pages a { min-height: 56px; font: 600 var(--size-28)/var(--line-heading) var(--family-heading); letter-spacing: -.012em; }
+[data-live] .pages .back { margin-top: auto; }
+.pages .back .word { font-size: 21px; }
+.pages [aria-current] { background: var(--ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.menu { overflow: hidden; }
+.more { flex: none; min-height: 44px; min-width: 44px; margin-right: -10px; display: grid; place-items: center; }
+.more span { display: block; position: relative; width: 20px; height: 8px; }
+.more span::before, .more span::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.5px; background: var(--primary); transition: transform var(--time-long) var(--gentle); }
+.more span::after { transform: translateY(6.5px); }
+.more[aria-expanded=true] span::before { transform: translateY(3px) rotate(45deg); }
+.more[aria-expanded=true] span::after { transform: translateY(3px) rotate(-45deg); }
+
+/* the rail: where you are in the page. Desktop only */
+.rail { display: none; }
+
+/* the ending: the page's last words, then the film folds back into the mark */
+.sign-off { max-width: none; margin-top: calc(var(--space-24)*3); }
+.sign-off > div { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: var(--space-48); }
+.sign-off:first-child { margin-top: 0; }
+.lands, .lands img { display: block; width: 168px; height: 168px; }
+.sign-off .word { font-size: var(--size-40); margin-top: var(--space-16); }
+.sign-off p { color: var(--secondary); margin-top: var(--space-8); }
+.endcap:has(.sign-off) { padding-bottom: 0; }
+[data-live]:not(.no-folds) .sign-off { height: 175svh; }
+[data-live]:not(.no-folds) .sign-off > div { position: sticky; top: 0; height: var(--tall); }
+[data-live]:not(.no-folds) .lands img { visibility: hidden; }
+[data-live]:not(.no-folds) .sign-off :is(.word, p) { opacity: var(--formed, 0); }
+
+@media (min-width: 900px) {
+  :root { --gutter: var(--space-48); --crown: 72px; }
+  h1 { font-size: var(--size-56); }
+  h2 { font-size: var(--size-40); letter-spacing: -.02em; }
+  [data-move=say] > *, .hold > :not(canvas) { font-size: var(--size-56); letter-spacing: -.02em; }
+  .scene { padding-block: calc(var(--space-48)*3); }
+  .prelude { text-align: center; padding-block: calc(var(--crown) + var(--space-24)) calc(var(--crown) + var(--space-24)); }
+  .prelude h1 { font-size: var(--size-80); letter-spacing: -.03em; max-width: 11em; margin-inline: auto; }
+  .prelude p { max-width: 34em; margin-inline: auto; font-size: var(--size-20); line-height: 1.5; }
+  .prelude .acts { justify-content: center; font-size: var(--size-16); max-width: none; }
+  .crown { column-gap: var(--space-24); }
+  .pages { width: auto; margin-left: auto; }
+  [data-live] .pages { position: relative; inset: auto; z-index: 1; background: none; padding: 0; overflow: visible; flex-flow: row; align-items: center; gap: var(--space-32); opacity: 1; visibility: visible; transition: none; }
+  [data-live] .pages a { min-height: 44px; font: 400 var(--size-14)/1 var(--family-reading); letter-spacing: 0; color: var(--secondary); transition: color var(--time-middle) var(--quick), opacity var(--time-long) var(--quick); }
+  [data-live] .pages a:is(:hover, [aria-current]) { background: none; color: var(--primary); }
+  [data-live] .film .pages a { color: var(--primary); }
+  [data-live] .pages .back { margin: 0; }
+  .pages + .see { margin-left: 0; }
+  .crown.in:not(:hover, :focus-within) .pages a { opacity: 0; }
+  .crown.in:is(:hover, :focus-within) :is(.name .word, .own) { opacity: 1; translate: 0; }
+  .crown.in:is(:hover, :focus-within) .where { opacity: 0; translate: 0 10px; }
+  .more { display: none; }
+  .rail { position: fixed; right: var(--space-16); top: 50%; z-index: 30; translate: 0 -50%; display: grid; opacity: var(--shade, 0); }
+  .rail:focus-within { opacity: 1; }
+  .rail a { position: relative; display: grid; width: 28px; height: 28px; place-items: center end; text-decoration: none; }
+  .rail a::before { content: ""; width: 14px; height: 2px; background: var(--secondary); transition: width var(--time-long) var(--quick), background var(--time-long) var(--quick); }
+  .rail a:is(:hover, :focus-visible)::before { width: 20px; background: var(--primary); }
+  .rail a[aria-current]::before { width: 28px; background: var(--primary); }
+  .rail span { position: absolute; right: 36px; white-space: nowrap; font-size: var(--size-14); color: var(--secondary); opacity: 0; transition: opacity var(--time-middle) var(--quick); pointer-events: none; }
+  .rail a:is(:hover, :focus-visible) span { opacity: 1; }
+  .lands, .lands img { width: 220px; height: 220px; }
+  .sign-off .word { font-size: var(--size-56); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-live] .sign-off { height: auto !important; }
+  .sign-off :is(.word, p) { opacity: 1 !important; }
+}

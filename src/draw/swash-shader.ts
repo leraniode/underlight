@@ -7,6 +7,9 @@ uniform float uBand;           // 0 the corners, 1 along the top and the bottom
 uniform float uSide;           // how far the quiet, one-sided version reaches in. 0 is off
 uniform float uReach;          // 1 fills the corners, less keeps clear of what is between them
 uniform vec3 uA, uB;
+uniform float uIn;             // 0 the film, 1 the lines it's made of
+// lines one pixel wide at every whole number
+float lines(float x){ return 1. - smoothstep(.5, 1.3, abs(fract(x + .5) - .5)/max(fwidth(x), 1e-5)); }
 float hash(vec2 p){ return fract(52.9829189*fract(dot(p, vec2(.06711056, .00583715)))); }`;
 
 const sheets = (soft: string, edge: string) => `
@@ -53,6 +56,11 @@ vec4 sheets(vec2 p, vec3 tone, vec3 tone2, float seed, float px){
     vec3 c = tn*L;
     c = max(mix(vec3(dot(c, vec3(.30, .59, .11))), c, 1. + .26*(1. - L)), 0.);   // dimmed tones keep their saturation
     c = mix(c, mix(tn, vec3(1.), .42), core*edge*mix(.85, .5, f));
+    if (uIn > 0.) {                                      // a line along every fold, and thin ones across it to the next
+      float ln = 1. - smoothstep(.6, 1.6, abs(d)/max(fwidth(d), 1e-5));
+      c = mix(c, tn*max(ln, lines(u*16.)*step(0., d)*exp(-t*9.)*.5), uIn);
+      L = mix(L, max(c.r, max(c.g, c.b)), uIn); core *= 1. - uIn;
+    }
     float a = clamp(max(L, core*edge), 0., 1.);          // a full fold covers what is under it, so tones never add up past themselves
     col = c + col*(1. - a);
     al = a + al*(1. - a);
@@ -103,7 +111,8 @@ void main(){
   vec4 c = uSg < 0. ? sheets(q, uA, uB, 2.4, px) : sheets(q, uB, uA, 3.3, px);
   vec3 whole = mix(mix(uA, uB, clamp(((m.x + .30)*.64 + (m.y + .30)*.52)/.68, 0., 1.)), uSg < 0. ? uA : uB, smoothstep(.0, .5, k));
   float f = 1. - smoothstep(.08, .62, k), cov = rim > .9999 ? 1. : clamp(rim/max(fwidth(rim), 1e-4), 0., 1.);
-  float al = mix(clamp(max(c.a, max(c.r, max(c.g, c.b))), 0., 1.), 1., f);
+  float al = mix(clamp(max(c.a, max(c.r, max(c.g, c.b))), 0., 1.), 1., f), net = max(max(lines(q.x*16.), lines(q.y*16.))*.45, 1. - smoothstep(1., 2., rim/max(fwidth(rim), 1e-4)));
+  whole *= mix(1., net, uIn); al = mix(al, mix(al, net, f), uIn);
   vec3 rgb = mix(c.rgb, whole, f) + (hash(gl_FragCoord.xy) - .5)/255.*1.5*step(.001, al);
   o = vec4(max(rgb, 0.), al)*cov;
 }`;

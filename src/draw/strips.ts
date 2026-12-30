@@ -4,7 +4,7 @@
  * Everything is on the marks' own 96 grid.
  */
 import { gentle, LOOK } from '../brand/plain.ts';
-import type { Product, Strip } from '../brand/types.ts';
+import type { Shaped, Strip } from '../brand/types.ts';
 import { limit, mix, smooth, within } from './numbers.ts';
 import { move, wayOf } from './ways.ts';
 
@@ -111,7 +111,7 @@ function between([a, b]: [Shape, Shape], t: number, sway: number): Pick<Moving, 
 export type Strips = (at: number) => Moving[];
 
 /** The sign turning into the mark. */
-export function becoming(product: Product, sway = LOOK.bend): Strips {
+export function becoming(product: Shaped, sway = LOOK.bend): Strips {
   const { states, order, over = 0 } = product.strips, { when, into } = product.film;
   const steps = Math.max(1, states.length - 1);
   const strips = states[0]!.map((_, i) => ({
@@ -142,7 +142,7 @@ export function becoming(product: Product, sway = LOOK.bend): Strips {
 }
 
 /** The sign being made where it stands, from nothing. */
-export function making(product: Product): Strips {
+export function making(product: Shaped): Strips {
   const way = wayOf(product), sign = product.strips.states[0]!, order = product.strips.order ?? sign.map((_, i) => i);
   const first = way.before?.(sign), shapes = sign.map((strip, i) => pair(first?.[i] ?? strip, strip));
   return at => order.map(i => {

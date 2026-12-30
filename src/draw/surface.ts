@@ -15,6 +15,20 @@ export function blit(surface: Surface, from: HTMLCanvasElement | OffscreenCanvas
   surface.restore();
 }
 
+/**
+ * One renderer for everybody, because a browser only allows a few. When the browser has taken the last one away it makes
+ * a new one. Answers with nothing when there is no WebGL2 to be had.
+ */
+export function sharing<R extends { gl: WebGL2RenderingContext }, A extends unknown[]>(make: (gl: WebGL2RenderingContext, ...from: A) => R): (...from: A) => R | undefined {
+  let shared: R | undefined, none = false;
+  return (...from) => {
+    if (none || shared && !shared.gl.isContextLost()) return shared;
+    const gl = document.createElement('canvas').getContext('webgl2', { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
+    none = !gl;
+    return shared = gl ? make(gl, ...from) : undefined;
+  };
+}
+
 export const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
 
 export function link(gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram {

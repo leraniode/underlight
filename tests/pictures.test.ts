@@ -32,7 +32,7 @@ const see = async <N extends 'sheet' | 'twice' | 'truth' | 'holes' | 'moved'>(na
 };
 const url = (file: string) => `data:image/png;base64,${readFileSync(file, 'base64')}`;
 
-for (const name of [...Object.keys(brand.products), 'swash', 'grains', 'letters']) {
+for (const name of [...Object.keys(brand.products), 'swash', 'dance', 'grains', 'letters']) {
   test(`${name} looks as it did`, async () => {
     const drawn = await see('sheet', name), file = join(saved, `${name}.png`), png = Buffer.from(drawn.split(',')[1]!, 'base64');
     if (save) return writeFileSync(file, png);
@@ -59,5 +59,21 @@ for (const name of Object.keys(brand.products))
     const { at, part } = await see('holes', name);
     assert.ok(part < 0.0005, `${(part * 100).toFixed(2)}% of it is missing at ${at}`);
   });
+
+test('without WebGL every shape is still there', async t => {
+  const bare = await browser.newPage();
+  t.after(() => bare.close());
+  await bare.addInitScript(() => {
+    const own = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind === 'webgl2' ? null : own.call(this, kind as '2d', ...rest as []);
+    } as typeof own;
+  });
+  await bare.goto('about:blank');
+  await bare.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  const cover = (on: typeof page) => on.evaluate(b => (window as unknown as { tests: Tests }).tests.covered(b), brand);
+  const [should, is] = await Promise.all([cover(page), cover(bare)]);
+  should.forEach((much, i) => assert.ok(is[i]! > much * 0.6 && is[i]! < much * 1.7, `piece ${i} covers ${is[i]}, and with WebGL ${much}`));
+});
 
 test('a surface may be moved and scaled', async () => assert.ok(await see('moved', 'leritos')));
