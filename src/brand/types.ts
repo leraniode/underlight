@@ -107,6 +107,8 @@ export interface Pictures {
   canvas: Cut;
   /** In the README header, 1600 by 640: left, top and size of the mark's 96 grid. */
   header: [number, number, number];
+  /** How much larger the mark is in the link preview, 1280 by 640. It grows from its own left edge, so it's cut where the cut is clean. */
+  preview: number;
   /** In the lockup, 2048 by 1152: the size and top of the mark's 96 grid, and the space to the name. */
   lockup: { size: number; top: number; gap: number };
 }

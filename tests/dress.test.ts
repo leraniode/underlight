@@ -13,7 +13,7 @@ const has = (html: string, ...parts: (string | RegExp)[]) => {
 for (const p of Object.values(brand.products))
   test(`one word dresses a page as ${p.name}`, () => {
     const html = dress(page(plain, ` data-product="${p.id}"`), brand);
-    has(html, `data-duet="${p.duet.name}"`, `<title>${p.name}</title>`, `<span class="own">${p.name}</span>`, `content="${brand.leraniode.pictures}${p.id}/png/${p.id}-readme-header-3200x1280.png"`);
+    has(html, `data-duet="${p.duet.name}"`, `<title>${p.name}</title>`, `<span class="own">${p.name}</span>`, `content="${brand.leraniode.pictures}social/github/${p.id}-1280x640.png"`);
     // the tab icon is the mark itself
     const icon = decodeURIComponent(/<link rel="icon" href="data:image\/svg\+xml,([^"]+)"/.exec(html)![1]!);
     assert.equal(icon, (p.markSmall ?? p.mark).trim());

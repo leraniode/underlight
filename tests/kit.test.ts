@@ -38,13 +38,13 @@ const apart = (a: string, b: string, width = 800): Promise<number> => page.evalu
   return p!.length === q!.length ? Math.sqrt(p!.reduce((all, v, i) => all + (v - q![i]!) ** 2, 0) / p!.length) / 255 : 1;
 }, [[a, b], width, brand.neutrals.page!.hex] as const);
 
-for (const [name, most] of [['readme-header-3200x1280', 0.03], ['lockup-2048', 0.02], ['lockup-edge-2400', 0.02], ['logo-1024', 0.01]] as const)
+for (const [name, most, folder] of [['readme-header-3200x1280', 0.03, 'png'], ['1280x640', 0.03, '../social/github'], ['lockup-2048', 0.02, 'png'], ['lockup-edge-2400', 0.02, 'png'], ['logo-1024', 0.01, 'png']] as const)
   test(`Leritos's ${name} is the one in metabox`, async () => {
     const theirs = url(readFileSync(join(root, `tests/pictures/metabox/leritos-${name}.jpg`)), 'jpeg');
-    const much = await apart(url(file('leritos', `png/leritos-${name}.png`), 'png'), theirs);
+    const much = await apart(url(file('leritos', `${folder}/leritos-${name}.png`), 'png'), theirs);
     assert.ok(much < most, `${much} apart`);
     // the same picture of another product is not
-    assert.ok(await apart(url(file('onix', `png/onix-${name}.png`), 'png'), theirs) > most * 2);
+    assert.ok(await apart(url(file('onix', `${folder}/onix-${name}.png`), 'png'), theirs) > most * 2);
   });
 
 for (const id of ids) {
@@ -52,16 +52,16 @@ for (const id of ids) {
     const small = brand.products[id]!.markSmall ? [`svg/${id}-mark-small-white.svg`, `svg/${id}-mark-small.svg`] : [];
     assert.deepEqual([...sets.get(id)!.keys()].sort(), [
       `png/${id}-lockup-2048.png`, `png/${id}-lockup-edge-2400.png`, `png/${id}-logo-1024.png`, `png/${id}-mark-512.png`,
-      `png/${id}-readme-header-3200x1280.png`, `png/${id}-social-1280x640.png`,
+      `png/${id}-readme-header-3200x1280.png`, `../social/github/${id}-1280x640.png`,
       `svg/${id}-lockup-edge.svg`, `svg/${id}-lockup.svg`, `svg/${id}-logo.svg`, `svg/${id}-mark-animated.svg`,
       `svg/${id}-mark-black.svg`, ...small, `svg/${id}-mark-white.svg`, `svg/${id}-mark.svg`,
     ].sort());
     const sizes: Record<string, [number, number]> = {
       'lockup-2048': [2048, 1152], 'lockup-edge-2400': [2400, 900], 'logo-1024': [1024, 1024], 'mark-512': [512, 512],
-      'readme-header-3200x1280': [3200, 1280], 'social-1280x640': [1280, 640],
+      'readme-header-3200x1280': [3200, 1280], '1280x640': [1280, 640],
     };
     for (const [name, size] of Object.entries(sizes)) {
-      const png = file(id, `png/${id}-${name}.png`);
+      const png = file(id, `${name === '1280x640' ? '../social/github' : 'png'}/${id}-${name}.png`);
       assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], size, name);
     }
     for (const [name, data] of sets.get(id)!) assert.ok(data.includes(stamp('product')), name);
@@ -102,12 +102,13 @@ test('a new line in product.json gives a new header, and leaves the marks alone'
   const [again, now] = await Promise.all([make(browser, brand, 'leritos'), make(browsers[1]!, changed, 'leritos')]), was = sets.get('leritos')!;
   const different = (a: Map<string, Buffer>) => [...a].filter(([name, data]) => !data.equals(was.get(name)!)).map(([name]) => name).sort();
   assert.deepEqual(different(again), [], 'the same facts make the same files');
-  assert.deepEqual(different(now), ['png/leritos-readme-header-3200x1280.png', 'png/leritos-social-1280x640.png']);
+  assert.deepEqual(different(now), ['../social/github/leritos-1280x640.png', 'png/leritos-readme-header-3200x1280.png']);
 });
 
 test('only what changed is written, and a new version alone changes nothing', t => {
-  const to = mkdtempSync(join(tmpdir(), 'kit-'));
-  t.after(() => rmSync(to, { recursive: true }));
+  // a product's folder has others beside it
+  const dir = mkdtempSync(join(tmpdir(), 'kit-')), to = join(dir, 'leritos');
+  t.after(() => rmSync(dir, { recursive: true }));
   const files = sets.get('leritos')!, mark = 'svg/leritos-mark.svg', logo = 'png/leritos-logo-1024.png';
   assert.equal(write(files, to).length, files.size);
   utimesSync(join(to, mark), 1, 1);

@@ -9,7 +9,7 @@ export function should(brand: Brand, files: Set<string>): (SetFile & { product?:
   if (![...files].some(file => ids.some(id => file.startsWith(`${id}/svg/`)))) return [];
   return [
     ...ids.flatMap(id => brand.set.product.filter(({ is }) => brand.products[id]!.markSmall || !is.startsWith('small')).map(each => ({ ...each, file: each.file.replace('{id}', id), product: id })))
-      .map(each => ({ ...each, file: `${each.product}/${each.file}` })),
+      .map(each => ({ ...each, file: posix.join(each.product, each.file) })),
     ...brand.set.leraniode,
   ];
 }

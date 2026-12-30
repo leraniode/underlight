@@ -249,7 +249,7 @@ function readLeraniode(files: Files, duets: Brand['duets']): Leraniode {
 
 /** What is right for most marks, until somebody has looked at a new one. */
 function readPictures(fact: Fact | undefined, canvas: Brand['canvas']): Pictures {
-  const { canvas: cut, header, lockup } = fact?.fields([], ['canvas', 'header', 'lockup']) ?? {};
+  const { canvas: cut, header, preview, lockup } = fact?.fields([], ['canvas', 'header', 'preview', 'lockup']) ?? {};
   const own = cut?.fields(['drift'], ['turn', 'scale', 'reach']), at = lockup?.fields(['size', 'top', 'gap']);
   return {
     canvas: {
@@ -257,6 +257,7 @@ function readPictures(fact: Fact | undefined, canvas: Brand['canvas']): Pictures
       scale: own?.scale?.number(0.1) ?? canvas.scale, reach: own?.reach?.number(0) ?? canvas.reach,
     },
     header: header ? header.list(3).map(n => n.number()) as Pictures['header'] : [700, -180, 1000],
+    preview: preview?.number(1) ?? 1.16,
     lockup: at ? { size: at.size.number(1), top: at.top.number(), gap: at.gap.number(0) } : { size: 320, top: 392, gap: 100 },
   };
 }

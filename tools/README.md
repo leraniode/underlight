@@ -29,7 +29,7 @@ npm run draw
 
 ## make.ts
 
-Makes a product's pictures and SVG files, in the places metabox keeps them. It writes only what is different.
+Makes a product's pictures and SVG files, in the places metabox keeps them. It writes only what is different. The link preview goes in `social/github`, beside the product's folder.
 
 ```sh
 npm run make -- leritos --to ../metabox/leritos

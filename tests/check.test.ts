@@ -40,6 +40,7 @@ test('it finds every file that is missing', async () => {
   const says = await said('missing');
   assert.ok(says.includes('lythin/svg/lythin-mark-white.svg: found nothing, expected a file, which the kit makes'));
   assert.ok(says.includes('wondertone/svg/wondertone-mark-small.svg: found nothing, expected a file, which the kit makes'));
+  assert.ok(says.includes('social/github/lythin-1280x640.png: found nothing, expected a file, which the kit makes'));
   assert.ok(!says.some(line => line.startsWith('lythin/svg/lythin-mark.svg') || line.startsWith('lythin/svg/lythin-mark-small')));
 });
 
