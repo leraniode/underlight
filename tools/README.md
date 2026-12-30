@@ -19,6 +19,14 @@ Writes the facts in `brand/` as CSS variables, to `dist/brand.css`. That file is
 npm run css
 ```
 
+## draw.ts
+
+Makes the page in `pages/draw`, with every drawing on it, as one file: `dist/draw.html`.
+
+```sh
+npm run draw
+```
+
 ## shape
 
 Not here yet. It turns a drawn mark into strips of film. Today that is [`draft/make`](../draft/make).

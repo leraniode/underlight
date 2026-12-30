@@ -5,6 +5,7 @@
   "sign": "@",
   "becomes": "The ring closes into the loaf, and the letter inside is the crumb.",
   "film": {
+    "way": "unwind",
     "phase": 0.75,
     "when": [[0, 0.9], [0.12, 1]]
   }

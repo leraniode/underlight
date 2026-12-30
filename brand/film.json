@@ -1,0 +1,35 @@
+{
+  "$description": "How all film looks. Lengths are on the marks' own 96 grid.",
+  "look": {
+    "fold": {
+      "$type": "number",
+      "$value": 54,
+      "$description": "How far apart the folds are"
+    },
+    "lean": {
+      "$type": "number",
+      "$value": 0.28,
+      "$description": "How much a fold leans across the strip"
+    },
+    "wave": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "How unevenly they are spaced"
+    },
+    "shade": {
+      "$type": "number",
+      "$value": 0.12,
+      "$description": "How dark the film is just before the next fold"
+    },
+    "light": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "How bright the edge of a fold is"
+    },
+    "bend": {
+      "$type": "number",
+      "$value": 0.1,
+      "$description": "How much a line sways while it is on its way"
+    }
+  }
+}

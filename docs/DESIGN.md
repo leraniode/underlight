@@ -79,21 +79,23 @@ Adding a product is adding a folder. No code changes.
 
 | Piece | What it draws | Now in |
 |---|---|---|
-| film | A sign being made in its own way, then becoming its mark, in folds of film | `draft/film.js`, `draft/ways.js` |
-| grains | Words coming apart and settling as other words | `draft/grain.js` |
-| swash | The background, and Leraniode's mark opening into it | `draft/swash.js` |
+| film | A sign being made in its own way, then becoming its mark, in folds of film | `src/draw/film.ts`, `ways.ts` |
+| grains | Words coming apart and settling as other words | `src/draw/grains.ts` |
+| swash | The background, and Leraniode's mark opening into it | `src/draw/swash.ts` |
 | canvas | The same film as a whole surface | metabox `canvas/` |
-| letters | A heading as its outline and points, then filled | `draft/look.js` |
-| marks | Any mark as clean flat shapes, for SVG | the animated marks in metabox |
+| letters | A heading as its outline and points, then filled | `src/draw/letters.ts` |
+| marks | Any mark as clean flat shapes, for SVG | `src/draw/flat.ts` |
 
 One way to call them all:
 
 ```ts
-const piece = film(product("leritos"));
+const piece = film(product(brand, "leritos"));
 piece.draw(surface, { at: 0.5, x, y, size, inside: 0 });
 ```
 
-`at` is the one number. `inside` goes from 0, the film, to 1, the lines it's made of.
+`at` is the one number. `inside` goes from 0, the film, to 1, the lines it's made of. The surface is an ordinary 2D canvas.
+
+A sign being made and a sign becoming its mark are two pieces, `made` and `film`. Each goes from 0 to 1, and the end of the first is the start of the second.
 
 ### page
 
@@ -189,7 +191,7 @@ Marks are the one move here. Until now their true files were in metabox. Now the
 ## 8. How we know it works
 
 - **Pictures.** Each piece is drawn at fixed numbers and compared with a saved picture. A change that moves something shows as a picture you can look at
-- **Truth.** A finished mark drawn from strips must match `mark.svg` to within 1%. The draft is within 0.7%
+- **Truth.** A finished mark drawn from strips must match `mark.svg` to within 1%. All ten are within 0.75%, as film and as flat shapes
 - **The set.** The kit remakes a set that is already in metabox, and the two must match
 - **Rest.** A test counts the frames drawn on a still page. The answer has to be 0
 - **Care.** Less motion, no WebGL, keyboard only, and contrast, on every page

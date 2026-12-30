@@ -33,6 +33,18 @@ test('type, motion, moves, sound and words are read', () => {
   assert.equal(brand.words.name, 'leraniode');
 });
 
+test("the film's look, and how each sign is made, are facts", () => {
+  assert.equal(brand.look.fold, 54);
+  assert.equal(product(brand, 'lythin').film.way, 'book');
+  assert.equal(product(brand, 'x').film.way, undefined);
+});
+
+test("a heading's letters have outlines and widths", () => {
+  assert.equal(brand.outlines.em, 1000);
+  assert.equal(brand.outlines.glyphs.o?.length, 2);
+  assert.ok((brand.outlines.wide[' '] ?? 0) > 0);
+});
+
 test("Leraniode has a duet, a mark, a word, an outline and a sheet", () => {
   assert.equal(brand.leraniode.duet.name, 'paragon');
   assert.match(brand.leraniode.mark, /^<svg /);
@@ -97,6 +109,9 @@ const wrong: [what: string, file: string, change: (json: any) => void, says: str
   ['a note for a tone that is not there', 'sound.json', j => { j.note.gold = 'A4'; }, 'note.gold is for a tone that isn\'t in colour.json'],
   ['a note that is not one', 'sound.json', j => { j.phrase[0] = 'H4'; }, 'phrase[0] is "H4", and should be a note like F#4'],
   ['a missing line', 'words.json', j => { delete j.tagline; }, 'tagline is missing'],
+  ['a look with a number missing', 'film.json', j => { delete j.look.bend; }, 'look.bend is missing'],
+  ['a letter with half a curve', 'fonts/outlines/Sora-600.json', j => { j.glyphs.a[0][1].pop(); }, 'glyphs.a[0][1] has 1, and should have 2 or 6'],
+  ['a letter without a width', 'fonts/outlines/Sora-600.json', j => { delete j.wide.a; }, 'wide.a is missing'],
   ["a made-up duet for Leraniode", 'leraniode/leraniode.json', j => { j.duet = 'paragn'; }, 'duet is "paragn", and there is no duet called that'],
   ['a triangle with a point that is not there', 'leraniode/sheet.json', j => { j.t[4] = 99999; }, 't[4] is 99999, and should be the number of a point'],
 ];

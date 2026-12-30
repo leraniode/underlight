@@ -5,6 +5,7 @@
   "sign": "=",
   "becomes": "The same twice. Two lines, and they lock.",
   "film": {
+    "way": "pass",
     "phase": 0.14,
     "when": [[0, 1], [0, 1]]
   }

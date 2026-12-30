@@ -5,6 +5,7 @@
   "sign": "{ }",
   "becomes": "Two braces close round what they hold.",
   "film": {
+    "way": "book",
     "phase": 0.14,
     "when": [[0, 0.88], [0, 0.88], [0.6, 1]]
   }

@@ -23,7 +23,9 @@ export function wrongImports(file: string, code: string): string[] {
   for (const [, from = ''] of imports.flatMap(pattern => [...code.matchAll(pattern)])) {
     if (!from.startsWith('.')) continue;
     const to = posix.join(posix.dirname(file), from), other = to.split('/')[0] ?? '';
-    if (other === '..') wrong.push(`src/${file} imports ${from}, which is outside src`);
+    if (to.startsWith('../brand/')) {
+      if (part !== 'brand') wrong.push(`src/${file} imports ${from}, which only brand may read`);
+    } else if (other === '..') wrong.push(`src/${file} imports ${from}, which is outside src`);
     else if (other !== part && !may.includes(other)) wrong.push(`src/${file} imports ${from}, and ${part} may not read ${other}`);
   }
   if (/\bimport\s*\(\s*(?!['"\s])/.test(code)) wrong.push(`src/${file} has an import() that isn't plain text, so nobody can tell what it reads`);

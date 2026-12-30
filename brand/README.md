@@ -7,12 +7,13 @@ The facts. Every colour, curve, name and shape is written here once, and everyth
 | `colour.json` | Ten tones, nine duets, the neutrals | running [`tools/colour`](../tools/colour). Never by hand |
 | `type.json` | The fonts, what each is for, the sizes | hand |
 | `motion.json` | Two curves and the times | hand |
+| `film.json` | How all film looks: its folds, their light, their lean | hand |
 | `moves.json` | The six moves, and what each one says | hand |
 | `sound.json` | The notes of each duet, and the rules. No recordings yet | hand |
 | `words.json` | The lines Leraniode says about itself | hand |
 | `leraniode/` | The mark and the word, the mark as an outline and as two sheets, and the duet Leraniode wears | drawing. The duet by hand |
 | `products/` | One folder for each product | hand and drawing |
-| `fonts/` | `whole` for making pictures, `web` for pages, `licences` | replacing the file |
+| `fonts/` | `whole` for making pictures, `web` for pages, `outlines` for showing how letters are drawn, `licences` | replacing the file |
 
 Colours, sizes, curves and times follow the [Design Tokens format](https://www.designtokens.org/TR/2025.10/).
 
@@ -20,7 +21,7 @@ Colours, sizes, curves and times follow the [Design Tokens format](https://www.d
 
 | File | |
 |---|---|
-| `product.json` | Name, duet, line, the sign it starts as, how it becomes its mark |
+| `product.json` | Name, duet, line, the sign it starts as and how that is made, how it becomes its mark |
 | `mark.svg` | The shape. This is the truth |
 | `mark-small.svg` | Only when the mark needs a simpler one at small sizes |
 | `strips.json` | The same shape as strips of film. Made from the mark, never by hand |

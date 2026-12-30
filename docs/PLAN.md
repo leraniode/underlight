@@ -24,13 +24,13 @@ The project itself, and the facts with types.
 
 The drawing pieces, each a function of one number.
 
-- [ ] Film, from `draft/film.js`, with the ways each sign is made, from `draft/ways.js`
-- [ ] Grains, from `draft/grain.js`: words that become other words
-- [ ] Swash, from `draft/swash.js`. The mark is `brand/leraniode/sheet.json`: two whole sheets, never cut in halves
-- [ ] Letters, from `draft/look.js` and `draft/sora.json`
-- [ ] Marks as flat shapes, for SVG
-- [ ] Picture tests at 0, 0.25, 0.5, 0.75 and 1, for every product
-- [ ] The truth test: a mark drawn from strips against its `mark.svg`
+- [x] Film, and the ways each sign is made
+- [x] Grains: words that become other words
+- [x] Swash. The mark is `brand/leraniode/sheet.json`: two whole sheets, never cut in halves
+- [x] Letters, from outline to filled
+- [x] Marks as flat shapes, for SVG
+- [x] Picture tests at 0, 0.25, 0.5, 0.75 and 1, for every product
+- [x] The truth test: a mark drawn from strips against its `mark.svg`
 
 **Done when** one page shows all ten products at any number you drag to, and the pictures are the same twice.
 

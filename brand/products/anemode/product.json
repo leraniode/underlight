@@ -5,6 +5,7 @@
   "sign": "|",
   "becomes": "One line bends and lets something go.",
   "film": {
+    "way": "stand",
     "phase": 0.71,
     "when": [[0, 0.82], [0.62, 1]]
   }

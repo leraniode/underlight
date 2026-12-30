@@ -24,5 +24,12 @@ jobs:
           go-version-file: tools/colour/go.mod
           cache-dependency-path: tools/colour/go.sum
       - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run types
       - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: pictures-that-changed
+          path: tests/pictures/actual/
+          if-no-files-found: ignore

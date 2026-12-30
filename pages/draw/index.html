@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Underlight, every drawing</title>
+<style>/* style */</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Every drawing</h1>
+    <p>Each one is drawn from a single number, from 0 to 1. Drag it, and all of them follow.</p>
+  </header>
+  <section aria-labelledby="products">
+    <h2 id="products">Products</h2>
+    <div id="films"></div>
+  </section>
+  <section aria-labelledby="rest">
+    <h2 id="rest">Background and words</h2>
+    <div id="others"></div>
+  </section>
+</main>
+<form id="controls">
+  <div class="number"><label for="at">Number</label><input id="at" type="range" min="0" max="1" step="0.001" value="0.5"><output for="at" id="said"></output></div>
+  <fieldset>
+    <legend>Products are</legend>
+    <label><input type="radio" name="way" value="made"><span>Being made</span></label>
+    <label><input type="radio" name="way" value="film" checked><span>Becoming marks</span></label>
+    <label><input type="radio" name="way" value="flat"><span>Flat</span></label>
+  </fieldset>
+  <label><input type="checkbox" id="inside"><span>See inside</span></label>
+</form>
+<script type="application/json" id="brand">/* brand */</script>
+<script>/* script */</script>
+</body>
+</html>

@@ -17,6 +17,7 @@ for (const [file, code] of [
   ['kit/make.ts', "import { film } from '../draw/film.ts';"],
   ['check/colour.ts', "import { load } from '../brand/index.ts';"],
   ['brand/load.ts', "import { readFileSync } from 'node:fs';\nimport { Fact } from './fact.ts';"],
+  ['brand/plain.ts', "import motion from '../../brand/motion.json' with { type: 'json' };"],
   ['brand/load.ts', "/**\n * import it from '../page/scene.ts'\n */"],
 ] as const) test(`allowed: ${file} ${code.slice(0, 60)}`, () => assert.deepEqual(wrongImports(file, code), []));
 
@@ -29,6 +30,7 @@ for (const [file, code, says] of [
   ['draw/film.ts', "import {\n  a,\n  b,\n} from '../page/scene.ts';", 'src/draw/film.ts imports ../page/scene.ts, and draw may not read page'],
   ['draw/deep/film.ts', "import { a } from '../../page/scene.ts';", 'src/draw/deep/film.ts imports ../../page/scene.ts, and draw may not read page'],
   ['draw/film.ts', "import tone from '../../draft/film.js';", 'src/draw/film.ts imports ../../draft/film.js, which is outside src'],
+  ['draw/film.ts', "import motion from '../../brand/motion.json' with { type: 'json' };", 'src/draw/film.ts imports ../../brand/motion.json, which only brand may read'],
   ['draw/film.ts', 'await import(name);', "src/draw/film.ts has an import() that isn't plain text, so nobody can tell what it reads"],
   ['glow/glow.ts', "import { a } from './b.ts';", "src/glow/glow.ts isn't in one of the parts: brand, draw, page, kit, check"],
 ] as const) test(`refused: ${file} ${code.slice(0, 60)}`, () => assert.deepEqual(wrongImports(file, code), [says]));

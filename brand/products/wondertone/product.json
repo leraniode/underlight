@@ -5,6 +5,7 @@
   "sign": "#",
   "becomes": "Its four strokes turn and become the frame, and the folds open inside.",
   "film": {
+    "way": "frame",
     "phase": 0.42,
     "when": [[0, 0.7], [0.03, 0.73], [0.06, 0.76], [0.09, 0.79], [0.5, 0.84], [0.54, 0.88], [0.58, 0.92], [0.62, 0.96], [0.66, 1]]
   }
