@@ -10,7 +10,7 @@ The facts. Every colour, curve, name and shape is written here once, and everyth
 | `moves.json` | The six moves, and what each one says | hand |
 | `sound.json` | The notes of each duet, and the rules. No recordings yet | hand |
 | `words.json` | The lines Leraniode says about itself | hand |
-| `leraniode/` | The mark and the word, and the mark as an outline and as two sheets | drawing |
+| `leraniode/` | The mark and the word, the mark as an outline and as two sheets, and the duet Leraniode wears | drawing. The duet by hand |
 | `products/` | One folder for each product | hand and drawing |
 | `fonts/` | `whole` for making pictures, `web` for pages, `licences` | replacing the file |
 
