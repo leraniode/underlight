@@ -194,7 +194,7 @@ Marks are the one move here. Until now their true files were in metabox. Now the
 |---|---|
 | Weight | Under 100 KB, compressed, for a page with the swash and one product. Fonts are extra |
 | Rest | No frames drawn when nothing moves |
-| Slow machines | The film is drawn smaller, never slower |
+| Slow machines | The film is drawn smaller while it moves, never slower. At rest it is always sharp |
 | Less motion | Everything is there, finished and still |
 | No WebGL | Flat shapes instead of folds, and every word stays |
 | Keyboard | Every control, in an order that makes sense |

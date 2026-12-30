@@ -62,7 +62,7 @@ export class Pieces {
     this.clock = clock;
     this.facts = facts;
     clock.add((now, passed) => this.tick(now, passed));
-    clock.onsmaller(() => this.touch());
+    clock.ondetail(() => this.touch());
     const seen = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) { const piece = this.all.get(target)!; piece.seen = isIntersecting; piece.stale = true; }
       clock.wake();

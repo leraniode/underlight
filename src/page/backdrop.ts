@@ -69,7 +69,7 @@ export class Backdrop {
     measure();
     void document.fonts.ready.then(measure);
     addEventListener('resize', measure);
-    clock.onsmaller(() => { this.drawn = ''; });
+    clock.ondetail(() => { this.drawn = ''; });
     clock.wake();
   }
 
