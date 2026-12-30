@@ -83,7 +83,7 @@ Adding a product is adding a folder. No code changes.
 | grains | Words coming apart and settling as other words | `src/draw/grains.ts` |
 | swash | The background, and Leraniode's mark opening into it | `src/draw/swash.ts` |
 | dance | Leraniode's two ribbons closing into a ring | `src/draw/dance.ts` |
-| canvas | The same film as a whole surface | metabox `canvas/` |
+| canvas | The same film as a whole surface | `src/draw/canvas.ts` |
 | letters | A heading as its outline and points, then filled | `src/draw/letters.ts` |
 | marks | Any mark as clean flat shapes, for SVG | `src/draw/flat.ts` |
 
@@ -127,10 +127,16 @@ Leraniode's mark only opens in its own duet. A product's page starts with the co
 One command makes a product's whole set:
 
 ```
-underlight make leritos --to ../metabox/leritos
+npm run make -- leritos --to ../metabox/leritos
 ```
 
-A **recipe** is a list of files with their sizes. A **template** is a page made with `page` and `draw`, opened at exactly the size of the picture and photographed. So a template can use anything a page can, and it is changed like a page.
+![Four README headers and two link previews the kit made](kit.jpg)
+
+A **recipe** is a list of files with their sizes. A **template** is an empty page with the brand's colours and fonts and what `draw` makes, opened at exactly the size of the picture and photographed. It doesn't use `page`: a picture has no crown, no rail and no scroll. The SVG files come from the same drawings, with every letter as an outline.
+
+It runs from this repo, by hand or from GitHub, and not from the installed package. It needs a browser, and a site never makes a set.
+
+What can't be worked out is written in `product.json` under `pictures`: which folds the mark is cut from, and where it goes. A product without it gets the usual places. Only files that are different are written, so a new version of Underlight alone changes nothing.
 
 | Recipe | Makes |
 |---|---|
@@ -140,6 +146,8 @@ A **recipe** is a list of files with their sizes. A **template** is a page made 
 | clip | a few seconds of one move, as video **(later)** |
 
 Every file it makes says what made it: the version of Underlight and the recipe.
+
+metabox's files were made by hand before the kit. Leritos's are the same again. The folds of Loafini and x couldn't be found again, so those two headers have new ones in the same style.
 
 ### check
 
@@ -197,7 +205,7 @@ Marks are the one move here. Until now their true files were in metabox. Now the
 
 - **Pictures.** Each piece is drawn at fixed numbers and compared with a saved picture. A change that moves something shows as a picture you can look at
 - **Truth.** A finished mark drawn from strips must match `mark.svg` to within 1%. All ten are within 0.75%, as film and as flat shapes
-- **The set.** The kit remakes a set that is already in metabox, and the two must match
+- **The set.** The kit makes Leritos's set again, and it must match the one in metabox
 - **Rest.** A test counts the frames drawn on a still page. The answer has to be 0
 - **Care.** Less motion, no WebGL, keyboard only, and contrast, on every page
 

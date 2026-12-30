@@ -25,7 +25,7 @@ That gives the page Wondertone's duet, name, mark, tab icon and link preview, al
 
 So a new product's site starts with a folder in `brand/products`, one word and an empty page. It already looks right.
 
-Until the kit makes link previews, a product's preview is its README header from metabox.
+A product's preview is its README header from metabox, until metabox has the link previews the kit makes.
 
 ## Words a page can use
 
