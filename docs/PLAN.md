@@ -12,11 +12,11 @@ From what we have to a first release, in seven steps. The [design](DESIGN.md) sa
 
 The project itself, and the facts with types.
 
-- [ ] `package.json`, `tsconfig.json`, and checks that run on every pull request
-- [ ] `src/brand`: load the facts, with types. A wrong or missing value fails with the file and the name
-- [ ] Write the CSS variables from `brand/`, in place of the ones typed in `draft/underlight.css`
-- [ ] A test that stops imports going the wrong way between parts
-- [ ] A test that `brand/colour.json` is what `tools/colour` makes
+- [x] `package.json`, `tsconfig.json`, and checks that run on every pull request
+- [x] `src/brand`: load the facts, with types. A wrong or missing value fails with the file and the name
+- [x] Write the CSS variables from `brand/`, in place of the ones typed in `draft/underlight.css`
+- [x] A test that stops imports going the wrong way between parts
+- [x] A test that `brand/colour.json` is what `tools/colour` makes
 
 **Done when** changing one value in `brand/` changes the CSS, and a made-up duet name is refused.
 
