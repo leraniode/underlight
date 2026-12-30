@@ -2,7 +2,7 @@
    The swash behind the opening and the ending of a page. It starts as the mark, opens into the corners,
    levels and leaves as you scroll, and at the end of the page it folds back into the mark. */
 import { Swash } from './swash.js';
-import { MARK } from './mark.js';
+import MARK from '../brand/leraniode/outline.json' with { type: 'json' };
 import { duet, gentle } from './film.js';
 import { still } from './stage.js';
 const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a)*t, smooth = x => (x = lim(x))*x*(3 - 2*x);

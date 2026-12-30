@@ -1,6 +1,6 @@
 /* Swash: Leraniode's background. Thin sheets of clear film in a duet, a tilted ~ in two corners.
    One WebGL2 pass. Light sits on the folds; behind them the film is clear, so page text reads through. */
-import { WHOLE } from './whole.js';
+import WHOLE from '../brand/leraniode/sheet.json' with { type: 'json' };
 const VERT = '#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
 const FRAG = `#version 300 es
 precision highp float;
