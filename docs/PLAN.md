@@ -24,7 +24,8 @@ The project itself, and the facts with types.
 
 The drawing pieces, each a function of one number.
 
-- [ ] Film, from `draft/film.js`
+- [ ] Film, from `draft/film.js`, with the ways each sign is made, from `draft/ways.js`
+- [ ] Grains, from `draft/grain.js`: words that become other words
 - [ ] Swash, from `draft/swash.js`. The mark is `brand/leraniode/sheet.json`: two whole sheets, never cut in halves
 - [ ] Letters, from `draft/look.js` and `draft/sora.json`
 - [ ] Marks as flat shapes, for SVG

@@ -15,9 +15,9 @@
     },
     {
       "name": "Say",
-      "happens": "The same grains settle as the next line",
+      "happens": "The same grains settle as the next words",
       "says": "One thing, said another way",
-      "for": "Lines that follow each other"
+      "for": "Words that arrive or change. Words are never just faded in"
     },
     {
       "name": "Unfold",
@@ -27,15 +27,15 @@
     },
     {
       "name": "Arrive",
-      "happens": "Each product mark draws itself in its own way",
+      "happens": "Each sign and each mark is made where it stands, in its own way. Nothing flies in from outside",
       "says": "What the product does",
-      "for": "Animated logos"
+      "for": "Animated logos, and the start of a film"
     },
     {
       "name": "Become",
       "happens": "One line or one surface is the next thing",
       "says": "It was the same thing all along",
-      "for": "A sign turning into a mark"
+      "for": "A sign turning into a mark, or a part of one mark turning into the next sign"
     }
   ]
 }
