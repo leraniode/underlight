@@ -31,5 +31,5 @@ export function fronts(G, spread, bx) {
   const n = 200, go = new Float32Array(n + 1).fill(9), sit = new Float32Array(n + 1);
   for (const [x0, y0, x1, y1, c0, c1, u] of G) { const lead = c0*.78 + u*.22, i = Math.floor(c0*n), j = Math.floor(c1*n); go[i] = Math.min(go[i], lead*spread); sit[j] = Math.max(sit[j], lead*spread + 1 - spread); }
   for (let i = n - 1; i >= 0; i--) go[i] = Math.min(go[i], go[i + 1]); for (let i = 1; i <= n; i++) sit[i] = Math.max(sit[i], sit[i - 1]);
-  return { left: k => { let i = 0; while (i <= n && go[i] <= k) i++; return i > n ? 2 : i ? i/n : -1; }, come: k => { let i = 0; while (i <= n && sit[i] <= k) i++; return i > n ? 2 : i ? i/n : -1; } };
+  return { left: k => { let i = 0; while (i <= n && go[i] <= k) i++; return i > n ? 2 : i ? i/n : -1; }, come: k => { let i = 0; while (i <= n && sit[i] <= k) i++; return i > n ? 2 : i > 1 ? (i - 1)/n : -1; } };
 }
