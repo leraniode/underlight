@@ -36,12 +36,12 @@ The drawing pieces, each a function of one number.
 
 ## 3. Page
 
-- [ ] The clock, from `draft/stage.js`: draws what's on the screen, stops when still
-- [ ] Scene, prelude, endcap, crown and rail, from `draft/underlight.css` and `draft/backdrop.js`
-- [ ] The six moves. Unfold, Look inside, Arrive and Become work in the prototype. Say and Dance only exist in the films
-- [ ] See inside, on everything
-- [ ] `data-product` on a page: one word gives it that product's duet, name, mark, tab icon and link preview. See [SITES.md](SITES.md)
-- [ ] Less motion, no WebGL, keyboard, contrast
+- [x] The clock: draws what's on the screen, stops when still
+- [x] Scene, prelude, endcap, crown and rail
+- [x] The six moves
+- [x] See inside, on everything
+- [x] `data-product` on a page: one word gives it that product's duet, name, mark, tab icon and link preview. See [SITES.md](SITES.md)
+- [x] Less motion, no WebGL, keyboard, contrast
 
 **Done when** a new page takes only HTML, and draws 0 frames when you stop scrolling.
 

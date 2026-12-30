@@ -27,6 +27,14 @@ Makes the page in `pages/draw`, with every drawing on it, as one file: `dist/dra
 npm run draw
 ```
 
+## page.ts
+
+Dresses a folder of plain HTML pages, and puts the styles, the script and the fonts beside them. [SITES.md](../docs/SITES.md) says how a page is written. `npm run pages` does it for `pages/scenes`.
+
+```sh
+node tools/page.ts pages/scenes dist/scenes
+```
+
 ## shape
 
 Not here yet. It turns a drawn mark into strips of film. Today that is [`draft/make`](../draft/make).
