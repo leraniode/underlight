@@ -9,5 +9,10 @@
     "phase": 0.5,
     "when": [[0, 1], [0, 0.26]],
     "into": [null, [0, 1]]
+  },
+  "pictures": {
+    "canvas": { "drift": -0.2 },
+    "header": [672, -260, 1179],
+    "lockup": { "size": 334.7, "top": 389.9, "gap": 109.9 }
   }
 }

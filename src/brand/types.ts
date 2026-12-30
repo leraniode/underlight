@@ -9,6 +9,8 @@ export interface Brand {
   /** What is different in the look of Leraniode's two ribbons. */
   ribbon: Pick<Look, 'fold' | 'lean'>;
   pace: Pace;
+  /** How film looks when it covers a whole surface. */
+  canvas: Omit<Cut, 'drift'>;
   outlines: Outlines;
   moves: Move[];
   sound: Sound;
@@ -65,6 +67,24 @@ export interface Look {
   light: number;
   /** How much a line sways while it is on its way. */
   bend: number;
+}
+
+/** The piece of canvas a mark is cut out of. */
+export interface Cut {
+  /** Which folds there are. Any number. */
+  drift: number;
+  turn: number;
+  scale: number;
+  reach: number;
+}
+
+/** Where a mark goes in a product's pictures. All of it is judged by eye, so it's written down and not worked out. */
+export interface Pictures {
+  canvas: Cut;
+  /** In the README header, 1600 by 640: left, top and size of the mark's 96 grid. */
+  header: [number, number, number];
+  /** In the lockup, 2048 by 1152: the size and top of the mark's 96 grid, and the space to the name. */
+  lockup: { size: number; top: number; gap: number };
 }
 
 /** How film moves on a page. */
@@ -155,11 +175,12 @@ export interface Product {
   /** SVG, as text. This is the truth. */
   mark: string;
   markSmall?: string;
+  pictures: Pictures;
   strips: Strips;
 }
 
 /** What it takes to draw a product: everything but its files. */
-export type Shaped = Omit<Product, 'mark' | 'markSmall'>;
+export type Shaped = Omit<Product, 'mark' | 'markSmall' | 'pictures'>;
 /** What it takes to draw the swash. */
 export type Sheets = Pick<Leraniode, 'duet' | 'outline' | 'sheet'>;
 

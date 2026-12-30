@@ -8,5 +8,10 @@
     "way": "book",
     "phase": 0.14,
     "when": [[0, 0.88], [0, 0.88], [0.6, 1]]
+  },
+  "pictures": {
+    "canvas": { "drift": 4.6 },
+    "header": [675, -196, 1031],
+    "lockup": { "size": 313.8, "top": 398.2, "gap": 97.5 }
   }
 }

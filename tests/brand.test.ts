@@ -114,6 +114,8 @@ const wrong: [what: string, file: string, change: (json: any) => void, says: str
   ['a letter without a width', 'fonts/outlines/Sora-600.json', j => { delete j.wide.a; }, 'wide.a is missing'],
   ['an address that is not one', 'leraniode/leraniode.json', j => { j.home = 'leraniode.org'; }, 'home is "leraniode.org", and should be an https address that ends in /'],
   ['a pace with a number missing', 'film.json', j => { delete j.pace.become; }, 'pace.become is missing'],
+  ['a picture without its folds', leritos, j => { delete j.pictures.canvas.drift; }, 'pictures.canvas.drift is missing'],
+  ['a header with a number missing', leritos, j => { j.pictures.header.pop(); }, 'pictures.header has 2, and should have 3'],
   ['a ribbon with a number missing', 'film.json', j => { delete j.ribbon.lean; }, 'ribbon.lean is missing'],
   ["a made-up duet for Leraniode", 'leraniode/leraniode.json', j => { j.duet = 'paragn'; }, 'duet is "paragn", and there is no duet called that'],
   ['a triangle with a point that is not there', 'leraniode/sheet.json', j => { j.t[4] = 99999; }, 't[4] is 99999, and should be the number of a point'],
