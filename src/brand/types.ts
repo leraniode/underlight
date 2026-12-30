@@ -17,6 +17,30 @@ export interface Brand {
   words: Words;
   leraniode: Leraniode;
   products: Record<string, Product>;
+  set: FileSet;
+  limits: Limits;
+}
+
+/** The files metabox has. */
+export interface FileSet { product: SetFile[]; leraniode: SetFile[] }
+export interface SetFile {
+  /** Where it goes. `{id}` is the name of the product's folder. */
+  file: string;
+  is: string;
+  /** In pixels, for a picture that isn't an SVG. */
+  size?: [number, number];
+}
+
+/** Where something stops being good enough. What each one means is in limits.json. */
+export interface Limits {
+  contrast: number;
+  largeContrast: number;
+  /** In px, like `smallest`. */
+  large: number;
+  smallest: number;
+  lost: number;
+  redrawn: number;
+  stray: number;
 }
 
 export interface Colour {

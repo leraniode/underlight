@@ -39,7 +39,7 @@ function bare(file: string, data: Buffer): Buffer {
 
 /** All files of a recipe, by their place in the product's folder. */
 export async function make(browser: Browser, brand: Brand, id: string, recipe: RecipeName = 'product', words: Words = {}): Promise<Map<string, Buffer>> {
-  const product = named(brand, id), { drawings, pictures } = RECIPES[recipe](product, words), files = new Map<string, Buffer>();
+  const product = named(brand, id), { drawings, pictures } = RECIPES[recipe](brand, product, words), files = new Map<string, Buffer>();
   const js = (await build({ entryPoints: [join(root, 'src/kit/studio.ts')], bundle: true, format: 'iife', write: false })).outputFiles[0]!.text;
   const style = [faces(inlined), css(brand), readFileSync(join(root, 'src/kit/kit.css'), 'utf8')].join('\n');
   const open = async (scale: number) => {

@@ -1,0 +1,32 @@
+{
+  "$description": "The files every product has in metabox, in its own folder, and the ones that hold Leraniode's mark or its word. {id} is the name of the product's folder. The small ones are only for a mark that has a small version.",
+  "product": [
+    { "file": "svg/{id}-mark.svg", "is": "mark" },
+    { "file": "svg/{id}-mark-white.svg", "is": "white" },
+    { "file": "svg/{id}-mark-black.svg", "is": "black" },
+    { "file": "svg/{id}-mark-small.svg", "is": "small" },
+    { "file": "svg/{id}-mark-small-white.svg", "is": "small-white" },
+    { "file": "svg/{id}-logo.svg", "is": "logo" },
+    { "file": "svg/{id}-mark-animated.svg", "is": "animated" },
+    { "file": "svg/{id}-lockup.svg", "is": "lockup" },
+    { "file": "svg/{id}-lockup-edge.svg", "is": "edge" },
+    { "file": "png/{id}-mark-512.png", "is": "mark", "size": [512, 512] },
+    { "file": "png/{id}-logo-1024.png", "is": "logo", "size": [1024, 1024] },
+    { "file": "png/{id}-lockup-2048.png", "is": "lockup", "size": [2048, 1152] },
+    { "file": "png/{id}-lockup-edge-2400.png", "is": "edge", "size": [2400, 900] },
+    { "file": "png/{id}-readme-header-3200x1280.png", "is": "header", "size": [3200, 1280] },
+    { "file": "png/{id}-social-1280x640.png", "is": "preview", "size": [1280, 640] }
+  ],
+  "leraniode": [
+    { "file": "logo/mark.svg", "is": "mark" },
+    { "file": "logo/mark-white.svg", "is": "white" },
+    { "file": "logo/mark-black.svg", "is": "black" },
+    { "file": "logo/icons/favicon.svg", "is": "mark" },
+    { "file": "logo/lockups/leraniode-wordmark-colour.svg", "is": "word" },
+    { "file": "logo/lockups/leraniode-wordmark-white.svg", "is": "word" },
+    { "file": "logo/lockups/leraniode-wordmark-black.svg", "is": "word" },
+    { "file": "logo/animated/leraniode-mark-build.svg", "is": "mark" },
+    { "file": "logo/animated/leraniode-mark-to-wordmark.svg", "is": "word" },
+    { "file": "logo/animated/leraniode-wordmark-to-mark.svg", "is": "mark" }
+  ]
+}

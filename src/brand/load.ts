@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fact } from './fact.ts';
 import { hexOf } from './oklch.ts';
-import type { Brand, Colour, Duet, Leraniode, Motion, Move, Outlines, Pictures, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
+import type { Brand, Colour, Duet, FileSet, Leraniode, Limits, Motion, Move, Outlines, Pictures, Product, Sound, Strip, Strips, Type, Words } from './types.ts';
 
 const here = join(import.meta.dirname, '../../brand');
 
@@ -21,6 +21,8 @@ export function load(dir = here): Brand {
     words: readWords(files.json('words.json')),
     leraniode: readLeraniode(files, duets),
     products: Object.fromEntries(files.folders('products').map(id => [id, readProduct(files, id, duets, film.canvas)])),
+    set: readSet(files.json('set.json')),
+    limits: readLimits(files.json('limits.json')),
   };
 }
 
@@ -192,6 +194,24 @@ function readSound(file: Fact, tones: Brand['tones']): Sound {
 function readWords(file: Fact): Words {
   const words = file.fields(['name', 'line', 'says', 'tagline', 'one']);
   return { name: words.name.text(), line: words.line.text(), says: words.says.text(), tagline: words.tagline.text(), one: words.one.text() };
+}
+
+function readSet(file: Fact): FileSet {
+  const { product, leraniode } = file.fields(['product', 'leraniode'], ['$description']);
+  const files = (list: Fact) => list.list().map(fact => {
+    const { file, is, size } = fact.fields(['file', 'is'], ['size']);
+    return { file: file.text(), is: is.text(), ...(size && { size: pair(size, 1) }) };
+  });
+  return { product: files(product), leraniode: files(leraniode) };
+}
+
+function readLimits(file: Fact): Limits {
+  const limit = file.fields(['contrast', 'largeContrast', 'large', 'smallest', 'lost', 'redrawn', 'stray'], ['$description']);
+  const number = (fact: Fact) => token(fact, 'number').number(0), px = (fact: Fact) => measure(fact, 'dimension', 'px');
+  return {
+    contrast: number(limit.contrast), largeContrast: number(limit.largeContrast), large: px(limit.large), smallest: px(limit.smallest),
+    lost: number(limit.lost), redrawn: number(limit.redrawn), stray: number(limit.stray),
+  };
 }
 
 function readDuet(fact: Fact, duets: Brand['duets']): Duet {
