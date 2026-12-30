@@ -47,8 +47,8 @@ The drawing pieces, each a function of one number.
 
 ## 4. Underlight's own page
 
-- [ ] `pages/underlight`: how Leraniode looks, moves, sounds and appears, with every part running
-- [ ] The sliders for the film. What they set is saved as a change to `brand/`
+- [x] `pages/underlight`: how Leraniode looks, moves, sounds and appears, with every part running
+- [x] The sliders for the film. What they set is saved as a change to `brand/`
 - [ ] Open it on a real phone and a real old laptop, not only in tests
 
 **Done when** the page opens from a link and does everything the prototype's does.

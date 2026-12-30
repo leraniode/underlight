@@ -29,7 +29,7 @@ npm run draw
 
 ## page.ts
 
-Dresses a folder of plain HTML pages, and puts the styles, the script and the fonts beside them. [SITES.md](../docs/SITES.md) says how a page is written. `npm run pages` does it for `pages/scenes`.
+Dresses a folder of plain HTML pages, and puts the styles, the script and the fonts beside them. [SITES.md](../docs/SITES.md) says how a page is written. `npm run pages` does it for `pages/scenes` and `pages/underlight`. A site that has installed Underlight runs the same thing as `npx underlight page`.
 
 ```sh
 node tools/page.ts pages/scenes dist/scenes
