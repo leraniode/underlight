@@ -67,8 +67,8 @@ The drawing pieces, each a function of one number.
 ## 6. Check
 
 - [x] The rules in the design, each with a file that breaks it as its test
-- [ ] Run it on metabox by hand, and fix what it finds. It has run and found 11 things. Ticked once the fixes are merged there
-- [ ] Run it on every metabox pull request. The workflow is written, and ticked once metabox calls it
+- [x] Run it on metabox by hand, and fix what it finds
+- [x] Run it on every metabox pull request
 
 **Done when** a pull request with a wrong colour in it fails, and says which file, which colour and which duet. **Release v0.8.0.**
 
