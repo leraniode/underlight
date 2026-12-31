@@ -59,7 +59,7 @@ export function dress(html: string, brand: Brand, { files = 'underlight/', facts
   const name = own?.name ?? 'Leraniode', said = /<title>([^]*?)<\/title>/i.exec(head)?.[1]?.trim();
   const title = !said ? name : said.includes(name) ? said : `${said}, ${name}`;
   const about = /<meta\s[^>]*name="description"[^>]*content="([^"]*)"/i.exec(head)?.[1], line = about ?? escape(own ? own.line ?? '' : brand.words.one);
-  const preview = own ? `${leraniode.pictures}${own.id}/png/${own.id}-readme-header-3200x1280.png` : `${leraniode.pictures}social/github/leraniode-1280x640.png`;
+  const preview = `${leraniode.pictures}social/github/${own?.id ?? 'leraniode'}-1280x640.png`;
   const meta = (key: string, value: string, kind = 'name') => new RegExp(`<meta\\s[^>]*${kind}="${key}"`, 'i').test(head) || !value ? '' : `<meta ${kind}="${key}" content="${value}">\n`;
   const top = (/<meta\s[^>]*charset/i.test(head) ? '' : '<meta charset="utf-8">\n') + meta('viewport', 'width=device-width, initial-scale=1') + meta('color-scheme', 'dark');
   const rest = `<title>${title}</title>\n${meta('description', line)}${meta('og:title', title, 'property')}${meta('og:description', line, 'property')}${meta('og:image', preview, 'property')}${meta('twitter:card', 'summary_large_image')}`

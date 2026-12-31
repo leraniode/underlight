@@ -1,5 +1,5 @@
 {
-  "$description": "The files every product has in metabox, in its own folder, and the ones that hold Leraniode's mark or its word. {id} is the name of the product's folder. The small ones are only for a mark that has a small version.",
+  "$description": "The files every product has in metabox, from its own folder, and the ones that hold Leraniode's mark or its word. {id} is the name of the product's folder. The small ones are only for a mark that has a small version.",
   "product": [
     { "file": "svg/{id}-mark.svg", "is": "mark" },
     { "file": "svg/{id}-mark-white.svg", "is": "white" },
@@ -15,7 +15,7 @@
     { "file": "png/{id}-lockup-2048.png", "is": "lockup", "size": [2048, 1152] },
     { "file": "png/{id}-lockup-edge-2400.png", "is": "edge", "size": [2400, 900] },
     { "file": "png/{id}-readme-header-3200x1280.png", "is": "header", "size": [3200, 1280] },
-    { "file": "png/{id}-social-1280x640.png", "is": "preview", "size": [1280, 640] }
+    { "file": "../social/github/{id}-1280x640.png", "is": "preview", "size": [1280, 640] }
   ],
   "leraniode": [
     { "file": "logo/mark.svg", "is": "mark" },

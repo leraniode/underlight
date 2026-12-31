@@ -10,6 +10,7 @@
   },
   "pictures": {
     "canvas": { "drift": 2 },
-    "header": [698, -220, 1079]
+    "header": [698, -220, 1079],
+    "preview": 1.25
   }
 }

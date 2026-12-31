@@ -136,14 +136,16 @@ A **recipe** is a list of files with their sizes. A **template** is an empty pag
 
 It runs from this repo, by hand or from GitHub, and not from the installed package. It needs a browser, and a site never makes a set.
 
-What can't be worked out is written in `product.json` under `pictures`: which folds the mark is cut from, and where it goes. A product without it gets the usual places. Only files that are different are written, so a new version of Underlight alone changes nothing.
+What can't be worked out is written in `product.json` under `pictures`: which folds the mark is cut from, where it goes, and how much it grows in the link preview. A product without it gets the usual places. Only files that are different are written, so a new version of Underlight alone changes nothing.
 
 | Recipe | Makes |
 |---|---|
-| product | mark in colour, white and black, logo tile, animated mark, two lockups, README header, link preview |
+| product | mark in colour, white and black, logo tile, animated mark, two lockups, README header, and a link preview in the header's look |
 | release | cover and the square one |
 | post | a statement, a number, a piece of code, news **(later)** |
 | clip | a few seconds of one move, as video **(later)** |
+
+Link previews are all in one folder in metabox, `social/github`, beside the product's own. The rest goes in the product's folder.
 
 Every file it makes says what made it: the version of Underlight and the recipe.
 

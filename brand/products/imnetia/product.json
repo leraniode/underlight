@@ -13,6 +13,7 @@
   "pictures": {
     "canvas": { "drift": -0.2 },
     "header": [672, -260, 1179],
+    "preview": 1.04,
     "lockup": { "size": 334.7, "top": 389.9, "gap": 109.9 }
   }
 }

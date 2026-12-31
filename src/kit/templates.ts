@@ -120,14 +120,19 @@ export const TEMPLATES = (shape: CanvasImageSource) => ({
       film: surface => cut(surface, product, product.pictures.header, shape),
     }),
   },
+  /** The header again, for a taller page: 1600 by 800, at four fifths. The words keep their size, and the mark grows until it runs off the sides. */
   preview: {
     width: 1280, height: 640,
-    make: (brand, product) => ({
-      html: over(1280, 640, placed(product.mark, [525, 72, 230, 230], '8 8 80 80') + by(brand, 565, 556, 150))
-        + (alone(product) ? '' : `<h1 class="middle" style="top:322px;font-size:116px;letter-spacing:-.015em">${product.name}</h1>`)
-        + line(product.line, `left:240px;width:800px;top:${alone(product) ? 360 : 466}px;font-size:32px;text-align:center;color:var(--secondary)`),
-      film: corners(brand, product, 1280, 640),
-    }),
+    make: (brand, product) => {
+      const { header: [x, y, size], preview: grow } = product.pictures, from = x + reach(shape)[0] * size / 96, middle = 400, lower = 80;
+      const at = [from + (x - from) * grow, middle + (y + lower - middle) * grow, size * grow].map(n => n * 0.8);
+      return {
+        html: over(1600, 800, by(brand, 86, 72, 150))
+          + `<h1 style="left:64px;bottom:259.2px;padding-bottom:22.4px;font-size:${(alone(product) ? 180 : fitting(brand, product.name, 148, 840, -0.015)) * 0.8}px;letter-spacing:-.015em">${product.name}</h1>`
+          + line(product.line, 'left:68.8px;top:380.8px;width:496px;font-size:27.2px'),
+        film: surface => cut(surface, product, at, shape),
+      };
+    },
   },
   release: {
     width: 1600, height: 900,

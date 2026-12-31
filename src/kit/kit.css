@@ -1,5 +1,6 @@
-/* Over the variables from brand/. Every picture is a page of its own size. */
-body { margin: 0; position: relative; overflow: hidden; background: var(--page); color: var(--primary); font: 400 34px/1.4 var(--family-reading); }
+/* Over the variables from brand/. Every picture is a page of its own size.
+   Letters keep their exact widths: rounded to whole pixels, words come out different on another machine. */
+body { margin: 0; position: relative; overflow: hidden; background: var(--page); color: var(--primary); font: 400 34px/1.4 var(--family-reading); text-rendering: geometricPrecision; }
 .clear body { background: none; }
 body > * { position: absolute; }
 body > canvas, body > svg { inset: 0; width: 100%; height: 100%; }
