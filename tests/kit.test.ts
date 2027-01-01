@@ -118,9 +118,37 @@ test('only what changed is written, and a new version alone changes nothing', t 
   assert.deepEqual(write(new Map([[logo, files.get('png/leritos-mark-512.png')!]]), to), [logo]);
 });
 
+/** How much of the ground is left around everything that can be seen, in px. */
+const margin = (a: string): Promise<number> => page.evaluate(async url => {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const s = document.createElement('canvas').getContext('2d')!, { width: w, height: h } = image;
+  s.canvas.width = w;
+  s.canvas.height = h;
+  s.drawImage(image, 0, 0);
+  const { data } = s.getImageData(0, 0, w, h);
+  let room = Math.min(w, h);
+  for (let i = 0; i < data.length; i += 4) if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) > 40) { const x = (i >> 2) % w, y = (i >> 2) / w | 0; room = Math.min(room, x, y, w - 1 - x, h - 1 - y); }
+  return room;
+}, a);
+
 test('a release has its cover and its square one', async () => {
   const files = await make(browser, brand, 'wondertone', 'release', { version: 'v0.7', line: 'Faster & <smaller>.' });
   assert.deepEqual([...files].map(([name, png]) => [name, png.readUInt32BE(16), png.readUInt32BE(20)]).sort(), [['releases/v0.7-square.png', 1080, 1080], ['releases/v0.7.png', 1600, 900]]);
+});
+
+test('the version is what you see first on a release', async () => {
+  const at = async (version: string, line = 'The same line.') => make(browser, brand, 'wondertone', 'release', { version, line });
+  const [one, two] = [await at('v0.6'), await at('v0.7')];
+  for (const name of ['', '-square']) assert.ok(await apart(url(one.get(`releases/v0.6${name}.png`)!, 'png'), url(two.get(`releases/v0.7${name}.png`)!, 'png')) > 0.01, `v0.6 and v0.7 look the same on ${name || 'the cover'}`);
+});
+
+test('a long version still fits on a release', async () => {
+  for (const version of ['v0.1', 'v0.1.3', 'v10.20.30']) {
+    const files = await make(browser, brand, 'imnetia', 'release', { version, line: 'A line.' });
+    for (const [name, png] of files) assert.ok(await margin(url(png, 'png')) >= 56, `${name} comes too close to an edge`);
+  }
 });
 
 test('GitHub can make every product and every recipe', () => {
