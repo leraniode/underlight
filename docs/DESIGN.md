@@ -141,9 +141,11 @@ What can't be worked out is written in `product.json` under `pictures`: which fo
 | Recipe | Makes |
 |---|---|
 | product | mark in colour, white and black, logo tile, animated mark, two lockups, README header, and a link preview in the header's look |
-| release | cover and the square one |
+| release | cover and the square one, with the version cut out of film |
 | post | a statement, a number, a piece of code, news **(later)** |
 | clip | a few seconds of one move, as video **(later)** |
+
+On a release, the number is the news. The mark was there before and will be there next time, so it stays off, and no fold is dark enough to hide a part of the number.
 
 Link previews are all in one folder in metabox, `social/github`, beside the product's own. The rest goes in the product's folder.
 

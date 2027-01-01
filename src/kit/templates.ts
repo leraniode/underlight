@@ -17,6 +17,8 @@ export interface Made {
 }
 export interface Template { width: number; height: number; make(brand: Brand, product: Product, words: Words): Made }
 
+/** Film in a number: larger folds than in a mark, and never so dark that a part of the number is gone. */
+const NUMBER = { scale: 1.5, least: 0.26 };
 /** How far Leraniode's word reaches in its own file, without the room around it. */
 const WORD = '112 98 863 146';
 const by = ({ leraniode }: Brand, x: number, y: number, width: number) => placed(leraniode.word, [x, y, width, width * 146 / 863], WORD);
@@ -66,6 +68,27 @@ const fitting = (brand: Brand, text: string, size: number, most: number, wide = 
 
 const inked = (path: string, id: string, x: number, width: number, { duet: { colours: [a, b] } }: Product) =>
   `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x.toFixed(1)}" y1="0" x2="${(x + width).toFixed(1)}" y2="0"><stop offset="0" stop-color="${a.hex}"/><stop offset="1" stop-color="${b.hex}"/></linearGradient></defs><path d="${path}" fill="url(#${id})"/>`;
+
+/** A version, cut out of one sheet of film. It ends at `right`, or has its middle at `middle`, and a long one is smaller. */
+function numbered(surface: Surface, brand: Brand, { duet, pictures }: Product, version: string, { right, middle = 0, y, size, most }: { right?: number; middle?: number; y: number; size: number; most: number }): void {
+  const set = (size: number) => name(brand, version, { x: 0, y: size, size, wide: -0.02 }), full = set(size).ink, fits = size * Math.min(1, most / (full[1] - full[0]));
+  const { path, ink: [from, to] } = set(fits);
+  const { a } = surface.getTransform(), at = document.createElement('canvas'), piece = at.getContext('2d')!, width = to - from, height = fits * 1.1;
+  at.width = Math.ceil(width * a);
+  at.height = Math.ceil(height * a);
+  piece.scale(a, a);
+  canvas(duet).draw(piece, { at: 1, width, height, ...pictures.canvas, scale: NUMBER.scale });
+  // the duet again, mixed with the ground, wherever a fold is darker than that
+  const under = piece.createLinearGradient(0, 0, width, height);
+  duet.colours.forEach(({ hex }, i) => under.addColorStop(i, `color-mix(in srgb, ${hex} ${NUMBER.least * 100}%, ${ground(brand)})`));
+  piece.globalCompositeOperation = 'lighten';
+  piece.fillStyle = under;
+  piece.fillRect(0, 0, width, height);
+  piece.globalCompositeOperation = 'destination-in';
+  piece.translate(-from, 0);
+  piece.fill(new Path2D(path));
+  surface.drawImage(at, right === undefined ? middle - width / 2 : right - width, y - fits, at.width / a, at.height / a);
+}
 
 /** How far a mark reaches across its grid, from its own picture. */
 export function reach(shape: CanvasImageSource): [number, number] {
@@ -134,25 +157,22 @@ export const TEMPLATES = (shape: CanvasImageSource) => ({
       };
     },
   },
+  /** On a release the number is the news, so it has the film. */
   release: {
     width: 1600, height: 900,
-    make: (brand, product, { version, line: says }) => {
-      const [x, y, size] = product.pictures.header, larger = size * 1.1;
-      return {
-        html: over(1600, 900, by(brand, 88, 84, 150))
-          + `<div class="foot" style="left:88px;bottom:80px;width:640px"><code>${escaped(version ?? '')}</code><h1 style="font-size:${fitting(brand, product.name, 136, 760, -0.02)}px;letter-spacing:-.02em">${product.name}</h1>${line(says ?? product.line, 'font-size:34px;max-width:520px;text-wrap:balance')}</div>`,
-        // the same mark as in the header, in a taller picture
-        film: surface => cut(surface, product, [x + size / 2 - larger / 2, y + size / 2 + 140 - larger / 2, larger], shape),
-      };
-    },
+    make: (brand, product, { version = '', line: says }) => ({
+      html: over(1600, 900, by(brand, 88, 84, 150))
+        + `<div class="foot" style="left:88px;bottom:80px;width:1100px"><h1 style="font-size:${fitting(brand, product.name, 136, 1100, -0.02)}px;letter-spacing:-.02em">${product.name}</h1>${line(says ?? product.line, 'font-size:34px;max-width:508px;text-wrap:pretty')}</div>`,
+      film: surface => numbered(surface, brand, product, version, { right: 1512, y: 436, size: 410, most: 1240 }),
+    }),
   },
   square: {
     width: 1080, height: 1080,
-    make: (brand, product, { version, line: says }) => ({
+    make: (brand, product, { version = '', line: says }) => ({
       html: over(1080, 1080, by(brand, 465, 974, 150))
-        + `<h1 class="middle" style="top:640px;font-size:${product.name.length > 9 ? 118 : 128}px;letter-spacing:-.02em">${product.name}</h1>`
-        + `<p style="left:80px;right:80px;top:806px;text-wrap:balance;font-size:36px;text-align:center">${version ? `<code>${escaped(version)}</code><br>` : ''}${escaped(says ?? product.line ?? '')}</p>`,
-      film: surface => cut(surface, product, [240, 40, 600], shape),
+        + `<h1 class="middle" style="top:600px;font-size:${product.name.length > 9 ? 118 : 128}px;letter-spacing:-.02em">${product.name}</h1>`
+        + line(says ?? product.line, 'left:80px;right:80px;top:766px;text-wrap:balance;font-size:36px;text-align:center'),
+      film: surface => numbered(surface, brand, product, version, { middle: 540, y: 460, size: 410, most: 900 }),
     }),
   },
 } satisfies Record<string, Template>);
